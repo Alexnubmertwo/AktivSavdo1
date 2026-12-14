@@ -582,7 +582,20 @@ const UZ={
 "Касса · рассрочка · кредит":"Kassa · nasiya · kredit",
 "Удалит все данные. Перед этим сделайте резервную копию.":"Barcha ma’lumotlar o‘chiriladi. Avval zaxira nusxa oling.",
 "Удалить ВСЕ данные и начать с чистой базы? Останется один администратор с PIN 7777.":"BARCHA ma’lumotlarni o‘chirib, toza bazadan boshlaysizmi? Faqat PIN 7777 bilan bitta administrator qoladi.",
-"Сначала добавьте банк: Настройки → Банки и кредит.":"Avval bank qo‘shing: Sozlamalar → Banklar va kredit."
+"Сначала добавьте банк: Настройки → Банки и кредит.":"Avval bank qo‘shing: Sozlamalar → Banklar va kredit.",
+"Мин. остаток для предупреждения":"Ogohlantirish uchun min. qoldiq",
+"Это не количество на складе. Когда останется меньше, товар попадёт в «Мало на складе».":"Bu ombordagi miqdor emas. Undan kam qolsa, tovar «Omborda kam» ro‘yxatiga tushadi.",
+"Сейчас на складе: {n} шт. Чтобы добавить товар, сделайте «Приход» в разделе «Склад».":"Hozir omborda: {n} dona. Tovar qo‘shish uchun «Ombor» bo‘limida «Kirim» qiling.",
+"Сколько есть сейчас, шт":"Hozir qancha bor, dona",
+"Где лежит":"Qayerda turibdi",
+"Сначала добавьте магазин в разделе «Магазины», потом укажете, сколько товара есть.":"Avval «Do‘konlar» bo‘limida do‘kon qo‘shing, keyin tovar qancha borligini kiritasiz.",
+"Включайте для телефонов, ноутбуков и техники с серийным номером. Для аксессуаров выключите.":"Telefon, noutbuk va seriya raqamli texnika uchun yoqing. Aksessuarlar uchun o‘chiring.",
+"Начальный остаток":"Boshlang‘ich qoldiq",
+"Больше нет: в этом магазине {n} шт.":"Boshqa yo‘q: bu do‘konda {n} dona.",
+"В этом магазине нет. Есть: {w}. Переместите товар через «Склад → Перемещение».":"Bu do‘konda yo‘q. Bor: {w}. Tovarni «Ombor → Ko‘chirish» orqali o‘tkazing.",
+"Нет в наличии. Добавьте товар через «Склад → Приход».":"Mavjud emas. Tovarni «Ombor → Kirim» orqali qo‘shing.",
+"Сначала откройте смену":"Avval smenani oching",
+"Заполнить по учёту":"Hisob bo‘yicha to‘ldirish"
 };
 
 // ===== utils =====
@@ -650,11 +663,11 @@ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12
 const ic=(n,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${c}">${IC[n]||''}</svg>`;
 
 // ===== storage =====
-const KEY='aktivsavdo.beta', DBVER=5;
+const KEY='aktivsavdo.beta', DBVER=6;
 let DB=null, MEMONLY=false;
 const defSid=()=>(DB.stores.find(x=>x.type==='warehouse')||DB.stores[0])?.id||'';
 function load(){
-  try{const r=localStorage.getItem(KEY);if(r){DB=JSON.parse(r);migrate();return}}catch(e){MEMONLY=true}
+  try{const r=localStorage.getItem(KEY);if(r){DB=JSON.parse(r);const v0=DB.ver;migrate();if(DB.ver!==v0)save(true);return}}catch(e){MEMONLY=true}
   DB=emptyDB();save(true);
 }
 function migrate(){ // version-based, never drops data
@@ -663,6 +676,11 @@ function migrate(){ // version-based, never drops data
   if(DB.ver<3){DB.log=DB.log||[];DB.settings.reminderDays=DB.settings.reminderDays??3;DB.ver=3}
   if(DB.ver<4){for(const c of DB.insts)if(c.fin<0||c.sch.some(x=>x.amt<0)){c.fin=Math.max(0,c.fin);c.sch.forEach(x=>{x.amt=Math.max(0,x.amt);x.paid=Math.max(0,Math.min(x.paid,x.amt))});if(sum(c.sch,x=>x.amt-x.paid)<=0)c.status='closed'}DB.ver=4}
   if(DB.ver<5){DB.banks=DB.banks||defaultBanks();DB.credits=DB.credits||[];DB.capps=DB.capps||[];DB.ver=5}
+  if(DB.ver<6){ // stock stored as a plain count for IMEI products (or units for non-IMEI) could not be sold: convert
+    for(const k of Object.keys(DB.stock)){const [sid,pid]=k.split('|');const p=DB.products.find(x=>x.id===pid);if(!p||!p.serial||DB.stock[k]<=0)continue;
+      for(let i=0;i<DB.stock[k];i++){let im;do im=genImei();while(DB.units.some(u=>u.imei===im));DB.units.push({id:nid('n'),pid,sid,imei:im,st:'in',cost:p.cost||0,in:today(),rcp:null})}delete DB.stock[k]}
+    for(const u of DB.units)if(u.st==='in'){const p=DB.products.find(x=>x.id===u.pid);if(p&&!p.serial){p.serial=true}}
+    DB.ver=6}
 }
 let _saveT;
 function save(now){
@@ -1084,7 +1102,7 @@ PAGES.pos=()=>{
     ${S.tradeIn?`<div class="tot"><span>Trade-in: ${esc(S.tradeIn.desc)} <button class="btn s" data-a="tradeDel">×</button></span><span>−${fmt(S.tradeIn.val)}</span></div>`:''}
     <div class="tot big"><span>${t('Итого')}</span><span>${money(tt.total)}</span></div>
     <div class="row" style="margin:10px 0"><button class="btn s" data-a="cartDisc" ${S.cart.length?'':'disabled'}>% ${t('Скидка на чек')}</button><button class="btn s" data-a="tradeIn" ${S.cart.length?'':'disabled'}>${ic('recycle')}${t('Сдать старый телефон')}</button></div>
-    <div class="g3 paybtns"><button class="btn p big" data-a="checkout" data-id="cash" ${S.cart.length&&sh?'':'disabled'}>${t('Оплата')}</button><button class="btn m big" data-a="checkout" data-id="nasiya" ${S.cart.length&&sh?'':'disabled'}>${t('Рассрочка')}</button><button class="btn big cr" data-a="checkout" data-id="credit" ${S.cart.length&&sh?'':'disabled'}>${t('Кредит')}</button></div>
+    ${sh?'':`<button class="btn m big" data-a="shiftOpen" style="width:100%;margin-bottom:8px">${t('Сначала откройте смену')}</button>`}<div class="g3 paybtns"><button class="btn p big" data-a="checkout" data-id="cash" ${S.cart.length&&sh?'':'disabled'}>${t('Оплата')}</button><button class="btn m big" data-a="checkout" data-id="nasiya" ${S.cart.length&&sh?'':'disabled'}>${t('Рассрочка')}</button><button class="btn big cr" data-a="checkout" data-id="credit" ${S.cart.length&&sh?'':'disabled'}>${t('Кредит')}</button></div>
     ${DB.settings.usd?`<div class="sm mute r" style="margin-top:6px">≈ $${(tt.total/DB.settings.usd).toFixed(0)} · ${t('курс')} ${fmt(DB.settings.usd)}</div>`:''}
    </div></div></div>`;
 };
@@ -1100,11 +1118,12 @@ function addUnit(u){if(S.cart.some(l=>l.uid===u.id))return toast(t('Этот IME
   S.cart.push({pid:p.id,name:p.name,q:1,price:p.price,cost:u.cost||p.cost,disc:0,imei:u.imei,uid:u.id});toast(t('Добавлено: {n}',{n:p.name}),'ok')}
 A.addCart=id=>{const p=prod(id);const n=qty(S.sid,id);
   if(p.serial){const us=DB.units.filter(u=>u.pid===id&&u.sid===S.sid&&u.st==='in'&&!S.cart.some(l=>l.uid===u.id));
-    if(!us.length)return toast(t('Нет в наличии в этом магазине'),'bad');
+    if(!us.length)return toast(whereElse(id),'bad');
     if(us.length===1){addUnit(us[0]);render();return}
     openM(()=>`${mhead(esc(p.name),t('Выберите серийный номер / IMEI'))}<div class="mb"><div class="tw"><table><tbody>${us.map(u=>`<tr class="cl" data-a="pickUnit" data-id="${u.id}"><td class="b">${esc(u.imei)}</td><td class="sm mute">${t('приход')} ${fdate(u.in)}</td><td class="n">${fmt(p.price)}</td></tr>`).join('')}</tbody></table></div></div>`);return}
-  const inCart=sum(S.cart.filter(l=>l.pid===id),l=>l.q);if(inCart>=n)return toast(t('Нет в наличии в этом магазине'),'bad');
+  const inCart=sum(S.cart.filter(l=>l.pid===id),l=>l.q);if(inCart>=n)return toast(n?t('Больше нет: в этом магазине {n} шт.',{n}):whereElse(id),'bad');
   const l=S.cart.find(l=>l.pid===id);if(l)l.q++;else S.cart.push({pid:id,name:p.name,q:1,price:p.price,cost:p.cost,disc:0});render()};
+function whereElse(pid){const o=DB.stores.filter(s=>s.id!==S.sid&&qty(s.id,pid)>0).map(s=>`${s.name} — ${qty(s.id,pid)}`);return o.length?t('В этом магазине нет. Есть: {w}. Переместите товар через «Склад → Перемещение».',{w:o.join(', ')}):t('Нет в наличии. Добавьте товар через «Склад → Приход».')}
 A.pickUnit=id=>{addUnit(byId('units',id));closeM();render()};
 A.cq=(i,el)=>{const l=S.cart[i];const d=+el.dataset.d;if(d>0&&l.q>=qty(S.sid,l.pid))return toast(t('Больше нет на складе'),'bad');l.q+=d;if(l.q<=0)S.cart.splice(i,1);render()};
 A.cdel=i=>{S.cart.splice(+i,1);if(!S.cart.length){S.tradeIn=null;S.cartDisc=0}render()};
@@ -1493,12 +1512,13 @@ A.prodEdit=id=>{const p=id?prod(id):{serial:true,warranty:12,min:DB.settings.low
   <div class="g2"><div class="f"><label>${t('Категория')}</label><select id="p_cat">${DB.cats.map(c=>opt(c.id,t(c.name),p.cat)).join('')}</select></div><div class="f"><label>${t('Бренд')}</label><select id="p_brand">${opt('','—',p.brand)}${DB.brands.map(b=>opt(b.id,b.name,p.brand)).join('')}</select></div>
   <div class="f"><label>${t('Себестоимость')}</label><input id="p_cost" inputmode="numeric" value="${p.cost||''}"></div><div class="f"><label>${t('Цена продажи')} *</label><input id="p_price" inputmode="numeric" value="${p.price||''}"></div>
   <div class="f"><label>${t('Артикул')}</label><input id="p_sku" value="${esc(p.sku||'EL'+(1001+DB.products.length))}"></div><div class="f"><label>${t('Штрихкод')}</label><input id="p_barcode" value="${esc(p.barcode||'')}"></div>
-  <div class="f"><label>${t('Гарантия, мес')}</label><input id="p_warranty" inputmode="numeric" value="${p.warranty??0}"></div><div class="f"><label>${t('Мин. остаток')}</label><input id="p_min" inputmode="numeric" value="${p.min??2}"></div></div>
-  <label class="row" style="color:var(--ink);font-size:15px"><input type="checkbox" id="p_serial" ${p.serial?'checked':''} ${id&&DB.units.some(u=>u.pid===id)?'disabled':''} style="width:20px;min-height:20px"> ${t('Учёт по IMEI / серийным номерам')}</label></div>
+  <div class="f"><label>${t('Гарантия, мес')}</label><input id="p_warranty" inputmode="numeric" value="${p.warranty??0}"></div><div class="f"><label>${t('Мин. остаток для предупреждения')}</label><input id="p_min" inputmode="numeric" value="${p.min??2}"><div class="hint">${t('Это не количество на складе. Когда останется меньше, товар попадёт в «Мало на складе».')}</div></div></div>
+  ${id?`<div class="info">${t('Сейчас на складе: {n} шт. Чтобы добавить товар, сделайте «Приход» в разделе «Склад».',{n:qtyAll(id)})}</div>`:DB.stores.length?`<div class="g2"><div class="f"><label>${t('Сколько есть сейчас, шт')}</label><input id="p_q0" inputmode="numeric" placeholder="0"></div><div class="f"><label>${t('Где лежит')}</label><select id="p_sid0">${DB.stores.map(s=>opt(s.id,s.name,S.sid!=='all'?S.sid:(DB.stores.find(x=>x.type==='store')||DB.stores[0]).id)).join('')}</select></div></div>`:`<div class="alert">${t('Сначала добавьте магазин в разделе «Магазины», потом укажете, сколько товара есть.')}</div>`}
+  <label class="row" style="color:var(--ink);font-size:15px"><input type="checkbox" id="p_serial" ${p.serial?'checked':''} ${id&&(DB.units.some(u=>u.pid===id)||Object.keys(DB.stock).some(k=>k.endsWith('|'+id)))?'disabled':''} style="width:20px;min-height:20px"> ${t('Учёт по IMEI / серийным номерам')}</label><div class="hint">${t('Включайте для телефонов, ноутбуков и техники с серийным номером. Для аксессуаров выключите.')}</div></div>
   <div class="mf"><button class="btn p" data-a="prodSave" data-id="${id||''}">${t('Сохранить')}</button></div>`,'w')};
 A.prodSave=id=>{const g=k=>$('#p_'+k).value.trim();if(!g('name')||!num(g('price')))return toast(t('Заполните название и цену'),'bad');
   const d={name:g('name'),cat:g('cat'),brand:g('brand'),cost:num(g('cost')),price:num(g('price')),sku:g('sku'),barcode:g('barcode'),warranty:num(g('warranty')),min:num(g('min')),serial:$('#p_serial').checked};
-  if(id){const p=prod(id);if(p.price!==d.price)logA('Изменена цена',`${p.name}: ${fmt(p.price)} → ${fmt(d.price)}`);Object.assign(p,d)}else{DB.products.push({id:nid('p'),...d});logA('Новый товар',d.name)}save();closeM();if(MS.length)drawM();render();toast(t('Сохранено'),'ok')};
+  if(id){const p=prod(id);if(p.price!==d.price)logA('Изменена цена',`${p.name}: ${fmt(p.price)} → ${fmt(d.price)}`);Object.assign(p,d)}else{const np={id:nid('p'),...d};DB.products.push(np);logA('Новый товар',d.name);const q0=Math.max(0,Math.round(num($('#p_q0')?.value||0))),sid0=$('#p_sid0')?.value;if(q0&&sid0)stockIn(sid0,np,q0,np.cost,t('Начальный остаток'))}save();closeM();if(MS.length)drawM();render();toast(t('Сохранено'),'ok')};
 A.openUnit=id=>{hideDD();const u=byId('units',id);const p=prod(u.pid);const s=u.sale&&byId('sales',u.sale);const it=s?.items.find(i=>i.uid===id||i.imei===u.imei);const mv=DB.moves.filter(m=>m.imei===u.imei);
   openM(()=>`${mhead('IMEI '+esc(u.imei),esc(p?.name))}<div class="mb"><dl class="kv"><dt>${t('Статус')}</dt><dd>${unitSt(u.st)}</dd><dt>${t('Магазин')}</dt><dd>${esc(storeName(u.sid))}</dd><dt>${t('Приход')}</dt><dd>${fdate(u.in)}</dd>${can('reports')?`<dt>${t('Себестоимость')}</dt><dd>${fmt(u.cost)}</dd>`:''}
   ${s?`<dt>${t('Продажа')}</dt><dd><a href="#" data-a="openSale" data-id="${s.id}">#${s.no}</a> · ${fdate(s.date)}</dd><dt>${t('Клиент')}</dt><dd>${s.cid?`<a href="#" data-a="openClient" data-id="${s.cid}">${esc(custName(s.cid))}</a>`:'—'}</dd><dt>${t('Гарантия до')}</dt><dd>${it?.wu?`${fdate(it.wu)} ${it.wu>=today()?tag(t('Действует'),'ok'):tag(t('Истекла'),'bad')}`:'—'}</dd>`:''}</dl>
@@ -1536,10 +1556,10 @@ A.audNew=()=>{const sid=S.sid==='all'?defSid():S.sid;S.aud={sid,cnt:{},imeis:''}
 function audHTML(){const a=S.aud;const ps=DB.products.filter(p=>qty(a.sid,p.id)>0||a.cnt[p.id]!=null);
   return `${mhead(t('Инвентаризация'),t('Введите фактическое количество. Для товаров с IMEI — отсканируйте все номера в поле ниже.'))}<div class="mb"><div class="row" style="margin-bottom:10px"><select data-c="audSid" style="width:auto">${DB.stores.map(s=>opt(s.id,s.name,a.sid)).join('')}</select></div>
   <div class="g2"><div><div class="tw" style="max-height:440px;overflow:auto"><table><thead><tr><th>${t('Товар')}</th><th class="n">${t('По учёту')}</th><th class="n" style="width:100px">${t('Факт')}</th></tr></thead><tbody>${ps.filter(p=>!p.serial).map(p=>`<tr><td>${esc(p.name)}</td><td class="n">${qty(a.sid,p.id)}</td><td><input inputmode="numeric" data-i="audCnt" data-n="${p.id}" value="${a.cnt[p.id]??''}" placeholder="${qty(a.sid,p.id)}" style="min-height:34px"></td></tr>`).join('')}</tbody></table></div></div>
-  <div><label>${t('Отсканированные IMEI ({n} по учёту)',{n:DB.units.filter(u=>u.sid===a.sid&&u.st==='in').length})}</label><textarea id="audIm" data-i="audIm" style="min-height:300px;font:13px ui-monospace,monospace">${esc(a.imeis)}</textarea><button class="btn s" data-a="audFill" style="margin-top:6px">${t('Заполнить по учёту (демо)')}</button></div></div></div>
+  <div><label>${t('Отсканированные IMEI ({n} по учёту)',{n:DB.units.filter(u=>u.sid===a.sid&&u.st==='in').length})}</label><textarea id="audIm" data-i="audIm" style="min-height:300px;font:13px ui-monospace,monospace">${esc(a.imeis)}</textarea><button class="btn s" data-a="audFill" style="margin-top:6px">${t('Заполнить по учёту')}</button></div></div></div>
   <div class="mf"><button class="btn p" data-a="audSave">${t('Завершить и скорректировать')}</button></div>`}
 I.audSid=el=>{S.aud={sid:el.value,cnt:{},imeis:''};drawM()};I.audCnt=el=>{S.aud.cnt[el.dataset.n]=el.value===''?null:num(el.value)};I.audIm=el=>{S.aud.imeis=el.value};
-A.audFill=()=>{const us=DB.units.filter(u=>u.sid===S.aud.sid&&u.st==='in');S.aud.imeis=us.slice(0,Math.max(0,us.length-1)).map(u=>u.imei).join('\n');drawM();toast(t('Один IMEI специально пропущен, чтобы показать недостачу'))};
+A.audFill=()=>{const us=DB.units.filter(u=>u.sid===S.aud.sid&&u.st==='in');S.aud.imeis=us.map(u=>u.imei).join('\n');drawM()};
 A.audSave=()=>{const a=S.aud;const lines=[];let val=0;
   for(const p of DB.products.filter(p=>!p.serial)){const c=a.cnt[p.id];if(c==null)continue;const exp=qty(a.sid,p.id);const d=c-exp;lines.push({pid:p.id,exp,act:c,diff:d});if(d){stockAdd(a.sid,p.id,d);mv('adjust',a.sid,p.id,d,'aud');val+=d*p.cost}}
   const scanned=new Set(a.imeis.split(/\s+/).filter(Boolean));if(scanned.size){const us=DB.units.filter(u=>u.sid===a.sid&&u.st==='in');const byP=groupBy(us,u=>u.pid);
@@ -1600,6 +1620,11 @@ A.svOpen=id=>{const x=byId('service',id);openM(()=>`${mhead(t('Заявка №{
   ${x.warranty?'':`<div class="f"><label>${t('Стоимость ремонта')}</label><input id="sv_cost" inputmode="numeric" value="${x.cost||''}"></div>`}<div class="f"><label>${t('Комментарий')}</label><textarea id="sv_notes">${esc(x.notes||'')}</textarea></div></div><div class="mf"><button class="btn p" data-a="svUpd" data-id="${id}">${t('Сохранить')}</button></div>`)};
 A.svSt=(id,el)=>{byId('service',id).status=el.dataset.k;save();drawM();render()};
 A.svUpd=id=>{const x=byId('service',id);x.notes=$('#sv_notes').value;if($('#sv_cost'))x.cost=num($('#sv_cost').value);save();closeM();render()};
+
+// add stock for a product: creates a receipt; serial products get generated IMEIs
+function stockIn(sid,p,q,cost,sup){DB.seq.r=(DB.seq.r||0);const r={id:nid('r'),no:DB.seq.r,date:today(),sid,supplier:sup||'—',u:S.user.id,items:[]};const it={pid:p.id,q,cost:cost||0,imeis:[]};
+  if(p.serial){for(let k=0;k<q;k++){let im;do im=genImei();while(DB.units.some(u=>u.imei===im));it.imeis.push(im);DB.units.push({id:nid('n'),pid:p.id,sid,imei:im,st:'in',cost:cost||0,in:today(),rcp:r.id})}}else stockAdd(sid,p.id,q);
+  mv('in',sid,p.id,q,r.id);r.items.push(it);r.total=q*(cost||0);DB.receipts.push(r);logA('Приход',`№${r.no} ${fmt(r.total)}`)}
 
 // ===== reports =====
 PAGES.reports=()=>{
