@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aktiv Savdo Beta</title>
 <meta name="claude:search" content="Кассовая система (POS) для сети магазинов электроники с продажами в рассрочку до 18 месяцев. Вход по PIN, касса с IMEI и гарантией, база клиентов, долги и график платежей, склад с приходом и перемещениями, отчёты. Тёмно-синий интерфейс с малиновыми акцентами, русский и узбекский язык.">
+<meta name="theme-color" content="#14306e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +90,7 @@ main{display:flex;flex-direction:column;min-height:100vh}
 .kpi .v{font:700 clamp(19px,1.9vw,26px) "Onest",system-ui,sans-serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .s{font-size:13px;margin-top:2px;color:var(--mute)}
 .kpi.hl{background:var(--navy);color:#fff;border-color:var(--navy)}.kpi.hl .l,.kpi.hl .s{color:#b8c4e6}
+.gk{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}a.kpi{display:block;text-decoration:none}a.kpi:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
 .kpi.mg{border-left:4px solid var(--mag)}
 .band{background:var(--navy);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:16px}
 .band .mute{color:#b8c4e6}
@@ -109,7 +111,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .grade{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font-weight:800;font-family:"Onest",system-ui,sans-serif}
 .grade.A{background:var(--okbg);color:var(--ok)}.grade.B{background:var(--infobg);color:var(--info)}.grade.C{background:var(--warnbg);color:var(--warn)}.grade.D{background:var(--badbg);color:var(--bad)}.grade.N{background:var(--panel2);color:var(--mute)}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
-.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+.tabs button{flex:none;border:0;background:none;padding:10px 14px;font-weight:600;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--mag)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:6px 13px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:36px}
@@ -268,6 +270,13 @@ body.simple .tile b{font-size:17px}
 
 .beta{display:inline-block;vertical-align:middle;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#f5b400;color:#0b1f4b;border-radius:6px;padding:2px 6px;margin-left:4px}
 
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.plan{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 12px;text-align:start;cursor:pointer;min-height:60px;display:flex;flex-direction:column;gap:2px}
+.plan b{font-size:16px}.plan span{font-size:13px;color:var(--mute)}.plan:hover{border-color:var(--mute)}.plan:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.plan.on{background:var(--navy);border-color:var(--navy);color:#fff}.plan.on span{color:#b8c4e6}
+.other{margin-top:8px;font-size:13.5px}.other input{width:76px;min-height:38px}.bigin{font-size:22px;font-weight:700}
+.ln0{border:0;border-top:1px solid var(--line);margin:8px 0}.co2 .tot.big{font-size:20px}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -359,7 +368,7 @@ const UZ={
 "Откуда":"Qayerdan","Отличный плательщик":"A’lo to‘lovchi","Отмена":"Bekor qilish","Отменён":"Bekor qilingan","Отменённые":"Bekor qilinganlar","Отметка об оплате":"To‘lov belgisi",
 "Отправить":"Jo‘natish","Отправлено. Ожидает приёма в {s}":"Jo‘natildi. {s} da qabul kutilmoqda","Отсканированные IMEI ({n} по учёту)":"Skanerlangan IMEI (hisobda {n})","Отчёты":"Hisobotlar",
 "Отчёты и себестоимость":"Hisobotlar va tannarx","Оформить возврат":"Qaytarishni rasmiylashtirish","Оформить рассрочку":"Nasiyani rasmiylashtirish","Оформлена рассрочка":"Nasiya rasmiylashtirildi",
-"Оценка, сум":"Baho, so‘m","Очистить":"Tozalash","Очистить всё (чистая база)":"Hammasini tozalash (toza baza)","ПИНФЛ":"JSHSHIR","Партнёр":"Hamkor","Партнёров":"Hamkorlar",
+"Оценка, $":"Baho, $","Очистить":"Tozalash","Очистить всё (чистая база)":"Hammasini tozalash (toza baza)","ПИНФЛ":"JSHSHIR","Партнёр":"Hamkor","Партнёров":"Hamkorlar",
 "Партнёрские магазины берут товар оптом в долг. Для них достаточно указать дату возврата долга — без помесячного графика.":"Hamkor do‘konlar tovarni ulgurji qarzga oladi. Ular uchun qarzni qaytarish sanasini yozish kifoya — oylik jadvalsiz.",
 "Партнёры (опт в долг)":"Hamkorlar (ulgurji qarz)","Паспорт":"Pasport","Паспорт (серия и номер)":"Pasport (seriya va raqam)","Первые взносы":"Boshlang‘ich to‘lovlar","Первый взнос":"Boshlang‘ich to‘lov",
 "Перевод":"O‘tkazma","Передумал":"Fikridan qaytdi","Перейти":"O‘tish","Перемещение":"Ko‘chirish","Перемещение (приход)":"Ko‘chirish (kirim)","Перемещение (расход)":"Ko‘chirish (chiqim)",
@@ -568,13 +577,13 @@ const UZ={
 "Продажа в рассрочку":"Nasiyaga sotish",
 "Продажа в кредит":"Kreditga sotish",
 "Главная: самые нужные кнопки и кто сегодня должен заплатить.":"Bosh sahifa: eng kerakli tugmalar va bugun kim to‘lashi kerakligi.",
-"Продажа в 3 шага: 1) нажмите на товар, 2) выберите клиента (нужно для рассрочки и кредита), 3) нажмите «Оплата», «Рассрочка» или «Кредит».":"Sotuv 3 qadamda: 1) tovarni bosing, 2) mijozni tanlang (nasiya va kredit uchun kerak), 3) «To‘lov», «Nasiya» yoki «Kredit» tugmasini bosing.",
+"Продажа в 3 шага: 1) нажмите на товар, 2) нажмите «Оплата», «Рассрочка» или «Кредит», 3) для рассрочки и кредита выберите клиента и срок.":"Sotuv 3 qadamda: 1) tovarni bosing, 2) «To‘lov», «Nasiya» yoki «Kredit» tugmasini bosing, 3) nasiya va kredit uchun mijoz va muddatni tanlang.",
 "Смена: откройте утром, закройте вечером. Здесь видно, сколько денег должно быть в кассе.":"Smena: ertalab oching, kechqurun yoping. Kassada qancha pul bo‘lishi kerakligi shu yerda ko‘rinadi.",
 "Все чеки. Нажмите на чек, чтобы распечатать его или оформить возврат.":"Barcha cheklar. Chekni chop etish yoki qaytarish uchun ustiga bosing.",
-"Список клиентов. Буква A — платит вовремя, D — часто опаздывает. Нажмите на клиента, чтобы увидеть всё о нём.":"Mijozlar ro‘yxati. A harfi — o‘z vaqtida to‘laydi, D — tez-tez kechiktiradi. Mijoz haqida hammasini ko‘rish uchun ustiga bosing.",
+"Список клиентов и сколько денег от них ожидается. Буква A — платит вовремя, D — часто опаздывает. Нажмите на клиента, чтобы увидеть всё о нём.":"Mijozlar ro‘yxati va ulardan qancha pul kutilayotgani. A harfi — o‘z vaqtida to‘laydi, D — tez-tez kechiktiradi. Mijoz haqida hammasini ko‘rish uchun ustiga bosing.",
 "Кто сколько должен по рассрочке. Нажмите на договор и «Принять платёж», когда клиент приносит деньги.":"Kim nasiya bo‘yicha qancha qarz. Mijoz pul olib kelganda shartnomani bosib, «To‘lov qabul qilish»ni bosing.",
 "Продажи в кредит через банк. Здесь видно, какие деньги банк ещё не перечислил.":"Bank orqali kreditga sotuvlar. Bank hali qaysi pullarni o‘tkazmagani shu yerda ko‘rinadi.",
-"Сколько товара в каждом магазине. Приход — новый товар от поставщика, перемещение — отправить товар в другой магазин.":"Har bir do‘konda qancha tovar bor. Kirim — yetkazib beruvchidan yangi tovar, ko‘chirish — tovarni boshqa do‘konga jo‘natish.",
+"Сколько товара в каждом магазине. Приход — новый товар от поставщика, перемещение — отправить товар в другой магазин, «Партнёрам» — отдать товар партнёру в долг.":"Har bir do‘konda qancha tovar bor. Kirim — yetkazib beruvchidan yangi tovar, ko‘chirish — tovarni boshqa do‘konga jo‘natish, «Hamkorlarga» — tovarni hamkorga qarzga berish.",
 "Ваши магазины и партнёры, которые берут товар в долг.":"Do‘konlaringiz va tovarni qarzga oladigan hamkorlar.",
 "Введите IMEI — увидите, есть ли гарантия. Здесь же принимаете телефон в ремонт.":"IMEI kiriting — kafolat bor-yo‘qligini ko‘rasiz. Telefonni ta’mirga ham shu yerda qabul qilasiz.",
 "Отчёты: сколько продали и заработали, кто должен.":"Hisobotlar: qancha sotildi va topildi, kim qarzdor.",
@@ -595,7 +604,105 @@ const UZ={
 "В этом магазине нет. Есть: {w}. Переместите товар через «Склад → Перемещение».":"Bu do‘konda yo‘q. Bor: {w}. Tovarni «Ombor → Ko‘chirish» orqali o‘tkazing.",
 "Нет в наличии. Добавьте товар через «Склад → Приход».":"Mavjud emas. Tovarni «Ombor → Kirim» orqali qo‘shing.",
 "Сначала откройте смену":"Avval smenani oching",
-"Заполнить по учёту":"Hisob bo‘yicha to‘ldirish"
+"Заполнить по учёту":"Hisob bo‘yicha to‘ldirish",
+"Ожидается до конца месяца":"Oy oxirigacha kutilmoqda",
+"без просроченных":"muddati o‘tganlarsiz",
+"Ожидается в следующем месяце":"Keyingi oyda kutilmoqda",
+"Итого по списку":"Ro‘yxat bo‘yicha jami",
+"ещё в пути":"yana yo‘lda",
+"Общая сумма склада по цене продажи":"Ombordagi jami summa, sotuv narxida",
+"Общая сумма по себестоимости":"Jami summa, tannarx bo‘yicha",
+"Передано партнёрам":"Hamkorlarga berilgan",
+"Товар уходит с вашего склада, а его сумма записывается партнёру в долг":"Tovar omboringizdan chiqadi, summasi esa hamkorga qarz qilib yoziladi",
+"Передать партнёру":"Hamkorga berish",
+"Партнёрам":"Hamkorlarga",
+"Сумма по себестоимости":"Tannarx summasi",
+"Сумма по цене продажи":"Sotuv narxi summasi",
+"цена в магазине":"do‘kondagi narx",
+"Передача товара партнёру":"Hamkorga tovar berish",
+"Товар спишется со склада, сумма станет долгом партнёра":"Tovar ombordan chiqariladi, summa hamkorning qarzi bo‘ladi",
+"Сначала добавьте партнёра":"Avval hamkor qo‘shing",
+"Укажите дату возврата долга":"Qarzni qaytarish sanasini kiriting",
+"Укажите цену: {n}":"Narxini kiriting: {n}",
+"Передано партнёру: {a}":"Hamkorga berildi: {a}",
+"Общий долг клиентов":"Mijozlarning umumiy qarzi",
+"Общий долг":"Umumiy qarz",
+"Ваш общий долг на {d}":"{d} holatiga umumiy qarzingiz",
+"Остаток по договору":"Shartnoma bo‘yicha qoldiq",
+"Наличные за день":"Kunlik naqd pul",
+"деньги из кассы":"kassadan pul",
+"Создана чистая база":"Toza baza yaratildi",
+"Добавлены тестовые данные":"Test ma’lumotlari qo‘shildi",
+"Удалены тестовые данные":"Test ma’lumotlari o‘chirildi",
+"Тестовые данные добавлены":"Test ma’lumotlari qo‘shildi",
+"Тестовые данные удалены":"Test ma’lumotlari o‘chirildi",
+"Удалить тестовые магазины, товары, клиентов, партнёров и их продажи? Ваши записи останутся.":"Test do‘konlar, tovarlar, mijozlar, hamkorlar va ularning savdolari o‘chirilsinmi? Sizning yozuvlaringiz qoladi.",
+"Удалить":"O‘chirish",
+"Не нужно":"Kerak emas",
+"Добавить":"Qo‘shish",
+"Добавить тестовые товары, клиентов и продажи, чтобы попробовать программу? Ваши записи не изменятся, а тестовые можно удалить в настройках.":"Dasturni sinab ko‘rish uchun test tovarlar, mijozlar va savdolar qo‘shilsinmi? Yozuvlaringiz o‘zgarmaydi, test yozuvlarini sozlamalarda o‘chirish mumkin.",
+"Тестовые данные":"Test ma’lumotlari",
+"Магазины, товары, клиенты, партнёры и продажи с пометкой (test), чтобы попробовать программу.":"Dasturni sinab ko‘rish uchun (test) belgili do‘konlar, tovarlar, mijozlar, hamkorlar va savdolar.",
+"Удалить тестовые данные":"Test ma’lumotlarini o‘chirish",
+"Добавить тестовые данные":"Test ma’lumotlarini qo‘shish",
+"Рассрочка: кто покупает?":"Nasiya: kim olyapti?",
+"Кредит: кто покупает?":"Kredit: kim olyapti?",
+"Такого клиента нет. Нажмите «Новый», имя или телефон уже подставятся.":"Bunday mijoz yo‘q. «Yangi» tugmasini bosing, ism yoki telefon o‘zi yoziladi.",
+"1. Сколько клиент платит сейчас":"1. Mijoz hozir qancha to‘laydi",
+"Без взноса":"To‘lovsiz",
+"2. На сколько месяцев":"2. Necha oyga",
+"Другой срок (1–{m} мес)":"Boshqa muddat (1–{m} oy)",
+"Изменить наценку, день оплаты, поручителя":"Ustama, to‘lov kuni, kafilni o‘zgartirish",
+"1. Какой банк дал кредит":"1. Qaysi bank kredit berdi",
+"Первый взнос и № заявки (если есть)":"Boshlang‘ich to‘lov va ariza № (bo‘lsa)",
+"в месяц":"oyiga",
+"Сейчас":"Hozir",
+"Каждый месяц":"Har oy",
+"Первый платёж":"Birinchi to‘lov",
+"Показать график платежей":"To‘lov jadvalini ko‘rsatish",
+"Магазин получит через {d} дн.":"Do‘kon {d} kunda oladi",
+"Дополнительно: адрес, работа, лимит, поручитель":"Qo‘shimcha: manzil, ish, limit, kafil",
+"Один товар продан на двух устройствах":"Bitta tovar ikki qurilmada sotilgan",
+"Продано больше, чем было на складе":"Ombordagidan ko‘p sotilgan",
+"Клиент заплатил больше долга":"Mijoz qarzidan ko‘p to‘lagan",
+"Синхронизация…":"Sinxronlanmoqda…",
+"Синхронизировано":"Sinxronlangan",
+"Нет связи":"Aloqa yo‘q",
+"ждут отправки":"yuborilishini kutmoqda",
+"Войдите в общую базу":"Umumiy bazaga kiring",
+"Ошибка синхронизации":"Sinxronlash xatosi",
+"Общая база":"Umumiy baza",
+"Одна база для всех касс и магазинов":"Barcha kassa va do‘konlar uchun bitta baza",
+"Введите почту и пароль магазина. Они одни и те же на всех устройствах, а сотрудники дальше входят по своим PIN.":"Do‘kon pochtasi va parolini kiriting. Ular barcha qurilmalarda bir xil, xodimlar esa o‘z PIN kodi bilan kiradi.",
+"Адрес проекта Supabase":"Supabase loyihasi manzili",
+"Публичный ключ (publishable / anon)":"Ochiq kalit (publishable / anon)",
+"Почта магазина":"Do‘kon pochtasi",
+"Пароль":"Parol",
+"Подключить":"Ulash",
+"Заполните все поля":"Barcha maydonlarni to‘ldiring",
+"Этот браузер не даёт хранить базу. Откройте программу в Chrome.":"Bu brauzer bazani saqlashga ruxsat bermaydi. Dasturni Chrome’da oching.",
+"Подключаюсь…":"Ulanmoqda…",
+"В общей базе уже есть данные. На этом устройстве они заменят местные записи. Копия местных записей сохранится, её можно будет скачать в настройках.":"Umumiy bazada ma’lumotlar bor. Ular bu qurilmadagi yozuvlar o‘rnini egallaydi. Mahalliy yozuvlar nusxasi saqlanadi, uni sozlamalardan yuklab olish mumkin.",
+"Заменить и подключить":"Almashtirish va ulash",
+"Нет связи с базой. Проверьте интернет. Внутри окна Claude общая база не работает, откройте сайт программы.":"Baza bilan aloqa yo‘q. Internetni tekshiring. Claude oynasida umumiy baza ishlamaydi, dastur saytini oching.",
+"Неверная почта или пароль":"Pochta yoki parol noto‘g‘ri",
+"Сначала подтвердите почту по ссылке из письма":"Avval xatdagi havola orqali pochtani tasdiqlang",
+"Общая база ещё загружается с первого устройства. Попробуйте через минуту.":"Umumiy baza birinchi qurilmadan yuklanmoqda. Bir daqiqadan keyin urinib ko‘ring.",
+"Связь прервалась, ничего не изменилось. Попробуйте ещё раз.":"Aloqa uzildi, hech narsa o‘zgarmadi. Yana urinib ko‘ring.",
+"Общая база подключена":"Umumiy baza ulandi",
+"Не всё отправлено в общую базу. Сначала дождитесь синхронизации, иначе эти записи останутся только здесь.":"Hammasi umumiy bazaga yuborilmagan. Avval sinxronlashni kuting, aks holda bu yozuvlar faqat shu yerda qoladi.",
+"Отключить это устройство от общей базы? Данные останутся на устройстве, но больше не будут обновляться.":"Bu qurilma umumiy bazadan uzilsinmi? Ma’lumotlar qurilmada qoladi, lekin yangilanmaydi.",
+"Отключить":"Uzish",
+"Нужно снова ввести пароль магазина. Программа работает, но записи пока не отправляются.":"Do‘kon parolini qayta kiritish kerak. Dastur ishlaydi, lekin yozuvlar hozircha yuborilmaydi.",
+"Это устройство":"Bu qurilma",
+"Последняя синхронизация":"Oxirgi sinxronlash",
+"Без интернета программа работает как обычно. Когда связь появится, всё отправится само.":"Internetsiz dastur odatdagidek ishlaydi. Aloqa paydo bo‘lganda hammasi o‘zi yuboriladi.",
+"Синхронизировать сейчас":"Hozir sinxronlash",
+"Скачать прежние местные данные":"Oldingi mahalliy ma’lumotlarni yuklab olish",
+"Сначала отключите устройство: Настройки → Общая база":"Avval qurilmani uzing: Sozlamalar → Umumiy baza",
+"Подключить к общей базе":"Umumiy bazaga ulash",
+"Работает и без интернета · общая база":"Internetsiz ham ishlaydi · umumiy baza",
+"Уже продан или перемещён с другого устройства: {n}":"Boshqa qurilmadan sotilgan yoki ko‘chirilgan: {n}"
 };
 
 // ===== utils =====
@@ -608,14 +715,16 @@ const nowStr=()=>{const d=new Date();return dstr(d)+'T'+pad(d.getHours())+':'+pa
 const pd=s=>{const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return dstr(d)};
 const addMonths=(s,n,day)=>{const d=pd(s);const y=d.getFullYear(),m=d.getMonth()+n;const last=new Date(y,m+1,0).getDate();return dstr(new Date(y,m,Math.min(day||d.getDate(),last)))};
+const monthEnd=n=>{const d=new Date();return dstr(new Date(d.getFullYear(),d.getMonth()+n+1,0))};
 const ddiff=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
-const fmt=n=>{n=Math.round(+n||0);const s=Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (n<0?'−':'')+s};
-const money=n=>fmt(n)+' '+t('сум');
+const fmt=n=>{n=Math.round((+n||0)*100)/100;const a=Math.abs(n),i=Math.floor(a),c=Math.round((a-i)*100);const s=i.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(c?'.'+String(c).padStart(2,'0'):'');return (n<0?'−':'')+s};
+const CUR='$';
+const money=n=>{const s=fmt(n);return s[0]==='−'?'−'+CUR+s.slice(1):CUR+s};
 const fdate=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4):'';
 const fdt=s=>s?fdate(s)+(s.length>10?' '+s.slice(11,16):''):'';
 const sum=(a,f=x=>x)=>a.reduce((s,x)=>s+(+f(x)||0),0);
 const num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.,-]/g,'').replace(',','.'));return isNaN(n)?0:n};
-const round1k=n=>Math.ceil(n/1000)*1000;
+const round1k=n=>Math.ceil(n); // округление вверх до целого доллара
 const groupBy=(a,f)=>a.reduce((m,x)=>{const k=f(x);(m[k]=m[k]||[]).push(x);return m},{});
 const uniq=a=>[...new Set(a)];
 const MONTHS_RU=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
@@ -663,13 +772,9 @@ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12
 const ic=(n,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${c}">${IC[n]||''}</svg>`;
 
 // ===== storage =====
-const KEY='aktivsavdo.beta', DBVER=6;
+const KEY='aktivsavdo.beta', DBVER=7;
 let DB=null, MEMONLY=false;
 const defSid=()=>(DB.stores.find(x=>x.type==='warehouse')||DB.stores[0])?.id||'';
-function load(){
-  try{const r=localStorage.getItem(KEY);if(r){DB=JSON.parse(r);const v0=DB.ver;migrate();if(DB.ver!==v0)save(true);return}}catch(e){MEMONLY=true}
-  DB=emptyDB();save(true);
-}
 function migrate(){ // version-based, never drops data
   DB.ver=DB.ver||1;
   if(DB.ver<2){DB.service=DB.service||[];DB.partners=DB.partners||[];DB.pdebts=DB.pdebts||[];DB.ver=2}
@@ -681,16 +786,20 @@ function migrate(){ // version-based, never drops data
       for(let i=0;i<DB.stock[k];i++){let im;do im=genImei();while(DB.units.some(u=>u.imei===im));DB.units.push({id:nid('n'),pid,sid,imei:im,st:'in',cost:p.cost||0,in:today(),rcp:null})}delete DB.stock[k]}
     for(const u of DB.units)if(u.st==='in'){const p=DB.products.find(x=>x.id===u.pid);if(p&&!p.serial){p.serial=true}}
     DB.ver=6}
+  if(DB.ver<7){for(const x of DB.log)x.id=x.id||nid('lg');DB.ver=7} // log entries get ids for the shared base
 }
-let _saveT;
+let _saveT=null;
 function save(now){
-  _si=null;
-  clearTimeout(_saveT);
-  const f=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){MEMONLY=true}};
-  now?f():_saveT=setTimeout(f,250);
+  _si=null;DIRTY=true;
+  clearTimeout(_saveT);_saveT=null;
+  if(now)persist();else _saveT=setTimeout(()=>persist(),250);
+  syncSoon();
 }
-function nid(p){DB.seq[p]=(DB.seq[p]||0)+1;return p+DB.seq[p]}
-function logA(action,ref){DB.log.unshift({d:nowStr(),u:S.user?.id,a:action,r:ref||''});if(DB.log.length>1500)DB.log.length=1500}
+// ids and document numbers carry the device number, so devices without internet never create the same one
+const devP=sep=>DB.dev>1?DB.dev+sep:'';
+function nid(p){DB.seq[p]=(DB.seq[p]||0)+1;return p+devP('_')+DB.seq[p]}
+const docNo=(p,add=0)=>DB.dev>1?devP('-')+(add+DB.seq[p]):add+DB.seq[p];
+function logA(action,ref){DB.log.unshift({id:nid('lg'),d:nowStr(),u:S.user?.id,a:action,r:ref||''});if(DB.log.length>1500)DB.log.length=1500}
 
 // ===== lookups =====
 const byId=(c,id)=>DB[c].find(x=>x.id===id);
@@ -747,20 +856,23 @@ function applyPay(c,amount,date){
 }
 function custStats(id){
   const cs=DB.insts.filter(c=>c.cid===id&&c.status!=='cancelled');
-  let rem=0,od=0,odDays=0,dueCnt=0,onTime=0;
-  const td=today();
+  let rem=0,od=0,odDays=0,dueCnt=0,onTime=0,thisM=0,nextM=0,next=null;
+  const td=today(),me=monthEnd(0),nme=monthEnd(1); // expected by the end of this month / during the next one
+
   for(const c of cs){const s=instStat(c);rem+=s.rem;od+=s.odAmt;odDays=Math.max(odDays,s.odDays);
+    if(s.next){const a=s.next.amt-s.next.paid;if(!next||s.next.due<next.due)next={due:s.next.due,amt:a};else if(s.next.due===next.due)next.amt+=a}
+    for(const x of c.sch){const a=x.amt-x.paid;if(a<=0||x.due<td)continue;if(x.due<=me)thisM+=a;else if(x.due<=nme)nextM+=a}
     for(const x of c.sch){if(x.due<td||x.paid>=x.amt&&x.due<=td){dueCnt++;if(x.paid>=x.amt&&x.pd&&ddiff(x.pd,x.due)<=3)onTime++}}}
   const pdebt=0;
   let grade='N';
   if(dueCnt>=1){const r=onTime/dueCnt;grade=od>0&&odDays>30?'D':r>=.9&&!od?'A':r>=.7?'B':r>=.45?'C':'D'}
-  return {rem,od,odDays,grade,contracts:cs.length,active:cs.filter(c=>instStat(c).rem>0).length,ratio:dueCnt?onTime/dueCnt:null,pdebt};
+  return {rem,od,odDays,grade,contracts:cs.length,active:cs.filter(c=>instStat(c).rem>0).length,ratio:dueCnt?onTime/dueCnt:null,pdebt,thisM,nextM,next};
 }
 const gradeHint=g=>({A:t('Отличный плательщик'),B:t('Хороший плательщик'),C:t('Бывают задержки'),D:t('Рискованный клиент'),N:t('Нет истории')})[g];
 
 // ===== permissions =====
-const PERMS=['dash','pos','shift','sales','returns','clients','debts','stock','stock_edit','stores','service','reports','settings','discount'];
-const ROLE_DEF={owner:PERMS,manager:PERMS.filter(p=>p!=='settings'),cashier:['dash','pos','shift','sales','clients','debts','stock','service'],storekeeper:['dash','stock','stock_edit','service']};
+const PERMS=['dash','pos','sales','returns','clients','debts','stock','stock_edit','stores','service','reports','settings','discount'];
+const ROLE_DEF={owner:PERMS,manager:PERMS.filter(p=>p!=='settings'),cashier:['dash','pos','sales','clients','debts','stock','service'],storekeeper:['dash','stock','stock_edit','service']};
 const ROLE_NAME={owner:'Владелец',manager:'Управляющий',cashier:'Кассир',storekeeper:'Кладовщик'};
 const can=p=>S.user&&(S.user.perms||ROLE_DEF[S.user.role]||[]).includes(p);
 const allStores=()=>S.user&&(S.user.role==='owner'||S.user.role==='manager');
@@ -771,7 +883,10 @@ function sessSave(){try{localStorage.setItem('elpos.sess',JSON.stringify({u:S.us
 function sessLoad(){try{const s=JSON.parse(localStorage.getItem('elpos.sess')||'null');if(s&&s.u){const u=user(s.u);if(u&&u.active!==false){S.user=u;S.sid=s.sid||u.sid}}}catch(e){}}
 const curStore=()=>S.sid; // 'all' or id
 const inScope=sid=>S.sid==='all'||sid===S.sid;
-const openShift=sid=>DB.shifts.find(s=>s.sid===sid&&!s.closeAt);
+// net cash that came into a store on a given day: sales + instalment and partner payments - expenses - refunds
+function dayCash(sid,d=today()){const on=x=>x.sid===sid&&x.d.startsWith(d);
+  return sum(DB.sales.filter(s=>s.sid===sid&&s.date.startsWith(d)&&s.pay!=='nasiya'),s=>s.paid.cash||0)+sum(DB.pays.filter(p=>on(p)&&p.m==='cash'),p=>p.amt)
+    +sum(DB.pdebts.flatMap(x=>x.pays.map(p=>({...p,sid:p.sid||x.sid}))).filter(p=>on(p)&&p.m==='cash'),p=>p.amt)-sum(DB.expenses.filter(on),e=>e.amt)-sum(DB.returns.filter(q=>on(q)&&q.m==='cash'),q=>q.amt)}
 
 // ===== modal / toast / ui =====
 const MS=[];
@@ -833,6 +948,32 @@ function drawChart(svg,{labels,series,stack,line}){
 const fmtShort=n=>n>=1e9?(n/1e9).toFixed(1)+t(' млрд'):n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+t(' млн'):n>=1e3?Math.round(n/1e3)+t(' тыс'):String(Math.round(n));
 const chartRO=new ResizeObserver(()=>drawCharts());
 
+// ===== storage on this device: IndexedDB (large, survives restarts), localStorage only as a fallback =====
+let IDBH=null;
+const idbOpen=()=>new Promise((ok,no)=>{try{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>no(r.error)}catch(e){no(e)}});
+const idbGet=k=>new Promise((ok,no)=>{const r=IDBH.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+// writes several keys in one transaction: the base and the sync position never get out of step
+function idbPut(o){return new Promise((ok,no)=>{const tx=IDBH.transaction('kv','readwrite',{durability:'strict'}),s=tx.objectStore('kv');for(const k in o)o[k]===undefined?s.delete(k):s.put(o[k],k);tx.oncomplete=()=>ok();tx.onerror=tx.onabort=()=>no(tx.error);if(tx.commit)tx.commit()})}
+const TABS='BroadcastChannel' in window?new BroadcastChannel(KEY):null;
+function persist(extra){ // extra: sync state saved together with the base
+  clearTimeout(_saveT);_saveT=null;const db=JSON.stringify(DB);
+  if(!IDBH){try{localStorage.setItem(KEY,db);MEMONLY=false}catch(e){MEMONLY=true}return Promise.resolve()}
+  return idbPut({db,...extra}).then(()=>{MEMONLY=false;TABS&&TABS.postMessage('saved')},()=>{MEMONLY=true;toast(t('Данные не сохраняются в этом браузере'),'bad')});
+}
+async function load(){
+  let raw=null;
+  try{IDBH=await idbOpen();raw=await idbGet('db');navigator.storage?.persist?.()}catch(e){IDBH=null}
+  let old=null;try{old=localStorage.getItem(KEY)}catch(e){MEMONLY=!IDBH}
+  if(!raw)raw=old;
+  if(raw){DB=JSON.parse(raw);const v0=DB.ver;migrate();if(DB.ver!==v0||(IDBH&&old))await persist()}
+  else{DB=emptyDB();await persist()}
+  if(IDBH&&old&&!MEMONLY)try{localStorage.removeItem(KEY)}catch(e){}
+}
+addEventListener('pagehide',()=>{if(_saveT)persist()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&_saveT)persist()});
+// the same base opened in a second tab: take over what the other tab saved
+if(TABS)TABS.onmessage=async()=>{if(_saveT||!IDBH||!DB)return;const raw=await idbGet('db');if(_saveT||!raw)return;DB=JSON.parse(raw);_si=null;await cloudLoad();if(S.user)S.user=user(S.user.id)||null;softRender()};
+
 // ===== initial data: clean database, one administrator =====
 function baseDB(){
   return {ver:DBVER,seq:{},
@@ -846,18 +987,9 @@ function emptyDB(){
   const db=baseDB();
   db.users=[{id:'u1',name:'Nurmuxammad',pin:'7777',role:'owner',sid:'all',active:true}];
   db.cats=seedCats();db.seq={u:1};
-  db.log.push({d:nowStr(),u:'u1',a:'Создана чистая база',r:''});return db;
+  db.seq.lg=1;db.log.push({id:'lg1',d:nowStr(),u:'u1',a:'Создана чистая база',r:''});return db;
 }
 function seedCats(){return [['c1','Смартфоны'],['c2','Телевизоры'],['c3','Ноутбуки'],['c4','Холодильники'],['c5','Стиральные машины'],['c6','Кондиционеры'],['c7','Мелкая техника'],['c8','Аксессуары'],['c9','Б/У (trade-in)']].map(([id,name])=>({id,name}))}
-function shiftExpected(sh,db=DB){
-  const cashSales=sum(db.sales.filter(s=>s.shift===sh.id),s=>s.pay==='nasiya'?0:(s.paid.cash||0));
-  const cashPays=sum(db.pays.filter(p=>p.shift===sh.id&&p.m==='cash'),p=>p.amt);
-  const exp=sum(db.expenses.filter(e=>e.shift===sh.id),e=>e.amt);
-  const ret=sum(db.returns.filter(r=>r.shift===sh.id&&r.m==='cash'),r=>r.amt);
-  const io=sum(sh.cashIO||[],x=>x.amt);
-  const pp=sum((db.pdebts||[]).flatMap(d=>d.pays).filter(p=>p.shift===sh.id&&p.m==='cash'),p=>p.amt);
-  return sh.openCash+cashSales+cashPays+pp-exp-ret+io;
-}
 
 // ===== actions registry & delegation =====
 const A={}, I={};
@@ -882,13 +1014,13 @@ A.theme=()=>{const r=document.documentElement;const cur=r.dataset.theme||(matchM
 
 // ===== navigation =====
 const NAV=[
- ['dashboard','home','Главная','dash'],['pos','pos','Касса','pos'],['shift','shift','Смена','shift'],['sales','sales','Продажи','sales'],
+ ['dashboard','home','Главная','dash'],['pos','pos','Касса','pos'],['sales','sales','Продажи','sales'],
  ['clients','users','Клиенты','clients'],['debts','debt','Рассрочка и долги','debts'],['credits','bank','Кредиты','debts'],['stock','box','Склад','stock'],['stores','store','Магазины','stores'],
  ['service','tool','Гарантия и сервис','service'],['reports','chart','Отчёты','reports'],['settings','cog','Настройки','settings']];
 const PAGES={};
 const simple=()=>!!S.user&&(S.user.simple??(S.user.role==='cashier'||S.user.role==='storekeeper'));
-const MAIN_SIMPLE={cashier:['dashboard','pos','debts','clients','shift'],storekeeper:['dashboard','stock','service'],manager:['dashboard','pos','debts','credits','clients','stock','reports'],owner:['dashboard','pos','debts','credits','clients','stock','reports']};
-const PAGE_HINT={dashboard:'Главная: самые нужные кнопки и кто сегодня должен заплатить.',pos:'Продажа в 3 шага: 1) нажмите на товар, 2) выберите клиента (нужно для рассрочки и кредита), 3) нажмите «Оплата», «Рассрочка» или «Кредит».',shift:'Смена: откройте утром, закройте вечером. Здесь видно, сколько денег должно быть в кассе.',sales:'Все чеки. Нажмите на чек, чтобы распечатать его или оформить возврат.',clients:'Список клиентов. Буква A — платит вовремя, D — часто опаздывает. Нажмите на клиента, чтобы увидеть всё о нём.',debts:'Кто сколько должен по рассрочке. Нажмите на договор и «Принять платёж», когда клиент приносит деньги.',credits:'Продажи в кредит через банк. Здесь видно, какие деньги банк ещё не перечислил.',stock:'Сколько товара в каждом магазине. Приход — новый товар от поставщика, перемещение — отправить товар в другой магазин.',stores:'Ваши магазины и партнёры, которые берут товар в долг.',service:'Введите IMEI — увидите, есть ли гарантия. Здесь же принимаете телефон в ремонт.',reports:'Отчёты: сколько продали и заработали, кто должен.',settings:'Настройки: наценка рассрочки, банки, сотрудники и резервная копия.'};
+const MAIN_SIMPLE={cashier:['dashboard','pos','debts','clients'],storekeeper:['dashboard','stock','service'],manager:['dashboard','pos','debts','credits','clients','stock','reports'],owner:['dashboard','pos','debts','credits','clients','stock','reports']};
+const PAGE_HINT={dashboard:'Главная: самые нужные кнопки и кто сегодня должен заплатить.',pos:'Продажа в 3 шага: 1) нажмите на товар, 2) нажмите «Оплата», «Рассрочка» или «Кредит», 3) для рассрочки и кредита выберите клиента и срок.',sales:'Все чеки. Нажмите на чек, чтобы распечатать его или оформить возврат.',clients:'Список клиентов и сколько денег от них ожидается. Буква A — платит вовремя, D — часто опаздывает. Нажмите на клиента, чтобы увидеть всё о нём.',debts:'Кто сколько должен по рассрочке. Нажмите на договор и «Принять платёж», когда клиент приносит деньги.',credits:'Продажи в кредит через банк. Здесь видно, какие деньги банк ещё не перечислил.',stock:'Сколько товара в каждом магазине. Приход — новый товар от поставщика, перемещение — отправить товар в другой магазин, «Партнёрам» — отдать товар партнёру в долг.',stores:'Ваши магазины и партнёры, которые берут товар в долг.',service:'Введите IMEI — увидите, есть ли гарантия. Здесь же принимаете телефон в ремонт.',reports:'Отчёты: сколько продали и заработали, кто должен.',settings:'Настройки: наценка рассрочки, банки, сотрудники и резервная копия.'};
 function route(){const h=(location.hash||'').slice(1);const ok=NAV.find(n=>n[0]===h&&can(n[3]));S.page=ok?h:(NAV.find(n=>can(n[3]))||NAV[0])[0];render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(S.user)route()});
 
@@ -896,7 +1028,6 @@ function render(){
   if(!S.user){document.body.classList.remove('simple');$('#root').innerHTML=loginHTML();return}
   const nav=NAV.filter(n=>can(n[3]));
   const odc=DB.insts.filter(c=>inScope(c.sid)&&instStat(c).st==='overdue').length;
-  const sh=S.sid!=='all'?openShift(S.sid):null;
   const stores=allStores()?[['all',t('Все магазины')],...DB.stores.map(s=>[s.id,s.name])]:[[S.user.sid,storeName(S.user.sid)]];
   const title=t((NAV.find(n=>n[0]===S.page)||[])[2]||'');
   $('#root').innerHTML=`<div id="app">
@@ -905,11 +1036,11 @@ function render(){
      if(!simple())return `<nav class="nav">${nav.map(link).join('')}</nav>`;
      const main=MAIN_SIMPLE[S.user.role]||[];const a=nav.filter(n=>main.includes(n[0])),b=nav.filter(n=>!main.includes(n[0]));
      return `<nav class="nav">${a.map(link).join('')}${b.length?`<details class="more" ${b.some(n=>n[0]===S.page)?'open':''}><summary>${t('Ещё')} (${b.length})</summary>${b.map(link).join('')}</details>`:''}</nav>`})()}
-   <div class="foot">${MEMONLY?t('Данные не сохраняются в этом браузере'):t('Работает без интернета · данные на этом устройстве')}</div></aside>
+   <div class="foot">${MEMONLY?t('Данные не сохраняются в этом браузере'):CL?t('Работает и без интернета · общая база'):t('Работает без интернета · данные на этом устройстве')}</div></aside>
   <main><header class="top"><div class="ttl">${title}</div>
    <div class="srch">${ic('search')}<input id="gs" placeholder="${t('Поиск: клиент, телефон, IMEI, договор…')}" data-i="gsearch" autocomplete="off"><div class="dd" id="gsd" hidden></div></div>
    <select data-c="setStore" aria-label="${t('Магазин')}">${stores.map(([v,l])=>opt(v,l,S.sid)).join('')}</select>
-   ${S.sid!=='all'&&can('shift')?`<a class="chipbtn" href="#shift"><span class="dot ${sh?'on':'off'}"></span>${sh?t('Смена открыта'):t('Смена закрыта')}</a>`:''}
+   ${CL?`<button class="chipbtn" id="clchip" data-a="cloudSync" title="${t('Синхронизировать сейчас')}">${chipHTML()}</button>`:''}
    <button class="chipbtn" data-a="lang" title="RU / UZ">${ic('globe')}${LANG==='ru'?'RU':'UZ'}</button>
    <button class="chipbtn ${simple()?'on':''}" data-a="toggleSimple" title="${t('Простой вид: меньше кнопок, больше подсказок')}"><span class="sw"></span>${t('Простой вид')}</button>
    ${simple()?'':`<button class="chipbtn" data-a="theme" aria-label="${t('Тема')}">${ic('moon')}</button>`}
@@ -950,6 +1081,7 @@ function loginHTML(){const us=DB.users.filter(u=>u.active!==false);if(!LUSER)LUS
   <div class="users">${us.map(u=>`<button class="utile ${u.id===LUSER?'on':''}" data-a="luser" data-id="${u.id}"><b>${esc(u.name)}</b><span>${t(ROLE_NAME[u.role])} · ${u.sid==='all'?t('Все магазины'):esc(storeName(u.sid))}</span></button>`).join('')}</div>
   <div class="pins">${[0,1,2,3].map(i=>`<i class="${i<PIN.length?'f':''}"></i>`).join('')}</div>
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="pin" data-id="${n}">${n}</button>`).join('')}<button data-a="lang" style="font-size:15px">${LANG==='ru'?'UZ':'RU'}</button><button data-a="pin" data-id="0">0</button><button data-a="pinDel" aria-label="⌫">⌫</button></div>
+  ${CL&&CS.st!=='auth'?'':`<button class="btn" data-a="cloudOpen" style="margin-top:16px;width:100%">${t('Подключить к общей базе')}</button>`}
 </div></div>`}
 function loginArt(){return `<svg class="dev" viewBox="0 0 400 300" fill="none" aria-hidden="true">
  <rect x="150" y="20" width="110" height="210" rx="18" fill="#14306e" stroke="#4d6bb8" stroke-width="3"/><rect x="160" y="40" width="90" height="160" rx="6" fill="#0b1f4b"/>
@@ -975,12 +1107,15 @@ PAGES.dashboard=()=>S.user.role==='cashier'?dashCashier():S.user.role==='storeke
 
 function dueRows(list,withPay=true){return list.length?`<div class="tw"><table><tbody>${list.map(([c,x,extra])=>`<tr><td class="cl" data-a="openContract" data-id="${c.id}"><b>${esc(custName(c.cid))}</b><div class="sm mute">${esc(c.no)} · ${esc(cust(c.cid)?.phone||'')}${extra?' · '+extra:''}</div></td><td class="n b">${fmt(x)}</td>${withPay?`<td class="r"><button class="btn s m" data-a="payContract" data-id="${c.id}">${t('Принять')}</button></td>`:''}</tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t('Нет')}</div>`}
 
+const debtKpi=(sum_,n)=>`<a class="kpi hl lnk" href="#clients"><div class="l">${t('Общий долг клиентов')}</div><div class="v">${money(sum_)}</div><div class="s">${n} ${t('клиентов')} ›</div></a>`;
+
 function dashAdmin(){
   const td=today();const sales=DB.sales.filter(s=>inScope(s.sid)&&!s.items.every(i=>i.ret));
   const tS=sales.filter(s=>s.date.startsWith(td)),yS=sales.filter(s=>s.date.startsWith(addDays(td,-1)));
   const pays=DB.pays.filter(p=>inScope(p.sid));const tP=pays.filter(p=>p.d.startsWith(td)&&p.kind==='pay');
   const st=DB.insts.filter(c=>inScope(c.sid)&&c.status!=='cancelled').map(c=>[c,instStat(c)]);
   const port=sum(st,x=>x[1].rem),od=st.filter(x=>x[1].odAmt>0),odAmt=sum(od,x=>x[1].odAmt);
+  const debtors=uniq(st.filter(x=>x[1].rem>0).map(x=>x[0].cid)).length;
   const dueToday=[];for(const [c] of st)for(const x of c.sch)if(x.due===td&&x.paid<x.amt)dueToday.push([c,x.amt-x.paid]);
   const days=[...Array(14)].map((_,i)=>addDays(td,i-13));
   const cashV=days.map(d=>sum(sales.filter(s=>s.date.startsWith(d)&&!isDebtSale(s)),s=>s.total));const crV=days.map(d=>sum(sales.filter(s=>s.date.startsWith(d)&&s.pay==='credit'),s=>s.total));
@@ -992,15 +1127,12 @@ function dashAdmin(){
   const od30=od.filter(x=>x[1].odDays>30);
   const promToday=st.filter(([c,s])=>s.odAmt&&c.notes.length&&c.notes[c.notes.length-1].promise&&c.notes[c.notes.length-1].promise<=td);
   const transit=DB.transfers.filter(x=>x.status==='transit'&&(inScope(x.to)||inScope(x.from)));
-  const staleSh=DB.shifts.filter(h=>!h.closeAt&&h.openAt.slice(0,10)<td&&inScope(h.sid));
-  const diffs=DB.shifts.filter(h=>h.closeAt&&h.diff<0&&h.closeAt>=addDays(td,-7)&&inScope(h.sid));
   const svReady=DB.service.filter(x=>x.status==='ready'&&inScope(x.sid));
   const pOd=DB.pdebts.filter(d=>d.due<td&&d.amt>sum(d.pays,p=>p.amt));
   const att=[
     [od30.length,t('Просрочка больше 30 дней'),money(sum(od30,x=>x[1].odAmt)),'debts','bad'],
     [promToday.length,t('Обещали оплатить и не оплатили'),t('позвонить сегодня'),'debts','warn'],
-    [staleSh.length,t('Смены не закрыты с прошлых дней'),staleSh.map(h=>storeName(h.sid)).join(', '),'shift','bad'],
-    [diffs.length,t('Недостачи в кассе за 7 дней'),money(sum(diffs,h=>h.diff)),'reports','warn'],
+    ...syncIssues(),
     [transit.length,t('Перемещения в пути'),t('ждут приёма'),'stock','info'],
     [low.length,t('Мало на складе'),t('позиций по магазинам'),'stock','warn'],
     [svReady.length,t('Ремонт готов — сообщить клиенту'),'','service','ok'],
@@ -1009,17 +1141,18 @@ function dashAdmin(){
   const crW=DB.credits.filter(c=>c.status==='wait'&&inScope(c.sid)),crL=crW.filter(crOverdue);if(crL.length)att.splice(1,0,[crL.length,t('Банк задерживает деньги по кредиту'),money(sum(crL,c=>c.amount-c.commAmt)),'credits','bad']);
   const apR=DB.capps.filter(a=>a.status==='review'&&inScope(a.sid));if(apR.length)att.push([apR.length,t('Заявки на кредит на рассмотрении'),'','credits','info']);
   const split=k=>sum(tS.filter(s=>kindOf(s)===k),s=>s.total);
-  return `<div class="band"><div class="row sb"><div><div class="mute">${greetTxt()}, ${esc(S.user.name)} · ${fdate(td)} · ${S.sid==='all'?t('Все магазины'):esc(storeName(S.sid))}</div><h1 style="margin-top:6px">${t('Сегодня продано на {a}',{a:money(tot)})}</h1><div class="chips" style="margin-top:10px">${['now','nasiya','credit'].map(k=>`<span class="kchip k-${k}">${t(KIND[k])} · ${fmtShort(split(k))}</span>`).join('')}</div></div></div>
+  return `${demoCard()}<div class="band"><div class="row sb"><div><div class="mute">${greetTxt()}, ${esc(S.user.name)} · ${fdate(td)} · ${S.sid==='all'?t('Все магазины'):esc(storeName(S.sid))}</div><h1 style="margin-top:6px">${t('Сегодня продано на {a}',{a:money(tot)})}</h1><div class="chips" style="margin-top:10px">${['now','nasiya','credit'].map(k=>`<span class="kchip k-${k}">${t(KIND[k])} · ${fmtShort(split(k))}</span>`).join('')}</div></div></div>
    <div class="tiles" style="margin-top:16px">${tile('pos',t('Новая продажа'),t('на месте, рассрочка, кредит'),'goPos','','m')}${tile('debt',t('Принять платёж'),t('по телефону или договору'),'quickPay')}${tile('users',t('Новый клиент'),t('паспорт и поручитель'),'newClient')}${tile('box',t('Приход товара'),t('от поставщика'),'quickRcp')}${tile('chart',t('Отчёты'),t('прибыль и долги'),'goHash','reports')}</div></div>
-  <div class="g4">${kpi(t('Продажи сегодня'),money(tot),`${tS.length} ${t('чеков')}${ch!=null?` · ${ch>=0?'+':''}${ch}% ${t('к вчера')}`:''}`,'hl')}
+  <div class="gk">${kpi(t('Продажи сегодня'),money(tot),`${tS.length} ${t('чеков')}${ch!=null?` · ${ch>=0?'+':''}${ch}% ${t('к вчера')}`:''}`,'hl')}
+   ${debtKpi(port,debtors)}
    ${kpi(t('Собрано по рассрочке сегодня'),money(sum(tP,p=>p.amt)),`${tP.length} ${t('платежей')} · ${t('ожидалось')} ${fmtShort(sum(dueToday,x=>x[1])+sum(tP,p=>p.amt))}`)}
    ${kpi(t('Ждём от банков'),money(sum(crW,c=>c.amount-c.commAmt)),`${crW.length} ${t('кредитов')}${crL.length?` · <span class="bad">${crL.length} ${t('задерживаются')}</span>`:''}`)}
    ${kpi(t('Просрочка по рассрочке'),money(odAmt),`${od.length} ${t('договоров')} · ${port?(odAmt/port*100).toFixed(1):0}% ${t('из')} ${fmtShort(port)}`,'mg')}</div>
-  <div class="cols sec"><div class="card"><div class="row sb"><h3>${t('Продажи и сборы за 14 дней')}</h3><span class="mute sm">${t('сум')}</span></div>
+  <div class="cols sec"><div class="card"><div class="row sb"><h3>${t('Продажи и сборы за 14 дней')}</h3><span class="mute sm">$</span></div>
    ${barChart('ch14',days.map(d=>d.slice(8,10)+'.'+d.slice(5,7)),[{name:t('На месте'),color:'#14306e',vals:cashV},{name:t('Рассрочка'),color:'#e0115f',vals:nasV},{name:t('Кредит'),color:'#5b8def',vals:crV}],{line:{name:t('Сборы по рассрочке'),color:'#1aa36f',vals:colV}})}</div>
    <div class="card"><div class="row sb"><h3>${t('Требует внимания')}</h3><span class="tag ${att.length?'mg':'ok'}">${att.length}</span></div>
    ${att.length?att.map(([n,l,sub,h,c])=>`<a class="att" href="#${h}"><span class="tag ${c}">${n}</span><span class="grow"><b>${l}</b>${sub?`<span class="sm mute"> · ${esc(sub)}</span>`:''}</span><span class="mute">›</span></a>`).join(''):`<div class="empty">${t('Всё в порядке')}</div>`}</div></div>
-  <div class="card sec"><h3>${t('Магазины сегодня')}</h3><div class="tw"><table class="stack"><thead><tr><th>${t('Магазин')}</th><th>${t('Смена')}</th><th class="n">${t('Чеков')}</th><th class="n">${t('Продажи')}</th><th class="n">${t('На месте')}</th><th class="n">${t('Рассрочка')}</th><th class="n">${t('Кредит')}</th><th class="n">${t('Собрано')}</th><th class="n">${t('В кассе')}</th></tr></thead><tbody>${stores.map(s=>{const sh=openShift(s.id);const ss=tS.filter(x=>x.sid===s.id);return `<tr class="cl" data-a="pickStore2" data-id="${s.id}"><td class="b">${esc(s.name)}</td><td>${sh?`<span class="tag ok">${esc(userName(sh.u))} · ${sh.openAt.slice(11,16)}</span>`:`<span class="tag">${t('закрыта')}</span>`}</td><td class="n">${ss.length}</td><td class="n b">${fmt(sum(ss,x=>x.total))}</td><td class="n">${fmt(sum(ss.filter(x=>!isDebtSale(x)),x=>x.total))}</td><td class="n mag">${fmt(sum(ss.filter(x=>x.pay==='nasiya'),x=>x.total))}</td><td class="n" style="color:#1f56c9">${fmt(sum(ss.filter(x=>x.pay==='credit'),x=>x.total))}</td><td class="n">${fmt(sum(tP.filter(p=>p.sid===s.id),p=>p.amt))}</td><td class="n">${sh?fmt(shiftReport(sh).expected):'—'}</td></tr>`}).join('')}</tbody></table></div></div>
+  <div class="card sec"><h3>${t('Магазины сегодня')}</h3><div class="tw"><table class="stack"><thead><tr><th>${t('Магазин')}</th><th class="n">${t('Чеков')}</th><th class="n">${t('Продажи')}</th><th class="n">${t('На месте')}</th><th class="n">${t('Рассрочка')}</th><th class="n">${t('Кредит')}</th><th class="n">${t('Собрано')}</th><th class="n">${t('Наличные за день')}</th></tr></thead><tbody>${stores.map(s=>{const ss=tS.filter(x=>x.sid===s.id);return `<tr class="cl" data-a="pickStore2" data-id="${s.id}"><td class="b">${esc(s.name)}</td><td class="n">${ss.length}</td><td class="n b">${fmt(sum(ss,x=>x.total))}</td><td class="n">${fmt(sum(ss.filter(x=>!isDebtSale(x)),x=>x.total))}</td><td class="n mag">${fmt(sum(ss.filter(x=>x.pay==='nasiya'),x=>x.total))}</td><td class="n" style="color:#1f56c9">${fmt(sum(ss.filter(x=>x.pay==='credit'),x=>x.total))}</td><td class="n">${fmt(sum(tP.filter(p=>p.sid===s.id),p=>p.amt))}</td><td class="n">${fmt(dayCash(s.id))}</td></tr>`}).join('')}</tbody></table></div></div>
   <div class="g3 sec">
    <div class="card"><div class="row sb"><h3>${t('Сегодня к оплате')}</h3><span class="tag info">${dueToday.length}</span></div>${dueRows(dueToday.slice(0,7),false)}</div>
    <div class="card"><h3>${t('Самые большие просрочки')}</h3>${dueRows(od.sort((a,b)=>b[1].odAmt-a[1].odAmt).slice(0,7).map(([c,s])=>[c,s.odAmt,`<span class="bad">${s.odDays} ${t('дн.')}</span>`]),false)}</div>
@@ -1027,16 +1160,15 @@ function dashAdmin(){
 }
 
 function dashCashier(){
-  const td=today(),sid=S.sid;const sh=openShift(sid);const r=sh?shiftReport(sh):null;
+  const td=today(),sid=S.sid;
   const mine=DB.sales.filter(s=>s.sid===sid&&s.u===S.user.id&&s.date.startsWith(td)&&!s.items.every(i=>i.ret));const myP=DB.pays.filter(p=>p.sid===sid&&p.d.startsWith(td)&&p.kind==='pay');
   const st=DB.insts.filter(c=>c.sid===sid&&c.status!=='cancelled').map(c=>[c,instStat(c)]).filter(x=>x[1].rem>0);
   const due=[],soon=[];for(const [c,s] of st){for(const x of c.sch)if(x.due===td&&x.paid<x.amt)due.push([c,x.amt-x.paid]);const nx=s.next;if(nx&&nx.due>td&&ddiff(nx.due,td)<=DB.settings.reminderDays)soon.push([c,nx.amt-nx.paid,fdate(nx.due)])}
   const od=st.filter(x=>x[1].odAmt>0).sort((a,b)=>b[1].odDays-a[1].odDays);
   return `<div class="band"><div class="row sb"><div><div class="mute">${greetTxt()}, ${esc(S.user.name)} · ${esc(storeName(sid))} · ${fdate(td)}</div>
-   <h1 style="margin-top:6px">${sh?t('Смена открыта с {t} · в кассе {a}',{t:sh.openAt.slice(11,16),a:money(r.expected)}):t('Смена закрыта')}</h1></div>
-   ${sh?`<button class="btn big" data-a="goHash" data-id="shift" style="background:transparent;color:#fff;border-color:#4d6bb8">${t('Закрыть смену')}</button>`:`<button class="btn m big" data-a="shiftOpen">${t('Открыть смену')}</button>`}</div>
-   <div class="tiles" style="margin-top:16px">${tile('pos',t('Новая продажа'),t('на месте, рассрочка, кредит'),'goPos','','m')}${tile('debt',t('Принять платёж'),t('по телефону или договору'),'quickPay')}${tile('users',t('Новый клиент'),t('паспорт и поручитель'),'newClient')}${tile('tool',t('Проверить гарантию'),t('по IMEI'),'goHash','service')}</div></div>
-  <div class="g4 ${simple()?'adv':''}">${kpi(t('Мои продажи сегодня'),money(sum(mine,s=>s.total)),`${mine.length} ${t('чеков')} · ${t('рассрочка')} ${mine.filter(s=>s.pay==='nasiya').length} · ${t('кредит')} ${mine.filter(s=>s.pay==='credit').length}`,'hl')}${kpi(t('Принято платежей в магазине'),money(sum(myP,p=>p.amt)),`${myP.length} ${t('платежей')}`)}${kpi(t('К оплате сегодня'),money(sum(due,x=>x[1])),`${due.length} ${t('клиентов')}`)}${kpi(t('Просрочка в магазине'),money(sum(od,x=>x[1].odAmt)),`${od.length} ${t('договоров')}`,'mg')}</div>
+   <h1 style="margin-top:6px">${t('Наличные за день')}: ${money(dayCash(sid))}</h1></div></div>
+   <div class="tiles" style="margin-top:16px">${tile('pos',t('Новая продажа'),t('на месте, рассрочка, кредит'),'goPos','','m')}${tile('debt',t('Принять платёж'),t('по телефону или договору'),'quickPay')}${tile('users',t('Новый клиент'),t('паспорт и поручитель'),'newClient')}${tile('chart',t('Расход'),t('деньги из кассы'),'expAddAny')}${tile('tool',t('Проверить гарантию'),t('по IMEI'),'goHash','service')}</div></div>
+  ${simple()?`<div class="gk">${debtKpi(sum(st,x=>x[1].rem),uniq(st.map(x=>x[0].cid)).length)}</div>`:''}<div class="gk ${simple()?'adv':''}">${simple()?'':debtKpi(sum(st,x=>x[1].rem),uniq(st.map(x=>x[0].cid)).length)}${kpi(t('Мои продажи сегодня'),money(sum(mine,s=>s.total)),`${mine.length} ${t('чеков')} · ${t('рассрочка')} ${mine.filter(s=>s.pay==='nasiya').length} · ${t('кредит')} ${mine.filter(s=>s.pay==='credit').length}`,'hl')}${kpi(t('Принято платежей в магазине'),money(sum(myP,p=>p.amt)),`${myP.length} ${t('платежей')}`)}${kpi(t('К оплате сегодня'),money(sum(due,x=>x[1])),`${due.length} ${t('клиентов')}`)}${kpi(t('Просрочка в магазине'),money(sum(od,x=>x[1].odAmt)),`${od.length} ${t('договоров')}`,'mg')}</div>
   <div class="g2 sec"><div class="card"><div class="row sb"><h3>${t('Сегодня к оплате')}</h3><span class="tag info">${due.length}</span></div>${dueRows(due)}
     <h3 style="margin-top:16px">${t('Скоро платёж (в ближайшие {d} дн.)',{d:DB.settings.reminderDays})}</h3>${dueRows(soon.slice(0,6))}</div>
    <div class="card"><div class="row sb"><h3>${t('Просрочки — позвонить')}</h3><a class="btn s" href="#debts">${t('Все')}</a></div>${od.length?`<div class="tw"><table><tbody>${od.slice(0,10).map(([c,s])=>`<tr><td class="cl" data-a="openContract" data-id="${c.id}"><b>${esc(custName(c.cid))}</b><div class="sm mute nw">${esc(cust(c.cid)?.phone)} · <span class="bad">${s.odDays} ${t('дн.')}</span></div></td><td class="n bad b">${fmt(s.odAmt)}</td><td class="r nw"><button class="btn s" data-a="copyRem" data-id="${c.id}" data-k="od" title="SMS">${ic('copy')}</button> <button class="btn s m" data-a="payContract" data-id="${c.id}">${t('Принять')}</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t('Нет')}</div>`}</div></div>
@@ -1080,12 +1212,10 @@ function cartTotals(){
 }
 PAGES.pos=()=>{
   if(S.sid==='all')return `<div class="card" style="max-width:560px"><h2>${t('Выберите магазин')}</h2><p class="mute">${t('Касса работает в конкретном магазине.')}</p><div class="row">${DB.stores.filter(s=>s.type==='store').map(s=>`<button class="btn p" data-a="pickStore" data-id="${s.id}">${esc(s.name)}</button>`).join('')}</div></div>`;
-  const sh=openShift(S.sid);
   const q=(S.posQ||'').toLowerCase();
   const ps=DB.products.filter(p=>(S.posCat==='all'||p.cat===S.posCat)&&(!q||p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q)||p.barcode.includes(q)||(brandOf(p.brand)?.name||'').toLowerCase().includes(q)));
   const tt=cartTotals();const c=S.cartCust?cust(S.cartCust):null;const cs=c?custStats(c.id):null;
-  return `${sh?'':`<div class="wbox row sb"><span>${t('Смена в этом магазине закрыта. Откройте смену, чтобы продавать.')}</span><button class="btn s p" data-a="shiftOpen">${t('Открыть смену')}</button></div>`}
-  <div class="pos"><div>
+  return `<div class="pos"><div>
    <div class="row"><div class="srch" style="max-width:none">${ic('search')}<input id="posq" value="${esc(S.posQ)}" placeholder="${t('Название, штрихкод или IMEI — Enter добавляет')}" data-i="posq" data-k-enter="posEnter" autofocus></div></div>
    <div class="chips" style="margin-top:10px"><button class="chip ${S.posCat==='all'?'on':''}" data-a="posCat" data-id="all">${t('Все')}</button>${DB.cats.map(c=>`<button class="chip ${S.posCat===c.id?'on':''}" data-a="posCat" data-id="${c.id}">${esc(t(c.name))}</button>`).join('')}</div>
    <div class="pgrid">${ps.map(p=>{const n=qty(S.sid,p.id);return `<button class="pc ${n?'':'no'}" data-a="addCart" data-id="${p.id}"><div class="row sb"><span class="ic">${ic(catIcon(p.cat))}</span><span class="st">${n} ${t('шт')}</span></div><div class="nm">${esc(p.name)}</div><div class="st">${esc(brandOf(p.brand)?.name||'')}${p.warranty?` · ${t('гарантия')} ${p.warranty} ${t('мес')}`:''}</div><div class="pr">${fmt(p.price)}</div></button>`}).join('')||`<div class="empty">${t('Ничего не найдено')}</div>`}</div>
@@ -1102,8 +1232,8 @@ PAGES.pos=()=>{
     ${S.tradeIn?`<div class="tot"><span>Trade-in: ${esc(S.tradeIn.desc)} <button class="btn s" data-a="tradeDel">×</button></span><span>−${fmt(S.tradeIn.val)}</span></div>`:''}
     <div class="tot big"><span>${t('Итого')}</span><span>${money(tt.total)}</span></div>
     <div class="row" style="margin:10px 0"><button class="btn s" data-a="cartDisc" ${S.cart.length?'':'disabled'}>% ${t('Скидка на чек')}</button><button class="btn s" data-a="tradeIn" ${S.cart.length?'':'disabled'}>${ic('recycle')}${t('Сдать старый телефон')}</button></div>
-    ${sh?'':`<button class="btn m big" data-a="shiftOpen" style="width:100%;margin-bottom:8px">${t('Сначала откройте смену')}</button>`}<div class="g3 paybtns"><button class="btn p big" data-a="checkout" data-id="cash" ${S.cart.length&&sh?'':'disabled'}>${t('Оплата')}</button><button class="btn m big" data-a="checkout" data-id="nasiya" ${S.cart.length&&sh?'':'disabled'}>${t('Рассрочка')}</button><button class="btn big cr" data-a="checkout" data-id="credit" ${S.cart.length&&sh?'':'disabled'}>${t('Кредит')}</button></div>
-    ${DB.settings.usd?`<div class="sm mute r" style="margin-top:6px">≈ $${(tt.total/DB.settings.usd).toFixed(0)} · ${t('курс')} ${fmt(DB.settings.usd)}</div>`:''}
+    <div class="g3 paybtns"><button class="btn p big" data-a="checkout" data-id="cash" ${S.cart.length?'':'disabled'}>${t('Оплата')}</button><button class="btn m big" data-a="checkout" data-id="nasiya" ${S.cart.length?'':'disabled'}>${t('Рассрочка')}</button><button class="btn big cr" data-a="checkout" data-id="credit" ${S.cart.length?'':'disabled'}>${t('Кредит')}</button></div>
+    ${DB.settings.usd?`<div class="sm mute r" style="margin-top:6px">≈ ${fmt(Math.round(tt.total*DB.settings.usd))} ${t('сум')} · ${t('курс')} ${fmt(DB.settings.usd)}</div>`:''}
    </div></div></div>`;
 };
 A.pickStore=id=>{S.sid=id;sessSave();render()};
@@ -1131,87 +1261,92 @@ A.cartClear=()=>{S.cart=[];S.cartCust=null;S.cartDisc=0;S.tradeIn=null;render()}
 A.cartCustDel=()=>{S.cartCust=null;render()};
 function discAllowed(extra){const tt=cartTotals();const pct=tt.sub?(tt.disc+extra)/tt.sub*100:0;return can('discount')||pct<=DB.settings.maxDisc}
 A.lineDisc=i=>{const l=S.cart[i];openM(()=>`${mhead(t('Скидка на товар'),esc(l.name))}<div class="mb"><div class="f"><label>${t('Сумма скидки')}</label><input id="ld" inputmode="numeric" value="${l.disc||''}" autofocus></div><div class="row">${[1,3,5,10].map(p=>`<button class="chip" data-a="ldPct" data-id="${p}">${p}%</button>`).join('')}</div>${can('discount')?'':`<p class="sm mute">${t('Кассир может дать до {p}% скидки',{p:DB.settings.maxDisc})}</p>`}</div><div class="mf"><button class="btn p" data-a="ldSave" data-id="${i}">${t('Применить')}</button></div>`)};
-A.ldPct=p=>{const i=+$('[data-a=ldSave]').dataset.id;const l=S.cart[i];$('#ld').value=Math.round(l.price*l.q*p/100/1000)*1000};
+A.ldPct=p=>{const i=+$('[data-a=ldSave]').dataset.id;const l=S.cart[i];$('#ld').value=Math.round(l.price*l.q*p/100)};
 A.ldSave=i=>{const l=S.cart[i];const v=num($('#ld').value);const old=l.disc||0;if(!discAllowed(v-old))return toast(t('Скидка больше разрешённой'),'bad');l.disc=Math.min(v,l.price*l.q);closeM();render()};
 A.cartDisc=()=>openM(()=>`${mhead(t('Скидка на чек'))}<div class="mb"><div class="f"><label>${t('Сумма скидки')}</label><input id="cd" inputmode="numeric" value="${S.cartDisc||''}" autofocus></div><div class="row">${[1,2,3,5].map(p=>`<button class="chip" data-a="cdPct" data-id="${p}">${p}%</button>`).join('')}</div></div><div class="mf"><button class="btn p" data-a="cdSave">${t('Применить')}</button></div>`);
-A.cdPct=p=>{$('#cd').value=Math.round(cartTotals().sub*p/100/1000)*1000};
+A.cdPct=p=>{$('#cd').value=Math.round(cartTotals().sub*p/100)};
 A.cdSave=()=>{const v=num($('#cd').value);const tt0=cartTotals();if(v>tt0.sub-(tt0.disc-(+S.cartDisc||0)))return toast(t('Скидка больше суммы чека'),'bad');if(!discAllowed(v-(+S.cartDisc||0)))return toast(t('Скидка больше разрешённой'),'bad');S.cartDisc=v;closeM();render()};
-A.tradeIn=()=>openM(()=>`${mhead('Trade-in',t('Приём старого устройства в зачёт'))}<div class="mb"><div class="f"><label>${t('Устройство и состояние')}</label><input id="tdesc" placeholder="iPhone 12 64GB, ${t('хорошее')}" autofocus></div><div class="g2"><div class="f"><label>IMEI</label><input id="timei" inputmode="numeric"></div><div class="f"><label>${t('Оценка, сум')}</label><input id="tval" inputmode="numeric"></div></div><p class="sm mute">${t('Устройство попадёт на склад в категорию «Б/У» с этой себестоимостью.')}</p></div><div class="mf"><button class="btn p" data-a="tradeSave">${t('Принять в зачёт')}</button></div>`);
+A.tradeIn=()=>openM(()=>`${mhead('Trade-in',t('Приём старого устройства в зачёт'))}<div class="mb"><div class="f"><label>${t('Устройство и состояние')}</label><input id="tdesc" placeholder="iPhone 12 64GB, ${t('хорошее')}" autofocus></div><div class="g2"><div class="f"><label>IMEI</label><input id="timei" inputmode="numeric"></div><div class="f"><label>${t('Оценка, $')}</label><input id="tval" inputmode="numeric"></div></div><p class="sm mute">${t('Устройство попадёт на склад в категорию «Б/У» с этой себестоимостью.')}</p></div><div class="mf"><button class="btn p" data-a="tradeSave">${t('Принять в зачёт')}</button></div>`);
 A.tradeSave=()=>{const desc=$('#tdesc').value.trim(),val=num($('#tval').value);if(!desc||!val)return toast(t('Заполните устройство и оценку'),'bad');{const tt=cartTotals();if(val>tt.sub-tt.disc)return toast(t('Оценка больше суммы покупки'),'bad')}S.tradeIn={desc,imei:$('#timei').value.trim(),val};closeM();render()};
 A.tradeDel=()=>{S.tradeIn=null;render()};
 
 // customer picker
-A.pickCust=()=>{S._cq='';openM(()=>`${mhead(t('Клиент'))}<div class="mb"><div class="row"><input id="cq" placeholder="${t('Имя, телефон или паспорт')}" data-i="cq" autofocus class="grow" style="width:auto"><button class="btn p" data-a="newClient" data-id="pos">${ic('plus')}${t('Новый')}</button></div><div id="cqr" style="margin-top:10px">${custList('')}</div></div>`,'w')};
+A.pickCust=()=>pickCustFor(null);
+function pickCustFor(next){S._coNext=next;S._cq='';openM(()=>`${mhead(next==='nasiya'?t('Рассрочка: кто покупает?'):next==='credit'?t('Кредит: кто покупает?'):t('Клиент'))}<div class="mb"><div class="row"><input id="cq" placeholder="${t('Имя, телефон или паспорт')}" data-i="cq" autofocus class="grow" style="width:auto"><button class="btn p" data-a="newClient" data-id="pos">${ic('plus')}${t('Новый')}</button></div><div id="cqr" style="margin-top:10px">${custList('')}</div></div>`,'w')}
+function coContinue(){const m=S._coNext;S._coNext=null;if(m)A.checkout(m)}
 function custList(q){q=q.toLowerCase();const qd=q.replace(/\D/g,'');const r=DB.customers.filter(c=>!q||c.name.toLowerCase().includes(q)||(qd.length>=3&&(c.phone+c.phone2).replace(/\D/g,'').includes(qd))||c.passport.toLowerCase().includes(q)).slice(0,12);
-  return `<div class="tw"><table><tbody>${r.map(c=>{const s=custStats(c.id);return `<tr class="cl" data-a="setCust" data-id="${c.id}"><td><b>${esc(c.name)}</b>${c.black?' '+tag(t('Чёрный список'),'bad'):''}<div class="sm mute">${esc(c.phone)} · ${esc(c.passport)}</div></td><td><span class="grade ${s.grade}">${s.grade==='N'?'–':s.grade}</span></td><td class="n">${s.rem?`<span class="${s.od?'bad':''}">${fmt(s.rem)}</span>`:''}</td></tr>`}).join('')}</tbody></table></div>`}
-I.cq=el=>{$('#cqr').innerHTML=custList(el.value)};
-A.setCust=id=>{if(S._pickFor==='app'){S._pickFor=null;S._ac=id;closeM();return}S.cartCust=id;const c=cust(id);if(S.co&&MS.length>1){coRead();if(!S.co.guarName&&c.guar){S.co.guarName=c.guar.name;S.co.guarPhone=c.guar.phone}}closeM();render()};
+  return `<div class="tw"><table><tbody>${r.map(c=>{const s=custStats(c.id);return `<tr class="cl" data-a="setCust" data-id="${c.id}"><td><b>${esc(c.name)}</b>${c.black?' '+tag(t('Чёрный список'),'bad'):''}<div class="sm mute">${esc(c.phone)} · ${esc(c.passport)}</div></td><td><span class="grade ${s.grade}">${s.grade==='N'?'–':s.grade}</span></td><td class="n">${s.rem?`<span class="${s.od?'bad':''}">${fmt(s.rem)}</span>`:''}</td></tr>`}).join('')}</tbody></table>${r.length?'':`<div class="empty">${t('Такого клиента нет. Нажмите «Новый», имя или телефон уже подставятся.')}</div>`}</div>`}
+I.cq=el=>{S._cq=el.value.trim();$('#cqr').innerHTML=custList(el.value)};
+A.setCust=id=>{if(S._pickFor==='app'){S._pickFor=null;S._ac=id;closeM();return}S.cartCust=id;closeM();render();coContinue()};
 
 // ===== checkout =====
 A.checkout=mode=>{const tt=cartTotals();const c=S.cartCust&&cust(S.cartCust);
-  S.co={mode,cash:'',card:'',transfer:'',bonus:0,months:12,downPct:DB.settings.defDown,down:Math.round(tt.total*DB.settings.defDown/100/1000)*1000,mk:markupFor(12),start:'',day:Math.min(28,new Date().getDate()),guarName:c?.guar?.name||'',guarPhone:c?.guar?.phone||'',note:'',bank:(S._crPreset?.bank)||(DB.banks.find(b=>b.active!==false)||{}).id,crM:S._crPreset?.months||12,crDown:0,appNo:S._crPreset?.appNo||''};S._crPreset=null;
+  if(mode==='credit'&&!DB.banks.some(x=>x.active!==false))return toast(t('Сначала добавьте банк: Настройки → Банки и кредит.'),'bad');
+  if(!c&&(mode==='nasiya'||mode==='credit'))return pickCustFor(mode);
+  const m0=Math.min(12,DB.settings.maxMonths),bk0=bank(S._crPreset?.bank)||DB.banks.find(b=>b.active!==false);
+  S.co={mode,cash:'',card:'',transfer:'',bonus:0,months:m0,downPct:DB.settings.defDown,down:Math.round(tt.total*DB.settings.defDown/100),mk:markupFor(m0),start:'',day:Math.min(28,new Date().getDate()),guarName:c?.guar?.name||'',guarPhone:c?.guar?.phone||'',note:'',bank:bk0?.id,crM:S._crPreset?.months||Math.min(12,bk0?.max||12),crDown:0,appNo:S._crPreset?.appNo||''};S._crPreset=null;
   openM(coHTML,'w')};
 function coHTML(){const tt=cartTotals(),co=S.co,c=S.cartCust&&cust(S.cartCust);
   const tabsH=co.mode==='nasiya'||co.mode==='credit'?'':`<div class="paytabs p4">${['cash','card','transfer','mixed'].map(m=>`<button class="${co.mode===m?'on':''}" data-a="coMode" data-id="${m}">${payName(m)}</button>`).join('')}</div>`;
   let body='';
-  if(co.mode==='nasiya'){
-    if(!c)body=`<div class="alert">${t('Для рассрочки нужен клиент с паспортными данными.')}</div><button class="btn p" data-a="pickCust">${t('Выбрать клиента')}</button>`;
-    else{const cs=custStats(c.id);
-      body=`${c.black?`<div class="alert">${t('Клиент в чёрном списке!')}</div>`:''}${cs.od?`<div class="alert">${t('У клиента просрочка {a} ({d} дн.)',{a:money(cs.od),d:cs.odDays})}</div>`:''}
-      <div class="g2"><div><div class="f"><label>${simple()?'1. ':''}${t('Срок, месяцев (1–{m})',{m:DB.settings.maxMonths})}</label><div class="row"><input type="range" min="1" max="${DB.settings.maxMonths}" value="${co.months}" data-i="coMonths" class="grow" style="width:auto;min-height:0"><input id="coM" inputmode="numeric" value="${co.months}" data-i="coMonths" style="width:70px"></div>
-        <div class="chips" style="margin-top:6px">${[3,6,9,12,18].filter(m=>m<=DB.settings.maxMonths).map(m=>`<button class="chip ${co.months===m?'on':''}" data-a="coSetM" data-id="${m}">${m} ${t('мес')}</button>`).join('')}</div><div class="hint">${t('Наценка ставится сама по сроку: {p}%',{p:co.mk})}</div></div>
-       <div class="f"><label>${simple()?'2. ':''}${t('Первый взнос')}</label><div class="row"><input id="coDown" inputmode="numeric" value="${co.down}" data-i="coRe" class="grow" style="width:auto"></div><div class="chips" style="margin-top:6px">${[0,10,20,30,50].map(p=>`<button class="chip" data-a="coDownPct" data-id="${p}">${p}%</button>`).join('')}</div></div>
-       ${advBox(t('Дополнительно: наценка, день оплаты, поручитель'),`<div class="g2"><div class="f"><label>${t('Наценка, %')}</label><input id="coMk" inputmode="decimal" value="${co.mk}" data-i="coMk" ${can('discount')?'':'readonly'}></div><div class="f"><label>${t('День оплаты')}</label><input id="coDay" inputmode="numeric" value="${co.day}" data-i="coRe"></div></div><div class="g2"><div class="f"><label>${t('Поручитель')}</label><input id="coGn" value="${esc(co.guarName)}"></div><div class="f"><label>${t('Телефон поручителя')}</label><input id="coGp" value="${esc(co.guarPhone)}"></div></div>`,false)}
-
-      </div><div id="coCalc"></div></div>`}
-  }else if(co.mode==='credit'&&!DB.banks.some(x=>x.active!==false)){body=`<div class="alert">${t('Сначала добавьте банк: Настройки → Банки и кредит.')}</div>`;
-  }else if(co.mode==='credit'){const b=bank(co.bank);
-    if(!c)body=`<div class="alert">${t('Для кредита нужен клиент с паспортными данными.')}</div><button class="btn p" data-a="pickCust">${t('Выбрать клиента')}</button>`;
-    else body=`<div class="info">${t('Клиент оформляет кредит в банке, банк перечисляет деньги магазину. Укажите банк и номер одобренной заявки.')}</div>
-      <div class="g2"><div><div class="f"><label>${simple()?'1. ':''}${t('Банк')}</label><select id="crB" data-c="crBank">${DB.banks.filter(x=>x.active!==false).map(x=>opt(x.id,`${x.name} · ${t('комиссия')} ${x.comm}%`,co.bank)).join('')}</select></div>
-      <div class="f"><label>${simple()?'2. ':''}${t('Срок, мес (до {m})',{m:b?.max||12})}</label><input id="crM" inputmode="numeric" value="${co.crM}" data-i="coRe"><div class="chips" style="margin-top:6px">${[3,6,12,18,24,36].filter(m=>m<=(b?.max||12)).map(m=>`<button class="chip ${+co.crM===m?'on':''}" data-a="crSetM" data-id="${m}">${m} ${t('мес')}</button>`).join('')}</div></div>
-      <div class="f"><label>${simple()?'3. ':''}${t('Первый взнос (наличными в кассу)')}</label><input id="crD" inputmode="numeric" value="${co.crDown}" data-i="coRe"></div><div class="f"><label>${simple()?'4. ':''}${t('№ заявки в банке')}</label><input id="crN" value="${esc(co.appNo)}">${simple()?`<div class="hint">${t('Номер из SMS или приложения банка. Можно оставить пустым.')}</div>`:''}</div></div><div id="coCalc"></div></div>`;
+  if(co.mode==='nasiya'){const cs=custStats(c.id);
+    body=`${c.black?`<div class="alert">${t('Клиент в чёрном списке!')}</div>`:''}${cs.od?`<div class="alert">${t('У клиента просрочка {a} ({d} дн.)',{a:money(cs.od),d:cs.odDays})}</div>`:''}
+      <div class="g2 co2"><div><div class="f"><label>${t('1. Сколько клиент платит сейчас')}</label><input id="coDown" class="bigin" inputmode="decimal" value="${co.down}" data-i="coRe"><div class="chips" style="margin-top:6px">${[0,10,20,30,50].map(p=>`<button class="chip" data-a="coDownPct" data-id="${p}">${p?p+'%':t('Без взноса')}</button>`).join('')}</div></div>
+       <div class="f"><label>${t('2. На сколько месяцев')}</label><div class="plans" id="coPlans"></div><label class="row other">${t('Другой срок (1–{m} мес)',{m:DB.settings.maxMonths})}<input id="coM" inputmode="numeric" value="${co.months}" data-i="coMonths"></label></div>
+       ${moreBox(t('Изменить наценку, день оплаты, поручителя'),`<div class="g2"><div class="f"><label>${t('Наценка, %')}</label><input id="coMk" inputmode="decimal" value="${co.mk}" data-i="coMk" ${can('discount')?'':'readonly'}></div><div class="f"><label>${t('День оплаты')}</label><input id="coDay" inputmode="numeric" value="${co.day}" data-i="coRe"></div><div class="f"><label>${t('Поручитель')}</label><input id="coGn" value="${esc(co.guarName)}"></div><div class="f"><label>${t('Телефон поручителя')}</label><input id="coGp" value="${esc(co.guarPhone)}"></div></div>`)}
+      </div><div id="coCalc"></div></div>`
+  }else if(co.mode==='credit'){
+    body=`${c.black?`<div class="alert">${t('Клиент в чёрном списке!')}</div>`:''}<div class="g2 co2"><div><div class="f"><label>${t('1. Какой банк дал кредит')}</label><div class="plans" id="crBanks"></div></div>
+      <div class="f"><label>${t('2. На сколько месяцев')}</label><div class="plans" id="coPlans"></div><label class="row other"><span id="crMl"></span><input id="crM" inputmode="numeric" value="${co.crM}" data-i="coRe"></label></div>
+      ${moreBox(t('Первый взнос и № заявки (если есть)'),`<div class="g2"><div class="f"><label>${t('Первый взнос (наличными в кассу)')}</label><input id="crD" inputmode="decimal" value="${co.crDown}" data-i="coRe"></div><div class="f"><label>${t('№ заявки в банке')}</label><input id="crN" value="${esc(co.appNo)}"></div></div>`,!!co.appNo)}</div><div id="coCalc"></div></div>`;
   }else if(co.mode==='mixed'){body=`<div class="g3">${['cash','card','transfer'].map(m=>`<div class="f"><label>${payName(m)}</label><input id="co_${m}" inputmode="numeric" data-i="coRe" value="${co[m]}"></div>`).join('')}</div>${bonusField(c)}<div id="coCalc"></div>`}
-  else{body=`${co.mode==='cash'?`<div class="f"><label>${t('Получено от клиента')}</label><input id="co_got" inputmode="numeric" data-i="coRe" autofocus placeholder="${fmt(tt.total)}"></div><div class="chips">${[tt.total,Math.ceil(tt.total/50000)*50000,Math.ceil(tt.total/100000)*100000,Math.ceil(tt.total/1000000)*1000000].filter((v,i,a)=>v&&a.indexOf(v)===i).map(v=>`<button class="chip" data-a="coGot" data-id="${v}">${fmt(v)}</button>`).join('')}</div>`:`<div class="info">${co.mode==='card'?t('Uzcard / Humo / Visa через терминал'):t('Click, Payme, Uzum или банковский перевод')}</div>`}${bonusField(c)}<div id="coCalc" style="margin-top:12px"></div>`}
+  else{body=`${co.mode==='cash'?`<div class="f"><label>${t('Получено от клиента')}</label><input id="co_got" inputmode="numeric" data-i="coRe" autofocus placeholder="${fmt(tt.total)}"></div><div class="chips">${[tt.total,Math.ceil(tt.total/10)*10,Math.ceil(tt.total/50)*50,Math.ceil(tt.total/100)*100].filter((v,i,a)=>v&&a.indexOf(v)===i).map(v=>`<button class="chip" data-a="coGot" data-id="${v}">${fmt(v)}</button>`).join('')}</div>`:`<div class="info">${co.mode==='card'?t('Uzcard / Humo / Visa через терминал'):t('Click, Payme, Uzum или банковский перевод')}</div>`}${bonusField(c)}<div id="coCalc" style="margin-top:12px"></div>`}
   return `${mhead(co.mode==='nasiya'?t('Продажа в рассрочку'):co.mode==='credit'?t('Продажа в кредит'):t('Оплата'),`${t('К оплате')}: <b>${money(tt.total)}</b>${c?' · '+esc(c.name):''}`)}<div class="mb">${tabsH}${body}</div>
-   <div class="mf"><button class="btn" data-a="closeM">${t('Отмена')}</button><button class="btn ${co.mode==='nasiya'?'m':'p'} big" data-a="coDone" ${(co.mode==='nasiya'||co.mode==='credit')&&!c?'disabled':''}>${co.mode==='nasiya'?t('Оформить рассрочку'):co.mode==='credit'?t('Оформить кредит'):t('Провести оплату')}</button></div>`}
-function advBox(title,html,open){return simple()?`<details class="advbox" ${open?'open':''}><summary>${title}</summary>${html}</details>`:html}
+   <div class="mf"><button class="btn" data-a="closeM">${t('Отмена')}</button><button class="btn ${co.mode==='nasiya'?'m':'p'} big" data-a="coDone">${co.mode==='nasiya'?t('Оформить рассрочку'):co.mode==='credit'?t('Оформить кредит'):t('Провести оплату')}</button></div>`}
+// rarely needed fields, folded for everyone
+function moreBox(title,html,open){return `<details class="advbox" ${open?'open':''}><summary>${title}</summary>${html}</details>`}
+const planBtn=(act,id,on,big,small)=>`<button class="plan ${on?'on':''}" data-a="${act}" data-id="${id}" aria-pressed="${on}"><b>${big}</b><span>${small}</span></button>`;
 function bonusField(c){if(!c||!c.bonus)return '';return `<div class="f" style="margin-top:10px"><label>${t('Списать бонусы (доступно {b})',{b:fmt(c.bonus)})}</label><input id="co_bonus" inputmode="numeric" data-i="coRe" value="${S.co.bonus||''}"></div>`}
 function coRead(){const co=S.co;const g=id=>$('#'+id);
   if(co.mode==='nasiya'&&g('coM')){co.months=Math.max(1,Math.min(DB.settings.maxMonths,Math.round(num(g('coM').value))||1));co.mk=num(g('coMk').value);co.day=Math.max(1,Math.min(28,Math.round(num(g('coDay').value))||1));co.down=num(g('coDown').value);co.guarName=g('coGn').value;co.guarPhone=g('coGp').value}
-  if(co.mode==='credit'&&g('crM')){co.bank=g('crB').value;co.crM=Math.max(1,Math.round(num(g('crM').value))||1);co.crDown=num(g('crD').value);co.appNo=g('crN').value.trim()}
+  if(co.mode==='credit'&&g('crM')){co.crM=Math.max(1,Math.round(num(g('crM').value))||1);co.crDown=num(g('crD').value);co.appNo=g('crN').value.trim()}
   for(const m of ['cash','card','transfer'])if(g('co_'+m))co[m]=g('co_'+m).value;
   co.got=g('co_got')?num(g('co_got').value):0;co.bonus=g('co_bonus')?num(g('co_bonus').value):0}
 function coCalc(){coRead();const tt=cartTotals(),co=S.co,el=$('#coCalc');if(!el)return;const c=S.cartCust&&cust(S.cartCust);
   const bonus=Math.min(co.bonus||0,c?.bonus||0,tt.total);const due=tt.total-bonus;
-  if(co.mode==='nasiya'){if(!c)return;const fin=Math.round(Math.max(0,due-co.down)*(1+co.mk/100)/1000)*1000;const start=addMonths(today(),1,co.day);const sch=buildSchedule(fin,co.months,start,co.day);
+  if(co.mode==='nasiya'){if(!c)return;const fin=Math.round(Math.max(0,due-co.down)*(1+co.mk/100));const start=addMonths(today(),1,co.day);const sch=buildSchedule(fin,co.months,start,co.day);
     const cs=custStats(c.id);const over=cs.rem+fin>c.limit;
-    el.innerHTML=`<div class="sumbox"><div class="tot"><span>${t('Цена товара')}</span><b>${fmt(due)}</b></div><div class="tot"><span>${t('Первый взнос')}</span><b>${fmt(co.down)}</b></div><div class="tot"><span>${t('Наценка')} ${co.mk}%</span><b>+${fmt(fin-(due-co.down))}</b></div>
-     <div class="tot big" style="font-size:20px"><span>${t('Ежемесячно')}</span><span class="mag">${fmt(sch[0]?.amt)}</span></div><div class="tot sm"><span>${t('Всего по договору')}</span><b>${money(co.down+fin)}</b></div></div>
+    $('#coPlans').innerHTML=[3,6,9,12,15,18].filter(m=>m<=DB.settings.maxMonths).map(m=>{const f=Math.round(Math.max(0,due-co.down)*(1+(co._mkEdited?co.mk:markupFor(m))/100));return planBtn('coSetM',m,m===co.months,`${m} ${t('мес')}`,`${money(buildSchedule(f,m,start,co.day)[0].amt)} ${t('в месяц')}`)}).join('');
+    $$('[data-a=coDownPct]').forEach(b=>b.classList.toggle('on',co.down===Math.round(tt.total*b.dataset.id/100)));const op=el.querySelector('details')?.open;
+    el.innerHTML=`<div class="sumbox"><div class="tot big"><span>${t('Сейчас')}</span><span>${money(co.down)}</span></div><div class="tot big"><span>${t('Каждый месяц')}</span><span class="mag">${money(sch[0]?.amt)} × ${co.months}</span></div><div class="tot"><span>${t('Первый платёж')}</span><b>${fdate(sch[0]?.due)}</b></div><hr class="ln0">
+      <div class="tot sm"><span>${t('Цена товара')}</span><span>${money(due)}</span></div><div class="tot sm"><span>${t('Наценка')} ${co.mk}%</span><span>+${money(fin-Math.max(0,due-co.down))}</span></div><div class="tot sm"><span>${t('Всего по договору')}</span><b>${money(co.down+fin)}</b></div></div>
+     ${co.down>due?`<div class="alert" style="margin-top:10px">${t('Взнос больше суммы')}</div>`:''}
      ${over?`<div class="wbox" style="margin-top:10px">${t('Превышен лимит клиента: {l}',{l:money(c.limit)})}</div>`:''}
      ${co.down<due*DB.settings.minDown/100?`<div class="alert" style="margin-top:10px">${t('Минимальный взнос {p}%',{p:DB.settings.minDown})}</div>`:''}
-     <div class="tw" style="margin-top:10px;max-height:260px;overflow:auto"><table><thead><tr><th>№</th><th>${t('Дата')}</th><th class="n">${t('Сумма')}</th></tr></thead><tbody>${sch.map(x=>`<tr><td>${x.n}</td><td>${fdate(x.due)}</td><td class="n">${fmt(x.amt)}</td></tr>`).join('')}</tbody></table></div>`;
+     <details class="advbox" ${op?'open':''}><summary>${t('Показать график платежей')}</summary><div class="tw" style="max-height:260px;overflow:auto"><table><thead><tr><th>№</th><th>${t('Дата')}</th><th class="n">${t('Сумма')}</th></tr></thead><tbody>${sch.map(x=>`<tr><td>${x.n}</td><td>${fdate(x.due)}</td><td class="n">${fmt(x.amt)}</td></tr>`).join('')}</tbody></table></div></details>`;
     S.co._sch=sch;S.co._fin=fin;S.co._due=due;return}
   if(co.mode==='credit'){if(!c)return;const b=bank(co.bank);if(!b)return;const amt=Math.max(0,due-co.crDown);const comm=Math.round(amt*b.comm/100);const mo=annuity(amt,co.crM,b.rate);
-    el.innerHTML=`<div class="sumbox"><div class="tot"><span>${t('Цена товара')}</span><b>${fmt(due)}</b></div><div class="tot"><span>${t('Первый взнос')}</span><b>${fmt(co.crDown)}</b></div><div class="tot"><span>${t('Сумма кредита')}</span><b>${fmt(amt)}</b></div><div class="tot bad"><span>${t('Комиссия банка')} ${b.comm}%</span><b>−${fmt(comm)}</b></div>
-     <div class="tot big" style="font-size:20px"><span>${t('Магазин получит от банка')}</span><span>${fmt(amt-comm)}</span></div><div class="tot sm"><span>${t('Через')}</span><b>${b.payout} ${t('дн.')}</b></div></div>
-     <div class="sumbox" style="margin-top:10px"><div class="tot"><span>${t('Клиент платит банку')}</span><b>${fmt(mo)} × ${co.crM}</b></div><div class="tot sm"><span>${t('ставка')} ${b.rate}% · ${t('всего')}</span><b>${fmt(mo*co.crM)}</b></div></div>
+    $('#crBanks').innerHTML=DB.banks.filter(x=>x.active!==false).map(x=>planBtn('crBank',x.id,x.id===b.id,esc(x.name),can('reports')?`${t('комиссия')} ${x.comm}%`:`${t('до')} ${x.max} ${t('мес')}`)).join('');
+    $('#coPlans').innerHTML=[3,6,12,18,24,36].filter(m=>m<=b.max).map(m=>planBtn('crSetM',m,m===co.crM,`${m} ${t('мес')}`,`≈ ${money(annuity(amt,m,b.rate))} ${t('в месяц')}`)).join('');$('#crMl').textContent=t('Другой срок (1–{m} мес)',{m:b.max});
+    el.innerHTML=`<div class="sumbox">${co.crDown?`<div class="tot big"><span>${t('Сейчас')}</span><span>${money(co.crDown)}</span></div>`:''}<div class="tot big"><span>${t('Клиент платит банку')}</span><span style="color:var(--info)">${money(mo)} × ${co.crM}</span></div><hr class="ln0">
+      <div class="tot sm"><span>${t('Цена товара')}</span><span>${money(due)}</span></div><div class="tot sm"><span>${t('Сумма кредита')}</span><span>${money(amt)}</span></div><div class="tot sm"><span>${t('Комиссия банка')} ${b.comm}%</span><span>−${money(comm)}</span></div><div class="tot"><span>${t('Магазин получит через {d} дн.',{d:b.payout})}</span><b>${money(amt-comm)}</b></div></div>
+     ${co.crDown>due?`<div class="alert" style="margin-top:10px">${t('Взнос больше суммы')}</div>`:''}
      ${co.crM>b.max?`<div class="alert" style="margin-top:10px">${t('Банк даёт максимум {m} мес',{m:b.max})}</div>`:''}`;S.co._cr={amt,comm,mo,due};return}
   if(co.mode==='mixed'){const p=num(co.cash)+num(co.card)+num(co.transfer);const left=due-p;el.innerHTML=`<div class="sumbox"><div class="tot"><span>${t('Внесено')}</span><b>${fmt(p)}</b></div><div class="tot ${left>0?'bad':'ok'}"><span>${left>0?t('Осталось'):t('Сдача')}</span><b>${fmt(Math.abs(left))}</b></div></div>`;return}
   if(co.mode==='cash'){const ch=(co.got||due)-due;el.innerHTML=`<div class="sumbox"><div class="tot"><span>${t('К оплате')}</span><b>${fmt(due)}</b></div><div class="tot big ${ch<0?'bad':''}"><span>${ch<0?t('Не хватает'):t('Сдача')}</span><span>${fmt(Math.abs(ch))}</span></div></div>`;return}
   el.innerHTML=`<div class="sumbox"><div class="tot big"><span>${t('К оплате')}</span><span>${fmt(due)}</span></div></div>`}
-I.coRe=()=>coCalc();I.crBank=()=>{coRead();drawM()};A.crSetM=m=>{coRead();S.co.crM=+m;drawM()};I.coMk=()=>{S.co._mkEdited=true;coCalc()};
-I.coMonths=el=>{const v=Math.max(1,Math.min(DB.settings.maxMonths,Math.round(num(el.value))||1));if(el.type==='range')$('#coM').value=v;else $('input[type=range][data-i=coMonths]').value=v;
-  S.co.months=v;if(!can('discount')||!S.co._mkEdited)$('#coMk').value=markupFor(v);coCalc()};
-A.coSetM=m=>{coRead();S.co.months=+m;if(!S.co._mkEdited)S.co.mk=markupFor(+m);drawM()};
+I.coRe=()=>coCalc();A.crBank=id=>{coRead();S.co.bank=id;$('#crM').value=Math.min(S.co.crM,bank(id).max);coCalc()};A.crSetM=m=>{$('#crM').value=m;coCalc()};I.coMk=()=>{S.co._mkEdited=true;coCalc()};
+I.coMonths=el=>{const v=Math.max(1,Math.min(DB.settings.maxMonths,Math.round(num(el.value))||1));if(!can('discount')||!S.co._mkEdited)$('#coMk').value=markupFor(v);coCalc()};
+A.coSetM=m=>{const e=$('#coM');e.value=m;I.coMonths(e)};
 A.coMode=m=>{coRead();S.co.mode=m;drawM()};
-A.coDownPct=p=>{const tt=cartTotals();$('#coDown').value=Math.round(tt.total*p/100/1000)*1000;coCalc()};
+A.coDownPct=p=>{const tt=cartTotals();$('#coDown').value=Math.round(tt.total*p/100);coCalc()};
 A.coGot=v=>{$('#co_got').value=v;coCalc()};
 // patch drawM to run calc after the checkout modal renders
 const _drawM=drawM;drawM=function(){_drawM();if($('#coCalc'))coCalc()};
 
-A.coDone=()=>{coCalc();const co=S.co,tt=cartTotals();const c=S.cartCust&&cust(S.cartCust);const sh=openShift(S.sid);
-  if(!sh)return toast(t('Смена закрыта'),'bad');
+A.coDone=()=>{if(S.sid==='all'||!S.cart.length)return toast(t('Добавьте товары'),'bad');
+  const goneL=S.cart.filter(l=>l.uid?!DB.units.some(u=>u.id===l.uid&&u.st==='in'&&u.sid===S.sid):l.q>qty(S.sid,l.pid));if(goneL.length){S.cart=S.cart.filter(l=>!goneL.includes(l));closeAllM();render();return toast(t('Уже продан или перемещён с другого устройства: {n}',{n:goneL.map(l=>l.name).join(', ')}),'bad')}
+  coCalc();const co=S.co,tt=cartTotals();const c=S.cartCust&&cust(S.cartCust);
   const bonus=Math.min(co.bonus||0,c?.bonus||0,tt.total);const due=tt.total-bonus;
   let paid={};
   if(co.mode==='nasiya'){if(!c)return;if(c.black&&!can('discount'))return toast(t('Клиент в чёрном списке — нужен управляющий'),'bad');
@@ -1223,7 +1358,7 @@ A.coDone=()=>{coCalc();const co=S.co,tt=cartTotals();const c=S.cartCust&&cust(S.
   else{if(co.mode==='cash'&&co.got&&co.got<due)return toast(t('Не хватает денег'),'bad');if(due>0)paid[co.mode]=due}
   if(bonus)paid.bonus=bonus;
   const date=nowStr();
-  const sale={id:nid('sl'),no:(DB.seq.sl),date,sid:S.sid,u:S.user.id,shift:sh.id,cid:c?.id||null,items:[],sub:tt.sub,disc:tt.disc,trade:S.tradeIn?{...S.tradeIn}:null,total:tt.total,pay:co.mode,paid};
+  const sale={id:nid('sl'),no:docNo('sl'),date,sid:S.sid,u:S.user.id,cid:c?.id||null,items:[],sub:tt.sub,disc:tt.disc,trade:S.tradeIn?{...S.tradeIn}:null,total:tt.total,pay:co.mode,paid};
   // distribute cart discount across lines proportionally for profit reports
   const cd=+S.cartDisc||0;
   for(const l of S.cart){const p=prod(l.pid);const share=tt.sub?cd*(l.price*l.q)/tt.sub:0;
@@ -1233,10 +1368,10 @@ A.coDone=()=>{coCalc();const co=S.co,tt=cartTotals();const c=S.cartCust&&cust(S.
   if(S.tradeIn){const tp={id:nid('p'),name:S.tradeIn.desc+' (Б/У)',cat:'c9',brand:'',cost:S.tradeIn.val,price:round1k(S.tradeIn.val*1.2),serial:true,warranty:1,sku:'TI'+DB.seq.p,barcode:'',min:0};DB.products.push(tp);
     DB.units.push({id:nid('n'),pid:tp.id,sid:S.sid,imei:S.tradeIn.imei||genImei(),st:'in',cost:S.tradeIn.val,in:today(),rcp:'trade:'+sale.id});mv('tradein',S.sid,tp.id,1,sale.id,S.tradeIn.imei)}
   if(c){if(bonus)c.bonus-=bonus;if(co.mode!=='nasiya'&&co.mode!=='credit')c.bonus+=Math.round((due)*DB.settings.cashback/100)}
-  if(co.mode==='nasiya'){const ct={id:nid('ct'),no:'N-'+String(1000+(DB.seq.ct)),sale:sale.id,cid:c.id,sid:S.sid,date:today(),u:S.user.id,base:due,down:co.down,months:co.months,mk:co.mk,fin:co._fin,day:co.day,sch:co._sch,status:'active',guar:co.guarName?{name:co.guarName,phone:co.guarPhone}:null,notes:[]};
-    DB.insts.push(ct);sale.inst=ct.id;if(co.down>0)DB.pays.push({id:nid('py'),d:date,ct:ct.id,cid:c.id,amt:co.down,m:'cash',u:S.user.id,sid:S.sid,shift:sh.id,kind:'down'});
+  if(co.mode==='nasiya'){const ct={id:nid('ct'),no:'N-'+docNo('ct',1000),sale:sale.id,cid:c.id,sid:S.sid,date:today(),u:S.user.id,base:due,down:co.down,months:co.months,mk:co.mk,fin:co._fin,day:co.day,sch:co._sch,status:'active',guar:co.guarName?{name:co.guarName,phone:co.guarPhone}:null,notes:[]};
+    DB.insts.push(ct);sale.inst=ct.id;if(co.down>0)DB.pays.push({id:nid('py'),d:date,ct:ct.id,cid:c.id,amt:co.down,m:'cash',u:S.user.id,sid:S.sid,kind:'down'});
     if(co.guarName&&!c.guar)c.guar={name:co.guarName,phone:co.guarPhone};logA('Оформлена рассрочка',ct.no)}
-  else if(co.mode==='credit'){const b=bank(co.bank),cr=co._cr;const k={id:nid('cr'),no:'K-'+String(1000+DB.seq.cr),sale:sale.id,cid:c.id,sid:S.sid,date:today(),u:S.user.id,bank:b.id,amount:cr.amt,down:co.crDown,months:co.crM,rate:b.rate,comm:b.comm,commAmt:cr.comm,monthly:Math.round(cr.mo),appNo:co.appNo,status:'wait',paidAt:null,paidAmt:0};
+  else if(co.mode==='credit'){const b=bank(co.bank),cr=co._cr;const k={id:nid('cr'),no:'K-'+docNo('cr',1000),sale:sale.id,cid:c.id,sid:S.sid,date:today(),u:S.user.id,bank:b.id,amount:cr.amt,down:co.crDown,months:co.crM,rate:b.rate,comm:b.comm,commAmt:cr.comm,monthly:Math.round(cr.mo),appNo:co.appNo,status:'wait',paidAt:null,paidAmt:0};
     DB.credits.push(k);sale.credit=k.id;if(S._fromApp){const ap=byId('capps',S._fromApp);if(ap)ap.status='done';S._fromApp=null}logA('Оформлен кредит',`${k.no} ${b.name}`)}
   else logA('Продажа',`#${sale.no} ${fmt(sale.total)}`);
   DB.sales.push(sale);save();
@@ -1244,6 +1379,8 @@ A.coDone=()=>{coCalc();const co=S.co,tt=cartTotals();const c=S.cartCust&&cust(S.
 };
 
 // ===== documents =====
+// the customer's total debt over all contracts, for receipts
+function custDebtLine(id){const rem=custStats(id).rem;return rem>0?`<hr><div class="l"><b>${t('Ваш общий долг на {d}',{d:fdate(today())})}</b><b>${fmt(rem)}</b></div>`:''}
 function receiptHTML(s){const st=store(s.sid),set=DB.settings;const c=s.cid&&cust(s.cid);const ct=s.inst&&byId('insts',s.inst);
   return `<div class="rcpt"><div class="c"><b style="font-size:16px">${esc(set.company)}</b><br>${esc(st?.name)} · ${esc(st?.addr)}<br>${esc(st?.phone||set.phone)}</div><hr>
   <div class="l"><span>${t('Чек')} #${s.no}</span><span>${fdt(s.date)}</span></div><div>${t('Кассир')}: ${esc(userName(s.u))}</div>${c?`<div>${t('Клиент')}: ${esc(c.name)}</div>`:''}<hr>
@@ -1253,7 +1390,7 @@ function receiptHTML(s){const st=store(s.sid),set=DB.settings;const c=s.cid&&cus
   ${Object.entries(s.paid).map(([m,v])=>`<div class="l"><span>${m==='cash'&&isDebtSale(s)?t('Первый взнос'):payName(m)}</span><span>${fmt(v)}</span></div>`).join('')}
   ${s.credit?(k=>`<hr><div>${t('Кредит')} ${esc(k.no)}: ${esc(bank(k.bank)?.name)}, ${k.months} ${t('мес')}</div>${k.appNo?`<div>${t('№ заявки в банке')}: ${esc(k.appNo)}</div>`:''}`)(byId('credits',s.credit)):''}
   ${ct?`<hr><div>${t('Договор')} ${esc(ct.no)}: ${ct.months} ${t('мес')} × ${fmt(ct.sch[0]?.amt)}</div><div>${t('Следующий платёж')}: ${fdate(ct.sch[0]?.due)}</div>`:''}
-  <hr><div class="c">${esc(set.footer)}</div></div>`}
+  ${c?custDebtLine(c.id):''}<hr><div class="c">${esc(set.footer)}</div></div>`}
 function contractHTML(ct){const c=cust(ct.cid),st=store(ct.sid),set=DB.settings,s=byId('sales',ct.sale);const uz=LANG==='uz';const tot=ct.down+sum(ct.sch,x=>x.amt);
   return `<div class="doc"><h2>${uz?'MUDDATLI TO‘LOV ASOSIDA OLDI-SOTDI SHARTNOMASI':'ДОГОВОР КУПЛИ-ПРОДАЖИ В РАССРОЧКУ'} № ${esc(ct.no)}</h2>
   <div class="row sb"><span>${esc(st?.addr||set.address)}</span><span>${fdate(ct.date)}</span></div>
@@ -1286,7 +1423,7 @@ A.retStart=id=>{const s=byId('sales',id);const ct=s.inst&&byId('insts',s.inst)||
    <div class="g2" style="margin-top:12px"><div class="f"><label>${t('Причина')}</label><select id="rreason">${['Брак','Не подошёл','Передумал','Другое'].map(r=>opt(r,t(r))).join('')}</select></div><div class="f"><label>${t('Вернуть деньги')}</label><select id="rm">${['cash','card','transfer'].map(m=>opt(m,payName(m))).join('')}</select></div></div>
    <label class="row" style="color:var(--ink)"><input type="checkbox" id="rdef" style="width:20px;min-height:20px"> ${t('Товар с дефектом — не возвращать в продажу (списать)')}</label></div>
    <div class="mf"><button class="btn m" data-a="retDo" data-id="${id}">${t('Оформить возврат')}</button></div>`)};
-A.retDo=id=>{const s=byId('sales',id);const ct=s.inst&&byId('insts',s.inst);const kr=s.credit&&byId('credits',s.credit);const sh=openShift(s.sid)||openShift(S.sid);
+A.retDo=id=>{const s=byId('sales',id);const ct=s.inst&&byId('insts',s.inst);const kr=s.credit&&byId('credits',s.credit);
   const idx=ct||kr?s.items.map((_,k)=>k).filter(k=>!s.items[k].ret):$$('.rck:checked').map(x=>+x.value);if(!idx.length)return toast(t('Выберите товары'),'bad');
   const defect=$('#rdef').checked;const items=[];let amt=0;
   for(const k of idx){const i=s.items[k];i.ret=1;const a=i.price*i.q-(i.disc||0);amt+=a;items.push({pid:i.pid,name:i.name,q:i.q,amt:a,imei:i.imei});
@@ -1295,84 +1432,52 @@ A.retDo=id=>{const s=byId('sales',id);const ct=s.inst&&byId('insts',s.inst);cons
   if(ct){amt=instStat(ct).paid;ct.status='cancelled'}
   if(kr){amt=kr.down;kr.status='cancelled'}
   const cu=s.cid&&cust(s.cid);if(cu&&!isDebtSale(s)){cu.bonus=Math.max(0,cu.bonus-Math.round(amt*DB.settings.cashback/100))}
-  const r={id:nid('rt'),sale:s.id,d:nowStr(),sid:s.sid,u:S.user.id,shift:sh?.id||null,items,amt,m:$('#rm').value,reason:$('#rreason').value,defect};
+  const r={id:nid('rt'),sale:s.id,d:nowStr(),sid:s.sid,u:S.user.id,items,amt,m:$('#rm').value,reason:$('#rreason').value,defect};
   DB.returns.push(r);logA('Возврат',`#${s.no} ${fmt(amt)}`);save();closeAllM();render();toast(t('Возврат оформлен: {a}',{a:money(amt)}),'ok')};
 
-// ===== shift =====
-PAGES.shift=()=>{
-  if(S.sid==='all')return `<div class="card" style="max-width:560px"><h2>${t('Выберите магазин')}</h2><div class="row" style="margin-top:10px">${DB.stores.filter(s=>s.type==='store').map(s=>`<button class="btn p" data-a="pickStore" data-id="${s.id}">${esc(s.name)}</button>`).join('')}</div></div>`;
-  const sh=openShift(S.sid);const hist=DB.shifts.filter(x=>x.sid===S.sid&&x.closeAt).slice(-30).reverse();
-  let cur='';
-  if(sh){const r=shiftReport(sh);
-    cur=`<div class="band"><div class="row sb"><div><div class="mute">${t('Смена открыта')} ${fdt(sh.openAt)} · ${esc(userName(sh.u))}</div><h1 style="margin-top:6px">${t('В кассе должно быть')} ${money(r.expected)}</h1></div>
-     <div class="row"><button class="btn" data-a="expAdd" style="background:transparent;color:#fff;border-color:#4d6bb8">${t('Расход')}</button><button class="btn" data-a="cashIO" style="background:transparent;color:#fff;border-color:#4d6bb8">${t('Внесение / изъятие')}</button><button class="btn m big" data-a="shiftClose">${t('Закрыть смену')}</button></div></div></div>
-     <div class="g4">${kpi(t('Продажи'),money(r.salesTotal),`${r.cnt} ${t('чеков')}`)}${kpi(t('Наличными'),money(r.cash),t('продажи + взносы + платежи'))}${kpi(t('Карта и переводы'),money(r.card+r.transfer))}${kpi(t('Рассрочка и кредит'),money(r.nasiya+r.credit),`${t('рассрочка')} ${fmtShort(r.nasiya)} · ${t('кредит')} ${fmtShort(r.credit)}`,'mg')}</div>
-     <div class="card sec"><h3>${t('Движение наличных')}</h3><dl class="kv"><dt>${t('Начальный остаток')}</dt><dd>${fmt(sh.openCash)}</dd><dt>${t('Продажи наличными')}</dt><dd>+${fmt(r.cashSales)}</dd><dt>${t('Взносы и платежи по рассрочке')}</dt><dd>+${fmt(r.cashPays)}</dd><dt>${t('Платежи партнёров')}</dt><dd>+${fmt(r.cashPartner)}</dd><dt>${t('Расходы')}</dt><dd>−${fmt(r.exp)}</dd><dt>${t('Возвраты')}</dt><dd>−${fmt(r.ret)}</dd><dt>${t('Внесения / изъятия')}</dt><dd>${fmt(r.io)}</dd><dt class="b">${t('Ожидается в кассе')}</dt><dd class="b">${fmt(r.expected)}</dd></dl>
-      ${(sh.cashIO||[]).length?`<h3 style="margin-top:12px">${t('Внесения / изъятия')}</h3>${sh.cashIO.map(x=>`<div class="note">${fdt(x.d)} · ${fmt(x.amt)} · ${esc(x.note)}</div>`).join('')}`:''}</div>`}
-  else cur=`<div class="band"><div class="row sb"><div><div class="mute">${esc(storeName(S.sid))}</div><h1 style="margin-top:6px">${t('Смена закрыта')}</h1></div><button class="btn m big" data-a="shiftOpen">${t('Открыть смену')}</button></div></div>`;
-  return cur+`<div class="card sec"><div class="row sb"><h3>${t('История смен')}</h3>${can('reports')?`<button class="btn s" data-a="expShifts">${ic('dl')}CSV</button>`:''}</div><div class="tw"><table class="stack"><thead><tr><th>${t('Открыта')}</th><th>${t('Закрыта')}</th><th>${t('Кассир')}</th><th class="n">${t('Ожидалось')}</th><th class="n">${t('Факт')}</th><th class="n">${t('Разница')}</th></tr></thead><tbody>${hist.map(h=>`<tr class="cl" data-a="shiftView" data-id="${h.id}"><td>${fdt(h.openAt)}</td><td>${fdt(h.closeAt)}</td><td>${esc(userName(h.u))}</td><td class="n">${fmt(h.expected)}</td><td class="n">${fmt(h.actual)}</td><td class="n ${h.diff<0?'bad':h.diff>0?'warn':'ok'} b">${h.diff?fmt(h.diff):'0'}</td></tr>`).join('')}</tbody></table></div></div>`;
-};
-function shiftReport(sh){const ss=DB.sales.filter(s=>s.shift===sh.id);const ps=DB.pays.filter(p=>p.shift===sh.id);
-  const cashSales=sum(ss,s=>s.pay==='nasiya'?0:(s.paid.cash||0));const cashPays=sum(ps.filter(p=>p.m==='cash'),p=>p.amt);
-  const cashPartner=sum(DB.pdebts.flatMap(d=>d.pays).filter(p=>p.shift===sh.id&&p.m==='cash'),p=>p.amt);
-  const exp=sum(DB.expenses.filter(e=>e.shift===sh.id),e=>e.amt);const ret=sum(DB.returns.filter(r=>r.shift===sh.id&&r.m==='cash'),r=>r.amt);const io=sum(sh.cashIO||[],x=>x.amt);
-  return {cnt:ss.length,salesTotal:sum(ss,s=>s.total),cashSales,cashPays,cashPartner,exp,ret,io,cash:cashSales+cashPays+cashPartner,
-    card:sum(ss,s=>s.paid.card||0)+sum(ps.filter(p=>p.m==='card'),p=>p.amt),transfer:sum(ss,s=>s.paid.transfer||0)+sum(ps.filter(p=>p.m==='transfer'),p=>p.amt),
-    nasiya:sum(ss.filter(s=>s.pay==='nasiya'),s=>s.total),credit:sum(ss.filter(s=>s.pay==='credit'),s=>s.total),expected:sh.openCash+cashSales+cashPays+cashPartner-exp-ret+io}}
-A.shiftOpen=()=>{if(S.sid==='all')return;const last=DB.shifts.filter(x=>x.sid===S.sid&&x.closeAt).pop();
-  openM(()=>`${mhead(t('Открыть смену'),esc(storeName(S.sid)))}<div class="mb"><div class="f"><label>${t('Наличные в кассе на начало')}</label><input id="oc" inputmode="numeric" value="${last?last.actual:500000}" autofocus></div></div><div class="mf"><button class="btn p" data-a="shiftOpenDo">${t('Открыть')}</button></div>`)};
-A.shiftOpenDo=()=>{if(openShift(S.sid))return closeM();DB.shifts.push({id:nid('sh'),sid:S.sid,u:S.user.id,openAt:nowStr(),openCash:num($('#oc').value),closeAt:null,cashIO:[]});logA('Смена открыта',storeName(S.sid));save();closeM();render();toast(t('Смена открыта'),'ok')};
-const NOTES=[200000,100000,50000,20000,10000,5000,2000,1000];
-A.shiftClose=()=>{const sh=openShift(S.sid);const r=shiftReport(sh);
-  openM(()=>`${mhead(t('Закрыть смену'),t('Пересчитайте наличные'))}<div class="mb"><div class="g2"><div>${NOTES.map(n=>`<div class="row" style="margin-bottom:6px"><span style="width:80px" class="b">${fmt(n)}</span>×<input class="nt" data-n="${n}" data-i="noteCnt" inputmode="numeric" style="width:90px;min-height:36px"></div>`).join('')}</div>
-   <div><div class="sumbox"><div class="tot"><span>${t('Ожидается')}</span><b>${fmt(r.expected)}</b></div><div class="f" style="margin-top:8px"><label>${t('Фактически в кассе')}</label><input id="act" inputmode="numeric" data-i="noteAct" value="${r.expected}"></div><div class="tot big" id="cdiff"><span>${t('Разница')}</span><span>0</span></div></div>
-   <div class="f" style="margin-top:10px"><label>${t('Комментарий')}</label><textarea id="cnote"></textarea></div></div></div></div><div class="mf"><button class="btn m" data-a="shiftCloseDo">${t('Закрыть смену')}</button></div>`,'w')};
-I.noteCnt=()=>{$('#act').value=sum($$('.nt'),i=>num(i.value)*+i.dataset.n);I.noteAct()};
-I.noteAct=()=>{const sh=openShift(S.sid);const d=num($('#act').value)-shiftReport(sh).expected;$('#cdiff').innerHTML=`<span>${t('Разница')}</span><span class="${d<0?'bad':d>0?'warn':'ok'}">${fmt(d)}</span>`};
-A.shiftCloseDo=()=>{const sh=openShift(S.sid);const r=shiftReport(sh);sh.closeAt=nowStr();sh.expected=r.expected;sh.actual=num($('#act').value);sh.diff=sh.actual-sh.expected;sh.note=$('#cnote').value;sh.closedBy=S.user.id;logA('Смена закрыта',`${storeName(S.sid)} ${fmt(sh.diff)}`);save();closeAllM();render();A.shiftView(sh.id)};
-A.shiftView=id=>{const sh=byId('shifts',id);const r=shiftReport(sh);openM(()=>`${mhead(t('Z-отчёт смены'),`${esc(storeName(sh.sid))} · ${fdt(sh.openAt)} — ${fdt(sh.closeAt)}`)}<div class="mb"><dl class="kv"><dt>${t('Кассир')}</dt><dd>${esc(userName(sh.u))}</dd><dt>${t('Чеков')}</dt><dd>${r.cnt}</dd><dt>${t('Продажи')}</dt><dd>${fmt(r.salesTotal)}</dd><dt>${t('Рассрочкой продано')}</dt><dd>${fmt(r.nasiya)}</dd><dt>${t('В кредит продано')}</dt><dd>${fmt(r.credit)}</dd><dt>${t('Наличными')}</dt><dd>${fmt(r.cash)}</dd><dt>${t('Карта')}</dt><dd>${fmt(r.card)}</dd><dt>${t('Перевод')}</dt><dd>${fmt(r.transfer)}</dd><dt>${t('Расходы')}</dt><dd>${fmt(r.exp)}</dd><dt>${t('Возвраты')}</dt><dd>${fmt(r.ret)}</dd><dt>${t('Ожидалось')}</dt><dd>${fmt(sh.expected)}</dd><dt>${t('Факт')}</dt><dd>${fmt(sh.actual)}</dd><dt>${t('Разница')}</dt><dd class="${sh.diff<0?'bad':''}">${fmt(sh.diff)}</dd></dl>${sh.note?`<div class="note">${esc(sh.note)}</div>`:''}</div>`)};
+// ===== expenses =====
 const EXPC=['Аренда','Электричество','Доставка','Реклама','Хозяйственные','Зарплата','Ремонт','Прочее'];
 A.expAdd=()=>openM(()=>`${mhead(t('Расход из кассы'))}<div class="mb"><div class="g2"><div class="f"><label>${t('Статья')}</label><select id="ecat">${EXPC.map(c=>opt(c,t(c))).join('')}</select></div><div class="f"><label>${t('Сумма')}</label><input id="eamt" inputmode="numeric" autofocus></div></div><div class="f"><label>${t('Комментарий')}</label><input id="enote"></div></div><div class="mf"><button class="btn p" data-a="expSave">${t('Сохранить')}</button></div>`);
-A.expSave=()=>{const a=num($('#eamt').value);if(!a)return;const sh=openShift(S.sid);DB.expenses.push({id:nid('e'),d:nowStr(),sid:S.sid,cat:$('#ecat').value,amt:a,note:$('#enote').value,u:S.user.id,shift:sh?.id});logA('Расход',fmt(a));save();closeM();render()};
-A.cashIO=()=>openM(()=>`${mhead(t('Внесение / изъятие'))}<div class="mb"><div class="f"><label>${t('Тип')}</label><select id="iot">${opt('in',t('Внесение в кассу'))}${opt('out',t('Изъятие (инкассация)'))}</select></div><div class="f"><label>${t('Сумма')}</label><input id="ioa" inputmode="numeric" autofocus></div><div class="f"><label>${t('Комментарий')}</label><input id="ion"></div></div><div class="mf"><button class="btn p" data-a="ioSave">${t('Сохранить')}</button></div>`);
-A.ioSave=()=>{const a=num($('#ioa').value);if(!a)return;const sh=openShift(S.sid);sh.cashIO=sh.cashIO||[];sh.cashIO.push({d:nowStr(),amt:$('#iot').value==='out'?-a:a,note:$('#ion').value,u:S.user.id});save();closeM();render()};
-A.expShifts=()=>download('smeny.csv',csv([[t('Открыта'),t('Закрыта'),t('Кассир'),t('Ожидалось'),t('Факт'),t('Разница')],...DB.shifts.filter(x=>x.sid===S.sid&&x.closeAt).map(h=>[h.openAt,h.closeAt,userName(h.u),h.expected,h.actual,h.diff])]));
+A.expSave=()=>{const a=num($('#eamt').value);if(!a)return;DB.expenses.push({id:nid('e'),d:nowStr(),sid:S.sid,cat:$('#ecat').value,amt:a,note:$('#enote').value,u:S.user.id});logA('Расход',fmt(a));save();closeM();render()};
 
 // ===== clients =====
 PAGES.clients=()=>{
   const f=S.flt['cl.f']||'all',q=(S.flt['cl.q']||'').toLowerCase(),qd=q.replace(/\D/g,'');
-  let rows=DB.customers.map(c=>[c,custStats(c.id)]);
+  const allRows=DB.customers.map(c=>[c,custStats(c.id)]),all=allRows.map(x=>x[1]);
+  let rows=allRows;
   rows=rows.filter(([c,s])=>(!q||c.name.toLowerCase().includes(q)||(qd.length>=3&&(c.phone+c.phone2).replace(/\D/g,'').includes(qd))||c.passport.toLowerCase().includes(q))&&
     (f==='all'||(f==='debt'&&s.rem>0)||(f==='od'&&s.od>0)||(f==='black'&&c.black)||(f==='good'&&s.grade==='A')));
   const sort=S.flt['cl.s']||'name';rows.sort((a,b)=>sort==='debt'?b[1].rem-a[1].rem:sort==='od'?b[1].od-a[1].od:a[0].name.localeCompare(b[0].name));
-  const all=DB.customers.map(c=>custStats(c.id));
+  const tot=k=>sum(all,s=>s[k]);
   const pg=paginate(rows,'cl',40);
   return `<div class="ph"><div><h1>${t('Клиенты')}</h1><p>${DB.customers.length} ${t('клиентов')} · ${all.filter(s=>s.rem>0).length} ${t('с долгом')} · ${all.filter(s=>s.od>0).length} ${t('с просрочкой')}</p></div><button class="btn p" data-a="newClient">${ic('plus')}${t('Новый клиент')}</button></div>
+  <div class="g4" style="margin-bottom:14px">${kpi(t('Общий долг клиентов'),money(tot('rem')),`${all.filter(s=>s.rem>0).length} ${t('клиентов')} · ${t('рассрочка')}`,'hl')}${kpi(t('Просрочено'),money(tot('od')),`${all.filter(s=>s.od>0).length} ${t('клиентов')}`,'mg')}${kpi(t('Ожидается до конца месяца'),money(tot('thisM')),t('без просроченных'))}${kpi(t('Ожидается в следующем месяце'),money(tot('nextM')))}</div>
   <div class="row" style="margin-bottom:12px"><input placeholder="${t('Имя, телефон или паспорт')}" value="${esc(S.flt['cl.q']||'')}" data-i="flt" data-k="cl.q" style="max-width:320px">
    <div class="chips">${[['all','Все'],['debt','С долгом'],['od','Просрочка'],['good','Надёжные (A)'],['black','Чёрный список']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-a="flt" data-k="cl.f" data-id="${k}">${t(l)}</button>`).join('')}</div>
    <select data-c="flt" data-k="cl.s" style="width:auto">${opt('name',t('По имени'),sort)}${opt('debt',t('По долгу'),sort)}${opt('od',t('По просрочке'),sort)}</select></div>
-  <div class="tw"><table class="stack"><thead><tr><th>${t('Клиент')}</th><th>${t('Телефон')}</th><th>${t('Рейтинг')}</th><th class="n">${t('Договоров')}</th><th class="n">${t('Долг')}</th><th class="n">${t('Просрочка')}</th><th class="n">${t('Бонусы')}</th></tr></thead>
-  <tbody>${pg.rows.map(([c,s])=>`<tr class="cl" data-a="openClient" data-id="${c.id}"><td><b>${esc(c.name)}</b>${c.black?' '+tag(t('Чёрный список'),'bad'):''}</td><td class="nw">${esc(c.phone)}</td><td><span class="grade ${s.grade}" title="${gradeHint(s.grade)}">${s.grade==='N'?'–':s.grade}</span></td><td class="n">${s.contracts||''}</td><td class="n b">${s.rem?fmt(s.rem):''}</td><td class="n bad">${s.od?`${fmt(s.od)} <span class="sm">(${s.odDays} ${t('дн.')})</span>`:''}</td><td class="n">${c.bonus?fmt(c.bonus):''}</td></tr>`).join('')}</tbody></table>${rows.length?'':`<div class="empty">${t('Ничего не найдено')}</div>`}</div>${pg.html}`;
+  <div class="tw"><table class="stack"><thead><tr><th>${t('Клиент')}</th><th>${t('Телефон')}</th><th>${t('Рейтинг')}</th><th class="n">${t('Договоров')}</th><th class="n">${t('Долг')}</th><th>${t('След. платёж')}</th><th class="n">${t('Просрочка')}</th><th class="n">${t('Бонусы')}</th></tr></thead>
+  <tbody>${pg.rows.map(([c,s])=>`<tr class="cl" data-a="openClient" data-id="${c.id}"><td><b>${esc(c.name)}</b>${c.black?' '+tag(t('Чёрный список'),'bad'):''}</td><td class="nw">${esc(c.phone)}</td><td><span class="grade ${s.grade}" title="${gradeHint(s.grade)}">${s.grade==='N'?'–':s.grade}</span></td><td class="n">${s.contracts||''}</td><td class="n b">${s.rem?fmt(s.rem):''}</td><td class="nw">${s.next?`${fdate(s.next.due)} <span class="sm mute">${fmt(s.next.amt)}</span>`:''}</td><td class="n bad">${s.od?`${fmt(s.od)} <span class="sm">(${s.odDays} ${t('дн.')})</span>`:''}</td><td class="n">${c.bonus?fmt(c.bonus):''}</td></tr>`).join('')}</tbody>${rows.length?`<tfoot><tr class="b"><td colspan="4">${t('Итого по списку')}</td><td class="n">${money(sum(rows,r=>r[1].rem))}</td><td></td><td class="n bad">${sum(rows,r=>r[1].od)?money(sum(rows,r=>r[1].od)):''}</td><td></td></tr></tfoot>`:''}</table>${rows.length?'':`<div class="empty">${t('Ничего не найдено')}</div>`}</div>${pg.html}`;
 };
-A.newClient=(ctx,el,e,id)=>{const c=id?cust(id):{};S._clctx=ctx;
+A.newClient=(ctx,el,e,id)=>{const q=ctx==='pos'&&S._cq||'',isNum=/^[+\d\s()-]+$/.test(q)&&q.replace(/\D/g,'').length>=3;
+  const c=id?cust(id):q?(isNum?{phone:q.replace(/\D/g,'').length===9?'+998 '+q:q}:/^[a-z]{2}\d+$/i.test(q)?{passport:q.toUpperCase()}:{name:q}):{};S._clctx=ctx;
   openM(()=>`${mhead(id?t('Редактировать клиента'):t('Новый клиент'))}<div class="mb"><div class="g2">
    <div class="f"><label>${t('Ф.И.О.')} *</label><input id="c_name" value="${esc(c.name||'')}" autofocus></div><div class="f"><label>${t('Телефон')} *</label><input id="c_phone" value="${esc(c.phone||'+998 ')}" inputmode="tel"></div>
-   <div class="f"><label>${t('Доп. телефон')}</label><input id="c_phone2" value="${esc(c.phone2||'')}" inputmode="tel"></div><div class="f"><label>${t('Паспорт (серия и номер)')} *</label><input id="c_passport" value="${esc(c.passport||'')}" placeholder="AA1234567"></div>
-   <div class="f"><label>${t('ПИНФЛ')}</label><input id="c_pinfl" value="${esc(c.pinfl||'')}" inputmode="numeric"></div><div class="f"><label>${t('Дата рождения')}</label><input id="c_birth" type="date" value="${esc(c.birth||'')}"></div>
+   <div class="f"><label>${t('Паспорт (серия и номер)')} *</label><input id="c_passport" value="${esc(c.passport||'')}" placeholder="AA1234567"></div></div>
+   ${moreBox(t('Дополнительно: адрес, работа, лимит, поручитель'),`<div class="g2"><div class="f"><label>${t('Доп. телефон')}</label><input id="c_phone2" value="${esc(c.phone2||'')}" inputmode="tel"></div><div class="f"><label>${t('ПИНФЛ')}</label><input id="c_pinfl" value="${esc(c.pinfl||'')}" inputmode="numeric"></div><div class="f"><label>${t('Дата рождения')}</label><input id="c_birth" type="date" value="${esc(c.birth||'')}"></div>
    <div class="f"><label>${t('Адрес')}</label><input id="c_addr" value="${esc(c.addr||'')}"></div><div class="f"><label>${t('Место работы')}</label><input id="c_work" value="${esc(c.work||'')}"></div>
-   <div class="f"><label>${t('Доход в месяц')}</label><input id="c_income" value="${c.income||''}" inputmode="numeric"></div><div class="f"><label>${t('Лимит рассрочки')}</label><input id="c_limit" value="${c.limit||20000000}" inputmode="numeric"></div>
+   <div class="f"><label>${t('Доход в месяц')}</label><input id="c_income" value="${c.income||''}" inputmode="numeric"></div><div class="f"><label>${t('Лимит рассрочки')}</label><input id="c_limit" value="${c.limit||1500}" inputmode="numeric"></div>
    <div class="f"><label>${t('Поручитель')}</label><input id="c_gn" value="${esc(c.guar?.name||'')}"></div><div class="f"><label>${t('Телефон поручителя')}</label><input id="c_gp" value="${esc(c.guar?.phone||'')}"></div></div>
-   <div class="f"><label>${t('Заметка')}</label><textarea id="c_note">${esc(c.note||'')}</textarea></div></div><div class="mf"><button class="btn p" data-a="saveClient" data-id="${id||''}">${t('Сохранить')}</button></div>`,'w')};
+   <div class="f"><label>${t('Заметка')}</label><textarea id="c_note">${esc(c.note||'')}</textarea></div>`,!!id)}</div><div class="mf"><button class="btn p" data-a="saveClient" data-id="${id||''}">${t('Сохранить')}</button></div>`,'w')};
 A.editClient=id=>A.newClient(null,null,null,id);
 A.saveClient=id=>{const g=k=>$('#c_'+k).value.trim();if(!g('name')||g('phone').replace(/\D/g,'').length<9||!g('passport'))return toast(t('Заполните имя, телефон и паспорт'),'bad');
   const dup=DB.customers.find(c=>c.id!==id&&(c.passport.toLowerCase()===g('passport').toLowerCase()));if(dup)return toast(t('Клиент с таким паспортом уже есть: {n}',{n:dup.name}),'bad');
   const d={name:g('name'),phone:g('phone'),phone2:g('phone2'),passport:g('passport').toUpperCase(),pinfl:g('pinfl'),birth:g('birth'),addr:g('addr'),work:g('work'),income:num(g('income')),limit:num(g('limit')),guar:g('gn')?{name:g('gn'),phone:g('gp')}:null,note:g('note')};
   let c;if(id){c=cust(id);Object.assign(c,d)}else{c={id:nid('k'),...d,black:false,bonus:0,created:today()};DB.customers.push(c);logA('Новый клиент',c.name)}
-  save();closeM();if(S._clctx==='pos'){S.cartCust=c.id;closeAllM()}if(MS.length)drawM();render();toast(t('Сохранено'),'ok')};
+  save();closeM();if(S._clctx==='pos'){S.cartCust=c.id;closeAllM()}if(MS.length)drawM();render();toast(t('Сохранено'),'ok');if(S._clctx==='pos')coContinue()};
 A.openClient=id=>{hideDD();const c=cust(id);openM(()=>{const s=custStats(id);const cts=DB.insts.filter(x=>x.cid===id);const sales=DB.sales.filter(x=>x.cid===id).reverse();const pays=DB.pays.filter(p=>p.cid===id).reverse();const crs=DB.credits.filter(k=>k.cid===id).reverse();const tb=curTab('cli','ct');
   return `${mhead(esc(c.name),`${esc(c.phone)}${c.phone2?' · '+esc(c.phone2):''} · ${t('клиент с')} ${fdate(c.created)}`)}<div class="mb">
   ${c.black?`<div class="alert">${t('Клиент в чёрном списке')}</div>`:''}
-  <div class="g4">${kpi(t('Рейтинг'),`<span class="grade ${s.grade}">${s.grade==='N'?'–':s.grade}</span>`,gradeHint(s.grade)+(s.ratio!=null?` · ${Math.round(s.ratio*100)}% ${t('вовремя')}`:''))}${kpi(t('Долг'),fmt(s.rem),`${s.active} ${t('активных договоров')}`)}${kpi(t('Просрочка'),fmt(s.od),s.odDays?`${s.odDays} ${t('дн.')}`:'',s.od?'mg':'')}${kpi(t('Лимит'),fmt(c.limit),`${t('свободно')} ${fmt(Math.max(0,c.limit-s.rem))}`)}</div>
+  <div class="g4">${kpi(t('Рейтинг'),`<span class="grade ${s.grade}">${s.grade==='N'?'–':s.grade}</span>`,gradeHint(s.grade)+(s.ratio!=null?` · ${Math.round(s.ratio*100)}% ${t('вовремя')}`:''))}${kpi(t('Общий долг'),money(s.rem),`${s.active} ${t('активных договоров')}`,'hl')}${kpi(t('Просрочка'),fmt(s.od),s.odDays?`${s.odDays} ${t('дн.')}`:'',s.od?'mg':'')}${kpi(t('Лимит'),fmt(c.limit),`${t('свободно')} ${fmt(Math.max(0,c.limit-s.rem))}`)}</div>
   <div class="g2 sec"><dl class="kv"><dt>${t('Паспорт')}</dt><dd>${esc(c.passport)}</dd><dt>${t('ПИНФЛ')}</dt><dd>${esc(c.pinfl||'—')}</dd><dt>${t('Дата рождения')}</dt><dd>${fdate(c.birth)||'—'}</dd><dt>${t('Адрес')}</dt><dd>${esc(c.addr||'—')}</dd></dl>
    <dl class="kv"><dt>${t('Работа')}</dt><dd>${esc(c.work||'—')}</dd><dt>${t('Доход')}</dt><dd>${c.income?fmt(c.income):'—'}</dd><dt>${t('Поручитель')}</dt><dd>${c.guar?esc(c.guar.name)+' · '+esc(c.guar.phone):'—'}</dd><dt>${t('Бонусы')}</dt><dd>${fmt(c.bonus)}</dd></dl></div>
   ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
@@ -1387,10 +1492,11 @@ A.sellTo=id=>{S.cartCust=id;closeAllM();location.hash='pos';if(S.page==='pos')re
 
 // ===== debts / installments =====
 function reminderText(ct,kind){const c=cust(ct.cid),st=instStat(ct),set=DB.settings;const x=st.next;const ph=store(ct.sid)?.phone||set.phone;
-  if(LANG==='uz')return kind==='od'?`Hurmatli ${c.name}! ${ct.no} shartnoma bo‘yicha ${fmt(st.odAmt)} so‘m muddati o‘tgan qarzdorligingiz bor (${st.odDays} kun). Iltimos, to‘lovni amalga oshiring. ${set.company}, tel: ${ph}`
-    :`Hurmatli ${c.name}! ${ct.no} shartnoma bo‘yicha navbatdagi to‘lov ${fmt(x?x.amt-x.paid:0)} so‘m, muddati ${fdate(x?.due)}. ${set.company}, tel: ${ph}`;
-  return kind==='od'?`Уважаемый(ая) ${c.name}! По договору ${ct.no} у вас просроченная задолженность ${fmt(st.odAmt)} сум (${st.odDays} дн.). Пожалуйста, внесите оплату. ${set.company}, тел: ${ph}`
-    :`Уважаемый(ая) ${c.name}! Напоминаем: по договору ${ct.no} следующий платёж ${fmt(x?x.amt-x.paid:0)} сум до ${fdate(x?.due)}. ${set.company}, тел: ${ph}`}
+  const all=custStats(ct.cid).rem,tl=LANG==='uz'?` Umumiy qarzingiz: ${money(all)}.`:` Ваш общий долг: ${money(all)}.`;
+  if(LANG==='uz')return kind==='od'?`Hurmatli ${c.name}! ${ct.no} shartnoma bo‘yicha ${money(st.odAmt)} muddati o‘tgan qarzdorligingiz bor (${st.odDays} kun). Iltimos, to‘lovni amalga oshiring.${tl} ${set.company}, tel: ${ph}`
+    :`Hurmatli ${c.name}! ${ct.no} shartnoma bo‘yicha navbatdagi to‘lov ${money(x?x.amt-x.paid:0)}, muddati ${fdate(x?.due)}.${tl} ${set.company}, tel: ${ph}`;
+  return kind==='od'?`Уважаемый(ая) ${c.name}! По договору ${ct.no} у вас просроченная задолженность ${money(st.odAmt)} (${st.odDays} дн.). Пожалуйста, внесите оплату.${tl} ${set.company}, тел: ${ph}`
+    :`Уважаемый(ая) ${c.name}! Напоминаем: по договору ${ct.no} следующий платёж ${money(x?x.amt-x.paid:0)} до ${fdate(x?.due)}.${tl} ${set.company}, тел: ${ph}`}
 PAGES.debts=()=>{
   const tb=curTab('debts','list');const td=today();
   const cts=DB.insts.filter(c=>inScope(c.sid)).map(c=>[c,instStat(c)]);
@@ -1428,7 +1534,7 @@ PAGES.debts=()=>{
     <h3>${t('Скоро платёж (в ближайшие {d} дн.)',{d:rd})} · ${soon.length}</h3><div style="margin:10px 0 18px">${soon.map(([c,s])=>row(c,s,'soon')).join('')||`<div class="empty">${t('Нет')}</div>`}</div>
     <h3>${t('Просрочено')} · ${odl.length}</h3><div style="margin-top:10px">${odl.slice(0,40).map(([c,s])=>row(c,s,'od')).join('')}</div>`}
   return `<div class="ph"><div><h1>${t('Рассрочка и долги')}</h1><p>${t('Наценка, график и просрочки по каждому договору')}</p></div>${can('pos')?`<a class="btn m" href="#pos">${ic('plus')}${t('Новая рассрочка')}</a>`:''}</div>
-  <div class="g4" style="margin-bottom:16px">${kpi(t('Портфель (остаток долга)'),money(port),`${act.length} ${t('договоров')}`,'hl')}${kpi(t('Просрочено'),money(sum(od,x=>x[1].odAmt)),`${od.length} ${t('договоров')}`,'mg')}${kpi(t('Собрано в этом месяце'),money(colM),dueM?`${Math.min(100,Math.round(colM/dueM*100))}% ${t('от плана')} ${fmtShort(dueM)}`:'')}${kpi(t('Долги партнёров'),money(pdebt),`<a href="#stores" data-a="partnersTab">${t('открыть')}</a>`)}</div>
+  <div class="g4" style="margin-bottom:16px">${kpi(t('Общий долг клиентов'),money(port),`${act.length} ${t('договоров')}`,'hl')}${kpi(t('Просрочено'),money(sum(od,x=>x[1].odAmt)),`${od.length} ${t('договоров')}`,'mg')}${kpi(t('Собрано в этом месяце'),money(colM),dueM?`${Math.min(100,Math.round(colM/dueM*100))}% ${t('от плана')} ${fmtShort(dueM)}`:'')}${kpi(t('Долги партнёров'),money(pdebt),`<a href="#stores" data-a="partnersTab">${t('открыть')}</a>`)}</div>
   ${tabs('debts',[['list',t('Договоры')],['aging',t('Просрочки'),od.length],['cal',t('Календарь платежей')],['rem',t('Напоминания'),soon.length+od.length]])}${body}`;
 };
 A.calM=m=>{S.flt.calM=m;render()};
@@ -1454,12 +1560,12 @@ A.payContract=(id,el)=>{const c=byId('insts',id);const s=instStat(c);const full=
    <p class="sm mute">${t('Сумма распределяется на самые ранние неоплаченные месяцы.')}</p></div><div class="mf"><button class="btn m big" data-a="payDo" data-id="${id}">${t('Принять')}</button></div>`)};
 A.pSet=v=>{$('#pamt').value=v};
 A.payDo=id=>{const c=byId('insts',id);const amt=num($('#pamt').value);const s=instStat(c);if(amt<=0)return;if(amt>s.rem)return toast(t('Сумма больше остатка'),'bad');
-  const sid=S.sid==='all'?c.sid:S.sid;const sh=openShift(sid);if(!sh&&S.user.role==='cashier')return toast(t('Смена закрыта'),'bad');
-  const m=$('#pm').value;applyPay(c,amt,today());const p={id:nid('py'),d:nowStr(),ct:id,cid:c.cid,amt,m,u:S.user.id,sid,shift:sh?.id||null,kind:'pay'};DB.pays.push(p);
+  const sid=S.sid==='all'?c.sid:S.sid;
+  const m=$('#pm').value;applyPay(c,amt,today());const p={id:nid('py'),d:nowStr(),ct:id,cid:c.cid,amt,m,u:S.user.id,sid,kind:'pay'};DB.pays.push(p);
   logA('Платёж по рассрочке',`${c.no} ${fmt(amt)}`);save();closeM();drawM();render();toast(t('Платёж принят: {a}',{a:money(amt)}),'ok');
   if(c.status==='closed')toast(t('Договор полностью погашен!'),'ok');
   openM(()=>`${mhead(t('Квитанция'))}<div class="mb">${payReceipt(p)}</div><div class="mf"><button class="btn p" data-a="printPay" data-id="${p.id}">${ic('print')}${t('Печать')}</button></div>`)};
-function payReceipt(p){const c=byId('insts',p.ct),s=instStat(c),st=store(p.sid);return `<div class="rcpt"><div class="c"><b>${esc(DB.settings.company)}</b><br>${esc(st?.name)}</div><hr><div class="c b">${t('Квитанция об оплате')}</div><div class="l"><span>${t('Договор')}</span><span>${esc(c.no)}</span></div><div class="l"><span>${t('Клиент')}</span><span>${esc(custName(c.cid))}</span></div><div class="l"><span>${t('Дата')}</span><span>${fdt(p.d)}</span></div><hr><div class="l" style="font-size:16px"><b>${t('Оплачено')}</b><b>${fmt(p.amt)}</b></div><div class="l"><span>${payName(p.m)}</span></div><div class="l"><span>${t('Остаток долга')}</span><span>${fmt(s.rem)}</span></div>${s.next?`<div class="l"><span>${t('Следующий платёж')}</span><span>${fdate(s.next.due)}</span></div>`:''}<hr><div class="c">${t('Кассир')}: ${esc(userName(p.u))}</div></div>`}
+function payReceipt(p){const c=byId('insts',p.ct),s=instStat(c),st=store(p.sid);return `<div class="rcpt"><div class="c"><b>${esc(DB.settings.company)}</b><br>${esc(st?.name)}</div><hr><div class="c b">${t('Квитанция об оплате')}</div><div class="l"><span>${t('Договор')}</span><span>${esc(c.no)}</span></div><div class="l"><span>${t('Клиент')}</span><span>${esc(custName(c.cid))}</span></div><div class="l"><span>${t('Дата')}</span><span>${fdt(p.d)}</span></div><hr><div class="l" style="font-size:16px"><b>${t('Оплачено')}</b><b>${fmt(p.amt)}</b></div><div class="l"><span>${payName(p.m)}</span></div><div class="l"><span>${t('Остаток по договору')}</span><span>${fmt(s.rem)}</span></div>${s.next?`<div class="l"><span>${t('Следующий платёж')}</span><span>${fdate(s.next.due)}</span></div>`:''}${custDebtLine(c.cid)}<hr><div class="c">${t('Кассир')}: ${esc(userName(p.u))}</div></div>`}
 A.printPay=id=>printDoc(payReceipt(byId('pays',id)));
 A.noteAdd=id=>openM(()=>`${mhead(t('Заметка по договору'))}<div class="mb"><div class="f"><label>${t('Что сказал клиент')}</label><textarea id="ntxt" autofocus></textarea></div><div class="chips" style="margin-bottom:10px">${['Обещал оплатить','Не отвечает','Позвонили поручителю','Выезд по адресу'].map(x=>`<button class="chip" data-a="nPre" data-id="${esc(t(x))}">${t(x)}</button>`).join('')}</div><div class="f"><label>${t('Обещал оплатить до')}</label><input id="nprom" type="date"></div></div><div class="mf"><button class="btn p" data-a="noteSave" data-id="${id}">${t('Сохранить')}</button></div>`);
 A.nPre=v=>{const n=$('#ntxt');n.value=(n.value?n.value+'. ':'')+v};
@@ -1474,13 +1580,15 @@ PAGES.stock=()=>{
   if(tb==='left'){const q=(S.flt['st.q']||'').toLowerCase(),cat=S.flt['st.c']||'',low=S.flt['st.l']==='1';
     const sts=DB.stores;let rows=DB.products.filter(p=>(!cat||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q)||p.barcode.includes(q)));
     const lowIds=new Set(lowList().map(x=>x[0].id));rows=rows.map(p=>[p,sts.map(s=>qty(s.id,p.id))]).filter(([p])=>!low||lowIds.has(p.id));
+    const seeV=can('reports'),trQ=transitItems();
     const val=sum(DB.products,p=>qtyAll(p.id)*p.cost),valR=sum(DB.products,p=>qtyAll(p.id)*p.price);
     const pg=paginate(rows,'st',50);
-    body=`<div class="g4" style="margin-bottom:14px">${kpi(t('Товаров на складах'),fmt(sum(DB.products,p=>qtyAll(p.id)))+' '+t('шт'),`${DB.products.length} ${t('позиций')}`)}${can('reports')?kpi(t('По себестоимости'),money(val),'','hl')+kpi(t('По цене продажи'),money(valR),`${t('потенциал прибыли')} ${fmtShort(valR-val)}`):''}${kpi(t('Мало на складе'),lowList().length,t('позиций по магазинам'),'mg')}</div>
+    body=`<div class="g4" style="margin-bottom:14px">${kpi(t('Товаров на складах'),fmt(sum(DB.products,p=>qtyAll(p.id)))+' '+t('шт'),`${DB.products.length} ${t('позиций')}${trQ.q?` · ${t('ещё в пути')} ${trQ.q} ${t('шт')}${seeV?` (${money(trQ.v)})`:''}`:''}`)}${seeV?kpi(t('Общая сумма склада по цене продажи'),money(valR),`${t('потенциал прибыли')} ${money(valR-val)}`,'hl')+kpi(t('Общая сумма по себестоимости'),money(val)):''}${kpi(t('Мало на складе'),lowList().length,t('позиций по магазинам'),'mg')}</div>
     <div class="row" style="margin-bottom:12px"><input placeholder="${t('Название, артикул, штрихкод')}" value="${esc(S.flt['st.q']||'')}" data-i="flt" data-k="st.q" style="max-width:300px"><select data-c="flt" data-k="st.c" style="width:auto">${opt('',t('Все категории'),cat)}${DB.cats.map(c=>opt(c.id,t(c.name),cat)).join('')}</select>
      <button class="chip ${low?'on':''}" data-a="flt" data-k="st.l" data-id="${low?'':'1'}">${t('Только заканчивающиеся')}</button><span class="grow"></span>${ed?`<button class="btn p" data-a="prodEdit">${ic('plus')}${t('Товар')}</button>`:''}<button class="btn s" data-a="expStock">${ic('dl')}CSV</button></div>
-    <div class="tw"><table class="stack"><thead><tr><th>${t('Товар')}</th><th>${t('Категория')}</th>${can('reports')?`<th class="n">${t('Себест.')}</th>`:''}<th class="n">${t('Цена')}</th>${sts.map(s=>`<th class="n">${esc(s.name)}</th>`).join('')}<th class="n">${t('Всего')}</th></tr></thead><tbody>
-    ${pg.rows.map(([p,qs])=>{const tot=sum(qs);return `<tr class="cl" data-a="openProduct" data-id="${p.id}"><td><b>${esc(p.name)}</b><div class="sm mute">${esc(p.sku)}${p.serial?' · IMEI':''}</div></td><td>${esc(t(catOf(p.cat)?.name||''))}</td>${can('reports')?`<td class="n">${fmt(p.cost)}</td>`:''}<td class="n">${fmt(p.price)}</td>${qs.map(n=>`<td class="n ${n===0?'mute':''}">${n}</td>`).join('')}<td class="n b ${lowIds.has(p.id)?'bad':''}">${tot}</td></tr>`}).join('')}</tbody></table></div>${pg.html}`}
+    <div class="tw"><table class="stack"><thead><tr><th>${t('Товар')}</th><th>${t('Категория')}</th>${can('reports')?`<th class="n">${t('Себест.')}</th>`:''}<th class="n">${t('Цена')}</th>${sts.map(s=>`<th class="n">${esc(s.name)}</th>`).join('')}<th class="n">${t('Всего')}</th>${seeV?`<th class="n">${t('Сумма')}</th>`:''}</tr></thead><tbody>
+    ${pg.rows.map(([p,qs])=>{const tot=sum(qs);return `<tr class="cl" data-a="openProduct" data-id="${p.id}"><td><b>${esc(p.name)}</b><div class="sm mute">${esc(p.sku)}${p.serial?' · IMEI':''}</div></td><td>${esc(t(catOf(p.cat)?.name||''))}</td>${can('reports')?`<td class="n">${fmt(p.cost)}</td>`:''}<td class="n">${fmt(p.price)}</td>${qs.map(n=>`<td class="n ${n===0?'mute':''}">${n}</td>`).join('')}<td class="n b ${lowIds.has(p.id)?'bad':''}">${tot}</td>${seeV?`<td class="n b">${fmt(tot*p.price)}</td>`:''}</tr>`}).join('')}</tbody>
+    ${rows.length?`<tfoot><tr class="b"><td colspan="${seeV?4:3}">${t('Итого по списку')}</td>${sts.map((s,i)=>`<td class="n">${fmt(sum(rows,r=>r[1][i]))} ${t('шт')}${seeV?`<div class="sm mute">${money(sum(rows,r=>r[1][i]*r[0].price))}</div>`:''}</td>`).join('')}<td class="n">${fmt(sum(rows,r=>sum(r[1])))} ${t('шт')}</td>${seeV?`<td class="n">${money(sum(rows,r=>sum(r[1])*r[0].price))}</td>`:''}</tr></tfoot>`:''}</table></div>${pg.html}`}
   else if(tb==='imei'){const q=(S.flt['im.q']||'').toLowerCase(),stf=S.flt['im.s']||'in';
     const rows=DB.units.filter(u=>(stf==='all'||u.st===stf)&&(!q||u.imei.includes(q)||(prod(u.pid)?.name||'').toLowerCase().includes(q))&&(S.sid==='all'||u.sid===S.sid)).slice().reverse();const pg=paginate(rows,'im',50);
     body=`<div class="row" style="margin-bottom:12px"><input placeholder="${t('IMEI или товар')}" value="${esc(S.flt['im.q']||'')}" data-i="flt" data-k="im.q" style="max-width:300px" inputmode="numeric"><div class="chips">${[['in','На складе'],['sold','Продан'],['transit','В пути'],['written','Списан'],['partner','У партнёра'],['all','Все']].map(([k,l])=>`<button class="chip ${stf===k?'on':''}" data-a="flt" data-k="im.s" data-id="${k}">${t(l)}</button>`).join('')}</div></div>
@@ -1491,6 +1599,10 @@ PAGES.stock=()=>{
   else if(tb==='tr'){const rows=DB.transfers.filter(x=>inScope(x.from)||inScope(x.to)).slice().reverse();
     body=`<div class="row sb" style="margin-bottom:12px"><span class="mute">${t('Перемещения между складом и магазинами')}</span>${ed||can('stores')?`<button class="btn p" data-a="trNew">${ic('plus')}${t('Новое перемещение')}</button>`:''}</div>
     <div class="tw"><table class="stack"><thead><tr><th>№</th><th>${t('Дата')}</th><th>${t('Откуда')}</th><th>${t('Куда')}</th><th>${t('Товары')}</th><th>${t('Статус')}</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.no}</td><td>${fdt(x.date)}</td><td>${esc(storeName(x.from))}</td><td>${esc(storeName(x.to))}</td><td class="sm">${x.items.map(i=>`${esc(prod(i.pid)?.name)} × ${i.q}`).join('<br>')}</td><td>${x.status==='done'?tag(t('Принято'),'ok'):tag(t('В пути'),'warn')}</td><td>${x.status==='transit'?`<button class="btn s p" data-a="trRecv" data-id="${x.id}">${t('Принять')}</button>`:''}</td></tr>`).join('')}</tbody></table>${rows.length?'':`<div class="empty">${t('Пока нет')}</div>`}</div>`}
+  else if(tb==='pt'){const ds=DB.pdebts.filter(d=>inScope(d.sid)).slice().reverse();const pg=paginate(ds,'pt',40);const od=ds.filter(d=>d.due<today()&&pdLeft(d)>0),op=can('stores');
+    body=`<div class="g3" style="margin-bottom:14px">${kpi(t('Передано партнёрам'),money(sum(ds,d=>d.amt)),`${fmt(sum(ds,d=>sum(d.lines,l=>l.q)))} ${t('шт')}`)}${kpi(t('Долг партнёров'),money(sum(ds,pdLeft)),'','hl')}${kpi(t('Просрочено'),money(sum(od,pdLeft)),`${od.length} ${t('отгрузок')}`,'mg')}</div>
+    <div class="row sb" style="margin-bottom:12px"><span class="mute">${t('Товар уходит с вашего склада, а его сумма записывается партнёру в долг')}</span>${ed||op?`<button class="btn p" data-a="pdNew">${ic('plus')}${t('Передать партнёру')}</button>`:''}</div>
+    <div class="tw"><table class="stack"><thead><tr><th>${t('Дата')}</th><th>${t('Партнёр')}</th><th>${t('Со склада')}</th><th>${t('Товары')}</th><th class="n">${t('Сумма')}</th><th class="n">${t('Оплачено')}</th><th class="n">${t('Остаток')}</th><th>${t('Срок')}</th></tr></thead><tbody>${pg.rows.map(d=>{const left=pdLeft(d);return `<tr ${op?`class="cl" data-a="ptOpen" data-id="${d.pt}"`:''}><td class="nw">${fdate(d.d)}</td><td class="b">${esc(byId('partners',d.pt)?.name)}</td><td>${esc(storeName(d.sid))}</td><td class="sm">${d.lines.map(l=>`${esc(l.name)} × ${l.q}`).join('<br>')}</td><td class="n">${fmt(d.amt)}</td><td class="n">${fmt(d.amt-left)}</td><td class="n b">${fmt(left)}</td><td class="nw">${fdate(d.due)} ${left<=0?tag(t('Оплачен'),'ok'):d.due<today()?tag(t('Просрочен'),'bad'):''}</td></tr>`}).join('')}</tbody></table>${ds.length?'':`<div class="empty">${t('Пока нет')}</div>`}</div>${pg.html}`}
   else if(tb==='aud'){const rows=DB.audits.filter(a=>inScope(a.sid)).slice().reverse();
     body=`<div class="row sb" style="margin-bottom:12px"><span class="mute">${t('Пересчёт фактических остатков и корректировка')}</span>${ed?`<button class="btn p" data-a="audNew">${ic('plus')}${t('Начать инвентаризацию')}</button>`:''}</div>
     <div class="tw"><table class="stack"><thead><tr><th>${t('Дата')}</th><th>${t('Магазин')}</th><th>${t('Провёл')}</th><th class="n">${t('Расхождений')}</th><th class="n">${t('Сумма расхождений')}</th></tr></thead><tbody>${rows.map(a=>`<tr class="cl" data-a="audView" data-id="${a.id}"><td>${fdt(a.d)}</td><td>${esc(storeName(a.sid))}</td><td>${esc(userName(a.u))}</td><td class="n">${a.lines.filter(l=>l.diff).length}</td><td class="n ${a.val<0?'bad':''}">${fmt(a.val)}</td></tr>`).join('')}</tbody></table>${rows.length?'':`<div class="empty">${t('Инвентаризаций ещё не было')}</div>`}</div>`}
@@ -1498,12 +1610,17 @@ PAGES.stock=()=>{
     body=`<div class="row" style="margin-bottom:12px"><select data-c="flt" data-k="mv.t" style="width:auto">${opt('',t('Все операции'),tf)}${Object.keys(MVN).map(k=>opt(k,t(MVN[k]),tf)).join('')}</select></div>
     <div class="tw"><table class="stack"><thead><tr><th>${t('Дата')}</th><th>${t('Операция')}</th><th>${t('Товар')}</th><th>${t('Магазин')}</th><th class="n">${t('Кол-во')}</th><th>${t('Сотрудник')}</th></tr></thead><tbody>${pg.rows.map(m=>`<tr><td class="nw">${fdt(m.d)}</td><td>${t(MVN[m.type]||m.type)}</td><td>${esc(prod(m.pid)?.name)}${m.imei?`<div class="sm mute">${esc(m.imei)}</div>`:''}</td><td>${esc(storeName(m.sid))}</td><td class="n b ${m.q<0?'bad':'ok'}">${m.q>0?'+':''}${m.q}</td><td>${esc(userName(m.u))}</td></tr>`).join('')}</tbody></table></div>${pg.html}`}
   return `<div class="ph"><div><h1>${t('Склад')}</h1><p>${t('Остатки по всем магазинам, серийные номера и движение товара')}</p></div></div>
-  ${tabs('stock',[['left',t('Остатки')],['imei','IMEI / S/N'],['rcp',t('Приход')],['tr',t('Перемещения'),tr||''],['aud',t('Инвентаризация')],['mv',t('Движение')]])}${body}`;
+  ${tabs('stock',[['left',t('Остатки')],['imei','IMEI / S/N'],['rcp',t('Приход')],['tr',t('Перемещения'),tr||''],['pt',t('Партнёрам')],['aud',t('Инвентаризация')],['mv',t('Движение')]])}${body}`;
 };
-A.expStock=()=>download('ostatki.csv',csv([[t('Товар'),t('Артикул'),t('Категория'),t('Себестоимость'),t('Цена'),...DB.stores.map(s=>s.name),t('Всего')],...DB.products.map(p=>[p.name,p.sku,t(catOf(p.cat)?.name||''),p.cost,p.price,...DB.stores.map(s=>qty(s.id,p.id)),qtyAll(p.id)])]));
+const cents=n=>Math.round(n*100)/100;
+const pdLeft=d=>cents(d.amt-sum(d.pays,x=>x.amt)); // what the partner still owes for one shipment
+function transitItems(){const its=DB.transfers.filter(x=>x.status==='transit').flatMap(x=>x.items);return {q:sum(its,i=>i.q),v:sum(its,i=>i.q*(prod(i.pid)?.price||0))}}
+A.expStock=()=>{const v=can('reports'),st=DB.stores,ps=DB.products;download('ostatki.csv',csv([[t('Товар'),t('Артикул'),t('Категория'),...(v?[t('Себестоимость')]:[]),t('Цена'),...st.map(s=>s.name),t('Всего'),...(v?[t('Сумма по себестоимости'),t('Сумма по цене продажи')]:[])],
+  ...ps.map(p=>[p.name,p.sku,t(catOf(p.cat)?.name||''),...(v?[p.cost]:[]),p.price,...st.map(s=>qty(s.id,p.id)),qtyAll(p.id),...(v?[cents(qtyAll(p.id)*p.cost),cents(qtyAll(p.id)*p.price)]:[])]),
+  [t('Итого'),'','',...(v?['']:[]),'',...st.map(s=>sum(ps,p=>qty(s.id,p.id))),sum(ps,p=>qtyAll(p.id)),...(v?[cents(sum(ps,p=>qtyAll(p.id)*p.cost)),cents(sum(ps,p=>qtyAll(p.id)*p.price))]:[])]]))};
 A.openProduct=id=>{hideDD();const p=prod(id);openM(()=>{const sold=DB.sales.flatMap(s=>s.items.filter(i=>i.pid===id&&!i.ret).map(i=>[s,i]));const last30=sold.filter(([s])=>s.date>=addDays(today(),-30));
   return `${mhead(esc(p.name),`${esc(brandOf(p.brand)?.name||'')} · ${esc(t(catOf(p.cat)?.name||''))} · ${esc(p.sku)}`)}<div class="mb">
-  <div class="g4">${kpi(t('Цена'),fmt(p.price),DB.settings.usd?'≈ $'+Math.round(p.price/DB.settings.usd):'')}${can('reports')?kpi(t('Себестоимость'),fmt(p.cost),`${t('маржа')} ${Math.round((p.price-p.cost)/p.price*100)}%`):''}${kpi(t('Остаток'),qtyAll(id)+' '+t('шт'),`${t('мин.')} ${p.min}`)}${kpi(t('Продано за 30 дн.'),sum(last30,([,i])=>i.q)+' '+t('шт'),fmtShort(sum(last30,([,i])=>i.price*i.q)))}</div>
+  <div class="g4">${kpi(t('Цена'),fmt(p.price),DB.settings.usd?'≈ '+fmt(Math.round(p.price*DB.settings.usd))+' '+t('сум'):'')}${can('reports')?kpi(t('Себестоимость'),fmt(p.cost),`${t('маржа')} ${Math.round((p.price-p.cost)/p.price*100)}%`):''}${kpi(t('Остаток'),qtyAll(id)+' '+t('шт'),`${t('мин.')} ${p.min}`)}${kpi(t('Продано за 30 дн.'),sum(last30,([,i])=>i.q)+' '+t('шт'),fmtShort(sum(last30,([,i])=>i.price*i.q)))}</div>
   <div class="g2 sec"><div><h3>${t('По магазинам')}</h3>${DB.stores.map(s=>`<div class="row sb note"><span>${esc(s.name)}</span><b>${qty(s.id,id)}</b></div>`).join('')}</div>
   <div><dl class="kv"><dt>${t('Штрихкод')}</dt><dd>${esc(p.barcode||'—')}</dd><dt>${t('Гарантия')}</dt><dd>${p.warranty?p.warranty+' '+t('мес'):'—'}</dd><dt>${t('Учёт по IMEI')}</dt><dd>${p.serial?t('Да'):t('Нет')}</dd></dl>
   ${p.serial?`<h3 style="margin-top:12px">${t('В наличии IMEI')}</h3><div class="sm" style="max-height:180px;overflow:auto">${DB.units.filter(u=>u.pid===id&&u.st==='in').map(u=>`<div class="row sb"><a href="#" data-a="openUnit" data-id="${u.id}">${esc(u.imei)}</a><span class="mute">${esc(storeName(u.sid))}</span></div>`).join('')||'—'}</div>`:''}</div></div></div>
@@ -1527,16 +1644,18 @@ A.openUnit=id=>{hideDD();const u=byId('units',id);const p=prod(u.pid);const s=u.
 // item line builder shared by receipt / transfer / partner shipment
 function linesHTML(kind){const L=S.lines;const src=S.lsrc;
   return `<div class="tw"><table><thead><tr><th>${t('Товар')}</th><th class="n" style="width:90px">${t('Кол-во')}</th>${kind==='rcp'?`<th class="n" style="width:140px">${t('Себест.')}</th>`:kind==='pt'?`<th class="n" style="width:140px">${t('Цена')}</th>`:''}<th></th></tr></thead><tbody>
-  ${L.map((l,i)=>{const p=prod(l.pid);return `<tr><td><b>${esc(p.name)}</b>${src?`<div class="sm mute">${t('доступно')}: ${qty(src,l.pid)}</div>`:''}${kind==='rcp'&&p.serial?`<textarea class="limei" data-n="${i}" data-i="lImei" placeholder="${t('IMEI, по одному в строке (пусто — сгенерировать)')}" style="min-height:60px;margin-top:6px;font-size:13px">${esc(l.imeis||'')}</textarea>`:''}</td>
+  ${L.map((l,i)=>{const p=prod(l.pid);return `<tr><td><b>${esc(p.name)}</b>${src?`<div class="sm mute">${t('доступно')}: ${qty(src,l.pid)}${kind==='pt'?` · ${t('цена в магазине')} ${money(p.price)}`:''}</div>`:''}${kind==='rcp'&&p.serial?`<textarea class="limei" data-n="${i}" data-i="lImei" placeholder="${t('IMEI, по одному в строке (пусто — сгенерировать)')}" style="min-height:60px;margin-top:6px;font-size:13px">${esc(l.imeis||'')}</textarea>`:''}</td>
    <td><input inputmode="numeric" value="${l.q}" data-i="lQ" data-n="${i}" style="min-height:36px"></td>${kind!=='tr'?`<td><input inputmode="numeric" value="${l.price}" data-i="lP" data-n="${i}" style="min-height:36px"></td>`:''}<td><button class="qb" data-a="lDel" data-id="${i}">×</button></td></tr>`}).join('')}</tbody></table>${L.length?'':`<div class="empty">${t('Добавьте товары')}</div>`}</div>
-  <div class="row" style="margin-top:8px"><select id="lAdd" style="max-width:420px">${opt('','+ '+t('Добавить товар'))}${DB.products.filter(p=>p.cat!=='c9'&&(!src||qty(src,p.id)>0)).map(p=>opt(p.id,p.name+(src?` (${qty(src,p.id)})`:''))).join('')}</select></div>`}
-document.addEventListener('change',e=>{if(e.target.id==='lAdd'&&e.target.value){const p=prod(e.target.value);const k=S.lkind;if(!S.lines.some(l=>l.pid===p.id))S.lines.push({pid:p.id,q:1,price:k==='rcp'?p.cost:Math.round(p.price*.93/1000)*1000,imeis:''});drawM()}});
-I.lQ=el=>{S.lines[el.dataset.n].q=Math.max(0,Math.round(num(el.value)))};I.lP=el=>{S.lines[el.dataset.n].price=num(el.value)};I.lImei=el=>{S.lines[el.dataset.n].imeis=el.value};
+  <div class="row" style="margin-top:8px"><select id="lAdd" style="max-width:420px">${opt('','+ '+t('Добавить товар'))}${DB.products.filter(p=>p.cat!=='c9'&&(!src||qty(src,p.id)>0)).map(p=>opt(p.id,p.name+(src?` (${qty(src,p.id)})`:''))).join('')}</select></div>${kind==='pt'?`<div class="tot big" id="lTot">${linesTotal()}</div>`:''}`}
+function linesTotal(){const L=S.lines;return `<span>${t('Итого')} · ${fmt(sum(L,l=>l.q))} ${t('шт')}</span><span>${money(sum(L,l=>l.q*l.price))}</span>`}
+const linesTotUpd=()=>{const e=$('#lTot');if(e)e.innerHTML=linesTotal()};
+document.addEventListener('change',e=>{if(e.target.id==='lAdd'&&e.target.value){const p=prod(e.target.value);const k=S.lkind;if(!S.lines.some(l=>l.pid===p.id))S.lines.push({pid:p.id,q:1,price:k==='rcp'?p.cost:p.price<10?cents(p.price*.93):Math.round(p.price*.93),imeis:''});drawM()}});
+I.lQ=el=>{S.lines[el.dataset.n].q=Math.max(0,Math.round(num(el.value)));linesTotUpd()};I.lP=el=>{S.lines[el.dataset.n].price=num(el.value);linesTotUpd()};I.lImei=el=>{S.lines[el.dataset.n].imeis=el.value};
 A.lDel=i=>{S.lines.splice(+i,1);drawM()};
 A.rcpNew=()=>{S.lines=[];S.lsrc=null;S.lkind='rcp';const def=S.sid==='all'?defSid():S.sid;openM(()=>`${mhead(t('Новый приход'))}<div class="mb"><div class="g2"><div class="f"><label>${t('Куда')}</label><select id="r_sid" data-c="rcpSid">${DB.stores.map(s=>opt(s.id,s.name,S._rsid||def)).join('')}</select></div><div class="f"><label>${t('Поставщик')}</label><input id="r_sup" data-i="rcpSup" list="sups" value="${esc(S._rsup||'')}"><datalist id="sups">${uniq(DB.receipts.map(r=>r.supplier)).map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div></div>${linesHTML('rcp')}</div><div class="mf"><button class="btn p" data-a="rcpSave">${t('Провести приход')}</button></div>`,'w')};
 I.rcpSid=el=>S._rsid=el.value;I.rcpSup=el=>S._rsup=el.value;I.pdDue=el=>S._pdue=el.value;
 A.rcpSave=()=>{const sid=$('#r_sid').value,sup=$('#r_sup').value.trim()||'—';const L=S.lines.filter(l=>l.q>0);if(!L.length)return toast(t('Добавьте товары'),'bad');
-  const r={id:nid('r'),no:DB.seq.r,date:today(),sid,supplier:sup,u:S.user.id,items:[]};
+  const r={id:nid('r'),no:docNo('r'),date:today(),sid,supplier:sup,u:S.user.id,items:[]};
   for(const l of L){const p=prod(l.pid);const it={pid:p.id,q:l.q,cost:l.price,imeis:[]};
     if(p.serial){const given=(l.imeis||'').split(/\s+/).filter(Boolean);for(let k=0;k<l.q;k++){const im=given[k]||genImei();if(DB.units.some(u=>u.imei===im))return toast(t('IMEI {i} уже есть в базе',{i:im}),'bad');it.imeis.push(im)}
       for(const im of it.imeis)DB.units.push({id:nid('n'),pid:p.id,sid,imei:im,st:'in',cost:l.price,in:today(),rcp:r.id})}else stockAdd(sid,p.id,l.q);
@@ -1547,7 +1666,7 @@ A.trNew=()=>{S.lines=[];S.lkind='tr';S.lsrc=S._tfrom||defSid();openM(()=>`${mhea
 I.trFrom=el=>{S.lsrc=S._tfrom=el.value;S.lines=[];drawM()};
 A.trSave=()=>{const from=S.lsrc,to=$('#t_to').value;const L=S.lines.filter(l=>l.q>0);if(!L.length)return toast(t('Добавьте товары'),'bad');
   for(const l of L)if(l.q>qty(from,l.pid))return toast(t('Недостаточно: {n}',{n:prod(l.pid).name}),'bad');
-  const tr={id:nid('tr'),no:DB.seq.tr,date:nowStr(),from,to,u:S.user.id,status:'transit',items:[]};
+  const tr={id:nid('tr'),no:docNo('tr'),date:nowStr(),from,to,u:S.user.id,status:'transit',items:[]};
   for(const l of L){const p=prod(l.pid);const it={pid:p.id,q:l.q,imeis:[]};if(p.serial){const us=DB.units.filter(u=>u.pid===p.id&&u.sid===from&&u.st==='in').slice(0,l.q);for(const u of us){u.st='transit';it.imeis.push(u.imei)}}else stockAdd(from,p.id,-l.q);mv('transfer_out',from,p.id,-l.q,tr.id);tr.items.push(it)}
   DB.transfers.push(tr);logA('Перемещение',`№${tr.no} ${storeName(from)} → ${storeName(to)}`);save();closeM();render();toast(t('Отправлено. Ожидает приёма в {s}',{s:storeName(to)}),'ok')};
 A.trRecv=id=>{const tr=byId('transfers',id);if(tr.status!=='transit')return;if(!can('stores')&&S.user.sid!==tr.to)return toast(t('Принять может только магазин-получатель'),'bad');for(const it of tr.items){const p=prod(it.pid);if(p.serial){for(const im of it.imeis){const u=DB.units.find(u=>u.imei===im);u.st='in';u.sid=tr.to}}else stockAdd(tr.to,it.pid,it.q);mv('transfer_in',tr.to,it.pid,it.q,tr.id)}
@@ -1570,33 +1689,36 @@ A.audView=id=>{const a=byId('audits',id);openM(()=>`${mhead(t('Инвентар�
 // ===== stores & partner network =====
 PAGES.stores=()=>{const tb=curTab('stores','br');const m=periodRange('month');let body='';
   if(tb==='br'){body=`<div class="row sb" style="margin-bottom:12px"><span class="mute">${t('Филиалы и склады сети')}</span>${can('settings')?`<button class="btn p" data-a="storeEdit">${ic('plus')}${t('Добавить магазин')}</button>`:''}</div><div class="g2">${DB.stores.map(s=>{
-    const ss=DB.sales.filter(x=>x.sid===s.id&&inRange(x.date,m));const cts=DB.insts.filter(c=>c.sid===s.id&&c.status!=='cancelled').map(instStat);const sv=sum(DB.products,p=>qty(s.id,p.id)*p.cost);const staff=DB.users.filter(u=>u.sid===s.id&&u.active!==false);const sh=openShift(s.id);
-    return `<div class="card"><div class="row sb"><div><h2>${esc(s.name)}</h2><div class="mute sm">${s.type==='warehouse'?t('Склад'):t('Магазин')} · ${esc(s.addr)} · ${esc(s.phone)}</div></div>${s.type==='store'?`<span class="tag ${sh?'ok':''}">${sh?t('Смена открыта'):t('Смена закрыта')}</span>`:''}</div>
+    const ss=DB.sales.filter(x=>x.sid===s.id&&inRange(x.date,m));const cts=DB.insts.filter(c=>c.sid===s.id&&c.status!=='cancelled').map(c=>instStat(c));const sv=sum(DB.products,p=>qty(s.id,p.id)*p.cost);const staff=DB.users.filter(u=>u.sid===s.id&&u.active!==false);
+    return `<div class="card"><div class="row sb"><div><h2>${esc(s.name)}</h2><div class="mute sm">${s.type==='warehouse'?t('Склад'):t('Магазин')} · ${esc(s.addr)} · ${esc(s.phone)}</div></div></div>
      <div class="g3" style="margin-top:12px">${s.type==='store'?kpi(t('Продажи за месяц'),fmtShort(sum(ss,x=>x.total)),`${ss.length} ${t('чеков')}`)+kpi(t('Портфель рассрочки'),fmtShort(sum(cts,x=>x.rem)),`${t('просрочено')} ${fmtShort(sum(cts,x=>x.odAmt))}`):''}${kpi(t('Товар на складе'),fmtShort(sv),`${sum(DB.products,p=>qty(s.id,p.id))} ${t('шт')}`)}</div>
      <div class="sm mute" style="margin-top:10px">${t('Сотрудники')}: ${staff.map(u=>esc(u.name)+' ('+t(ROLE_NAME[u.role]).toLowerCase()+')').join(', ')||'—'}</div>
      <div class="row" style="margin-top:10px"><button class="btn s" data-a="pickStore2" data-id="${s.id}">${t('Перейти')}</button>${can('settings')?`<button class="btn s" data-a="storeEdit" data-id="${s.id}">${t('Редактировать')}</button>`:''}</div></div>`}).join('')}</div>`}
   else{const rows=DB.partners.map(p=>{const ds=DB.pdebts.filter(d=>d.pt===p.id);const rem=sum(ds,d=>d.amt-sum(d.pays,x=>x.amt));const od=ds.filter(d=>d.due<today()&&d.amt>sum(d.pays,x=>x.amt));return [p,ds,rem,od]});
     body=`<div class="info">${t('Партнёрские магазины берут товар оптом в долг. Для них достаточно указать дату возврата долга — без помесячного графика.')}</div>
-    <div class="row sb" style="margin-bottom:12px"><div class="g3 grow" style="max-width:720px">${kpi(t('Долг партнёров'),money(sum(rows,r=>r[2])),'','hl')}${kpi(t('Просрочено'),money(sum(rows,r=>sum(r[3],d=>d.amt-sum(d.pays,x=>x.amt)))),`${sum(rows,r=>r[3].length)} ${t('отгрузок')}`,'mg')}${kpi(t('Партнёров'),rows.length)}</div>${can('stores')?`<button class="btn p" data-a="ptEdit">${ic('plus')}${t('Новый партнёр')}</button>`:''}</div>
+    <div class="row sb" style="margin-bottom:12px"><div class="g3 grow" style="max-width:720px">${kpi(t('Долг партнёров'),money(sum(rows,r=>r[2])),'','hl')}${kpi(t('Просрочено'),money(sum(rows,r=>sum(r[3],d=>d.amt-sum(d.pays,x=>x.amt)))),`${sum(rows,r=>r[3].length)} ${t('отгрузок')}`,'mg')}${kpi(t('Партнёров'),rows.length)}</div>${can('stores')?`<div class="row"><button class="btn" data-a="ptEdit">${ic('plus')}${t('Новый партнёр')}</button><button class="btn p" data-a="pdNew">${t('Передать партнёру')}</button></div>`:''}</div>
     <div class="tw"><table class="stack"><thead><tr><th>${t('Магазин')}</th><th>${t('Владелец')}</th><th>${t('Телефон')}</th><th class="n">${t('Отгрузок')}</th><th class="n">${t('Долг')}</th><th>${t('Ближайший срок')}</th></tr></thead><tbody>${rows.map(([p,ds,rem,od])=>{const nx=ds.filter(d=>d.amt>sum(d.pays,x=>x.amt)).sort((a,b)=>a.due<b.due?-1:1)[0];return `<tr class="cl" data-a="ptOpen" data-id="${p.id}"><td><b>${esc(p.name)}</b><div class="sm mute">${esc(p.addr)}</div></td><td>${esc(p.owner)}</td><td class="nw">${esc(p.phone)}</td><td class="n">${ds.length}</td><td class="n b">${fmt(rem)}</td><td>${nx?`${fdate(nx.due)} ${nx.due<today()?tag(t('Просрочен'),'bad'):''}`:''}</td></tr>`}).join('')}</tbody></table></div>`}
   return `<div class="ph"><div><h1>${t('Магазины')}</h1><p>${t('Сеть филиалов и партнёров')}</p></div></div>${tabs('stores',[['br',t('Наши магазины')],['pt',t('Партнёры (опт в долг)')]])}${body}`};
 A.pickStore2=id=>{if(!allStores())return;S.sid=id;sessSave();location.hash='dashboard'};
 A.storeEdit=id=>{const s=id?store(id):{type:'store'};openM(()=>`${mhead(id?t('Магазин'):t('Добавить магазин'))}<div class="mb"><div class="f"><label>${t('Название')}</label><input id="s_name" value="${esc(s.name||'')}" autofocus></div><div class="f"><label>${t('Адрес')}</label><input id="s_addr" value="${esc(s.addr||'')}"></div><div class="g2"><div class="f"><label>${t('Телефон')}</label><input id="s_phone" value="${esc(s.phone||'')}"></div><div class="f"><label>${t('Тип')}</label><select id="s_type">${opt('store',t('Магазин'),s.type)}${opt('warehouse',t('Склад'),s.type)}</select></div></div></div><div class="mf"><button class="btn p" data-a="storeSave" data-id="${id||''}">${t('Сохранить')}</button></div>`)};
 A.storeSave=id=>{const d={name:$('#s_name').value.trim(),addr:$('#s_addr').value.trim(),phone:$('#s_phone').value.trim(),type:$('#s_type').value};if(!d.name)return;if(id)Object.assign(store(id),d);else{DB.stores.push({id:nid('s'),...d});logA('Новый магазин',d.name)}save();closeM();render()};
 A.ptEdit=id=>{const p=id?byId('partners',id):{};openM(()=>`${mhead(id?t('Партнёр'):t('Новый партнёр'))}<div class="mb"><div class="g2"><div class="f"><label>${t('Название магазина')}</label><input id="pt_name" value="${esc(p.name||'')}" autofocus></div><div class="f"><label>${t('Владелец')}</label><input id="pt_owner" value="${esc(p.owner||'')}"></div><div class="f"><label>${t('Телефон')}</label><input id="pt_phone" value="${esc(p.phone||'')}"></div><div class="f"><label>${t('Адрес')}</label><input id="pt_addr" value="${esc(p.addr||'')}"></div></div></div><div class="mf"><button class="btn p" data-a="ptSave" data-id="${id||''}">${t('Сохранить')}</button></div>`)};
-A.ptSave=id=>{const g=k=>$('#pt_'+k).value.trim();const d={name:g('name'),owner:g('owner'),phone:g('phone'),addr:g('addr')};if(!d.name)return;if(id)Object.assign(byId('partners',id),d);else DB.partners.push({id:nid('pt'),...d,note:''});save();closeM();if(MS.length)drawM();render()};
+A.ptSave=id=>{const g=k=>$('#pt_'+k).value.trim();const d={name:g('name'),owner:g('owner'),phone:g('phone'),addr:g('addr')};if(!d.name)return;if(id)Object.assign(byId('partners',id),d);else{S._pt=nid('pt');DB.partners.push({id:S._pt,...d,note:''})}save();closeM();if(MS.length)drawM();render()};
 A.ptOpen=id=>{const p=byId('partners',id);openM(()=>{const ds=DB.pdebts.filter(d=>d.pt===id).slice().reverse();const rem=sum(ds,d=>d.amt-sum(d.pays,x=>x.amt));
   return `${mhead(esc(p.name),`${esc(p.owner)} · ${esc(p.phone)} · ${esc(p.addr)}`)}<div class="mb"><div class="g3">${kpi(t('Долг'),money(rem),'','hl')}${kpi(t('Всего отгружено'),fmtShort(sum(ds,d=>d.amt)))}${kpi(t('Оплачено'),fmtShort(sum(ds,d=>sum(d.pays,x=>x.amt))))}</div>
   <div class="tw sec"><table class="stack"><thead><tr><th>${t('Дата')}</th><th>${t('Товары')}</th><th class="n">${t('Сумма')}</th><th class="n">${t('Оплачено')}</th><th>${t('Срок')}</th><th></th></tr></thead><tbody>${ds.map(d=>{const pd_=sum(d.pays,x=>x.amt);const left=d.amt-pd_;return `<tr><td>${fdate(d.d)}</td><td class="sm">${d.lines.map(l=>`${esc(l.name)} × ${l.q}`).join('<br>')}</td><td class="n">${fmt(d.amt)}</td><td class="n">${fmt(pd_)}</td><td class="nw">${fdate(d.due)} ${left>0?(d.due<today()?tag(`${ddiff(today(),d.due)} ${t('дн.')}`,'bad'):''):tag(t('Оплачен'),'ok')}</td><td>${left>0?`<button class="btn s m" data-a="pdPay" data-id="${d.id}">${t('Оплата')}</button>`:''}</td></tr>`}).join('')}</tbody></table>${ds.length?'':`<div class="empty">${t('Пока нет')}</div>`}</div></div>
   <div class="mf"><button class="btn" data-a="ptEdit" data-id="${id}">${t('Редактировать')}</button><button class="btn p" data-a="pdNew" data-id="${id}">${t('Отгрузить в долг')}</button></div>`},'w')};
-A.pdNew=id=>{S.lines=[];S.lkind='pt';S.lsrc=S.sid==='all'?defSid():S.sid;S._pt=id;openM(()=>`${mhead(t('Отгрузка в долг'),esc(byId('partners',id).name))}<div class="mb"><div class="g2"><div class="f"><label>${t('Со склада')}</label><select data-c="pdSrc">${DB.stores.map(s=>opt(s.id,s.name,S.lsrc)).join('')}</select></div><div class="f"><label>${t('Вернуть долг до (дата)')}</label><input type="date" id="pd_due" data-c="pdDue" value="${S._pdue||addDays(today(),30)}"></div></div>${linesHTML('pt')}</div><div class="mf"><button class="btn p" data-a="pdSave">${t('Отгрузить')}</button></div>`,'w')};
+A.pdNew=id=>{S.lines=[];S.lkind='pt';S._pt=id||DB.partners[0]?.id||'';S._pdue=null;
+  const has=sid=>DB.products.some(p=>qty(sid,p.id)>0);S.lsrc=S.sid!=='all'?S.sid:has(defSid())?defSid():(DB.stores.find(s=>has(s.id))?.id||defSid());
+  openM(()=>`${mhead(t('Передача товара партнёру'),t('Товар спишется со склада, сумма станет долгом партнёра'))}<div class="mb"><div class="g2"><div class="f"><label>${t('Партнёр')}</label><div class="row" style="flex-wrap:nowrap"><select id="pd_pt" data-c="pdPt">${DB.partners.length?'':opt('',t('Сначала добавьте партнёра'),'')}${DB.partners.map(p=>opt(p.id,p.name,S._pt)).join('')}</select><button class="btn" data-a="ptEdit" title="${t('Новый партнёр')}" aria-label="${t('Новый партнёр')}">${ic('plus')}</button></div></div><div class="f"><label>${t('Со склада')}</label><select data-c="pdSrc">${DB.stores.map(s=>opt(s.id,s.name,S.lsrc)).join('')}</select></div><div class="f"><label>${t('Вернуть долг до (дата)')}</label><input type="date" id="pd_due" data-c="pdDue" value="${S._pdue??addDays(today(),30)}"></div></div>${linesHTML('pt')}</div><div class="mf"><button class="btn p" data-a="pdSave">${t('Передать партнёру')}</button></div>`,'w')};
+I.pdPt=el=>{S._pt=el.value};
 I.pdSrc=el=>{S.lsrc=el.value;S.lines=[];drawM()};
-A.pdSave=()=>{const L=S.lines.filter(l=>l.q>0);if(!L.length)return toast(t('Добавьте товары'),'bad');const src=S.lsrc;for(const l of L)if(l.q>qty(src,l.pid))return toast(t('Недостаточно: {n}',{n:prod(l.pid).name}),'bad');
-  const d={id:nid('pd'),pt:S._pt,d:nowStr(),sid:src,lines:[],amt:0,due:$('#pd_due').value,pays:[],u:S.user.id};
+A.pdSave=()=>{const due=$('#pd_due').value;if(!byId('partners',S._pt))return toast(t('Сначала добавьте партнёра'),'bad');if(!due)return toast(t('Укажите дату возврата долга'),'bad');const L=S.lines.filter(l=>l.q>0);if(!L.length)return toast(t('Добавьте товары'),'bad');const src=S.lsrc;for(const l of L){if(l.q>qty(src,l.pid))return toast(t('Недостаточно: {n}',{n:prod(l.pid).name}),'bad');if(l.price<=0)return toast(t('Укажите цену: {n}',{n:prod(l.pid).name}),'bad')}
+  const d={id:nid('pd'),pt:S._pt,d:nowStr(),sid:src,lines:[],amt:0,due,pays:[],u:S.user.id};
   for(const l of L){const p=prod(l.pid);const ln={pid:p.id,name:p.name,q:l.q,price:l.price,cost:p.cost,imeis:[]};if(p.serial){for(const u of DB.units.filter(u=>u.pid===p.id&&u.sid===src&&u.st==='in').slice(0,l.q)){u.st='partner';u.sale=d.id;ln.imeis.push(u.imei)}}else stockAdd(src,p.id,-l.q);mv('partner',src,p.id,-l.q,d.id);d.lines.push(ln)}
-  d.amt=sum(d.lines,l=>l.q*l.price);DB.pdebts.push(d);logA('Отгрузка партнёру',`${byId('partners',S._pt).name} ${fmt(d.amt)}`);S._pdue=null;save();closeM();drawM();render();toast(t('Отгружено'),'ok')};
-A.pdPay=id=>{const d=byId('pdebts',id);const left=d.amt-sum(d.pays,x=>x.amt);openM(()=>`${mhead(t('Оплата от партнёра'))}<div class="mb"><div class="g2"><div class="f"><label>${t('Сумма')} (${t('остаток')} ${fmt(left)})</label><input id="pp_amt" inputmode="numeric" value="${left}" autofocus></div><div class="f"><label>${t('Способ')}</label><select id="pp_m">${['transfer','cash','card'].map(m=>opt(m,payName(m))).join('')}</select></div></div></div><div class="mf"><button class="btn p" data-a="pdPayDo" data-id="${id}">${t('Принять')}</button></div>`)};
-A.pdPayDo=id=>{const d=byId('pdebts',id);const a=num($('#pp_amt').value);if(a<=0)return;const sid=S.sid==='all'?d.sid:S.sid;d.pays.push({d:nowStr(),amt:a,m:$('#pp_m').value,u:S.user.id,shift:openShift(sid)?.id||null});logA('Оплата партнёра',fmt(a));save();closeM();drawM();render();toast(t('Платёж принят: {a}',{a:money(a)}),'ok')};
+  d.amt=cents(sum(d.lines,l=>l.q*l.price));DB.pdebts.push(d);logA('Отгрузка партнёру',`${byId('partners',S._pt).name} ${fmt(d.amt)}`);S._pdue=null;save();closeM();drawM();render();toast(t('Передано партнёру: {a}',{a:money(d.amt)}),'ok')};
+A.pdPay=id=>{const d=byId('pdebts',id);const left=pdLeft(d);openM(()=>`${mhead(t('Оплата от партнёра'))}<div class="mb"><div class="g2"><div class="f"><label>${t('Сумма')} (${t('остаток')} ${fmt(left)})</label><input id="pp_amt" inputmode="numeric" value="${left}" autofocus></div><div class="f"><label>${t('Способ')}</label><select id="pp_m">${['transfer','cash','card'].map(m=>opt(m,payName(m))).join('')}</select></div></div></div><div class="mf"><button class="btn p" data-a="pdPayDo" data-id="${id}">${t('Принять')}</button></div>`)};
+A.pdPayDo=id=>{const d=byId('pdebts',id);const a=num($('#pp_amt').value);if(a<=0)return;if(a>pdLeft(d))return toast(t('Сумма больше остатка'),'bad');const sid=S.sid==='all'?d.sid:S.sid;d.pays.push({d:nowStr(),amt:a,m:$('#pp_m').value,u:S.user.id,sid});logA('Оплата партнёра',fmt(a));save();closeM();drawM();render();toast(t('Платёж принят: {a}',{a:money(a)}),'ok')};
 
 // ===== warranty & service =====
 const SVS={new:['Принят','info'],sent:['В сервисном центре','warn'],ready:['Готов к выдаче','ok'],done:['Выдан клиенту',''],reject:['Отказ','bad']};
@@ -1613,7 +1735,7 @@ A.svNew=imei=>{const u=imei&&DB.units.find(u=>u.imei===imei);const s=u?.sale&&by
   ${s?`<div class="${it?.wu>=today()?'info':'wbox'}">${t('Клиент')}: ${esc(custName(s.cid))} · ${t('гарантия до')} ${fdate(it?.wu)}</div>`:''}
   <div class="f"><label>${t('Неисправность')}</label><input id="sv_pr" autofocus></div><div class="f"><label>${t('Комплектация и внешний вид')}</label><input id="sv_kit" placeholder="${t('Коробка, зарядка, царапины…')}"></div></div><div class="mf"><button class="btn p" data-a="svSave" data-id="${esc(imei||'')}">${t('Принять')}</button></div>`)};
 A.svSave=()=>{const imei=$('#sv_imei').value.trim();const u=DB.units.find(x=>x.imei===imei);const s=u?.sale&&byId('sales',u.sale);const it=s?.items.find(i=>i.imei===imei);const pr=$('#sv_pr').value.trim();if(!pr)return toast(t('Опишите неисправность'),'bad');
-  const sv={id:nid('sv'),no:DB.seq.sv,d:nowStr(),sid:S.sid==='all'?(s?.sid||defSid()):S.sid,cid:s?.cid||null,pid:u?.pid||null,pname:$('#sv_p').value,imei,sale:s?.id||null,problem:pr,kit:$('#sv_kit').value,status:'new',warranty:!!(it?.wu&&it.wu>=today()),cost:0,notes:''};
+  const sv={id:nid('sv'),no:docNo('sv'),d:nowStr(),sid:S.sid==='all'?(s?.sid||defSid()):S.sid,cid:s?.cid||null,pid:u?.pid||null,pname:$('#sv_p').value,imei,sale:s?.id||null,problem:pr,kit:$('#sv_kit').value,status:'new',warranty:!!(it?.wu&&it.wu>=today()),cost:0,notes:''};
   DB.service.push(sv);logA('Заявка в сервис',`№${sv.no}`);save();closeAllM();location.hash='service';render();toast(t('Заявка №{n} создана',{n:sv.no}),'ok')};
 A.svOpen=id=>{const x=byId('service',id);openM(()=>`${mhead(t('Заявка №{n}',{n:x.no}),fdt(x.d))}<div class="mb"><dl class="kv"><dt>${t('Товар')}</dt><dd>${esc(prod(x.pid)?.name||x.pname||'')}</dd><dt>IMEI</dt><dd>${esc(x.imei)}</dd><dt>${t('Клиент')}</dt><dd>${esc(custName(x.cid))}</dd><dt>${t('Неисправность')}</dt><dd>${esc(t(x.problem))}</dd><dt>${t('Гарантия')}</dt><dd>${x.warranty?t('Да'):t('Нет, платный ремонт')}</dd></dl>
   <div class="f" style="margin-top:14px"><label>${t('Статус')}</label><div class="chips">${Object.keys(SVS).map(k=>`<button class="chip ${x.status===k?'on':''}" data-a="svSt" data-id="${id}" data-k="${k}">${t(SVS[k][0])}</button>`).join('')}</div></div>
@@ -1622,7 +1744,7 @@ A.svSt=(id,el)=>{byId('service',id).status=el.dataset.k;save();drawM();render()}
 A.svUpd=id=>{const x=byId('service',id);x.notes=$('#sv_notes').value;if($('#sv_cost'))x.cost=num($('#sv_cost').value);save();closeM();render()};
 
 // add stock for a product: creates a receipt; serial products get generated IMEIs
-function stockIn(sid,p,q,cost,sup){DB.seq.r=(DB.seq.r||0);const r={id:nid('r'),no:DB.seq.r,date:today(),sid,supplier:sup||'—',u:S.user.id,items:[]};const it={pid:p.id,q,cost:cost||0,imeis:[]};
+function stockIn(sid,p,q,cost,sup){DB.seq.r=(DB.seq.r||0);const r={id:nid('r'),no:docNo('r'),date:today(),sid,supplier:sup||'—',u:S.user.id,items:[]};const it={pid:p.id,q,cost:cost||0,imeis:[]};
   if(p.serial){for(let k=0;k<q;k++){let im;do im=genImei();while(DB.units.some(u=>u.imei===im));it.imeis.push(im);DB.units.push({id:nid('n'),pid:p.id,sid,imei:im,st:'in',cost:cost||0,in:today(),rcp:r.id})}}else stockAdd(sid,p.id,q);
   mv('in',sid,p.id,q,r.id);r.items.push(it);r.total=q*(cost||0);DB.receipts.push(r);logA('Приход',`№${r.no} ${fmt(r.total)}`)}
 
@@ -1668,9 +1790,9 @@ PAGES.reports=()=>{
     <div class="card sec"><h3>${t('Крупнейшие должники')}</h3><div class="tw"><table class="stack"><thead><tr><th>${t('Клиент')}</th><th class="n">${t('Договоров')}</th><th class="n">${t('Долг')}</th><th class="n">${t('Просрочено')}</th><th>${t('Рейтинг')}</th></tr></thead><tbody>${Object.entries(groupBy(act,x=>x[0].cid)).map(([cid,a])=>[cid,a.length,sum(a,x=>x[1].rem),sum(a,x=>x[1].odAmt)]).sort((a,b)=>b[2]-a[2]).slice(0,15).map(([cid,n,r,o])=>`<tr class="cl" data-a="openClient" data-id="${cid}"><td>${esc(custName(cid))}</td><td class="n">${n}</td><td class="n b">${fmt(r)}</td><td class="n bad">${o?fmt(o):''}</td><td><span class="grade ${custStats(cid).grade}">${custStats(cid).grade.replace('N','–')}</span></td></tr>`).join('')}</tbody></table></div></div>`}
   else if(tb==='staff'){const byU=groupBy(sales,s=>s.u);const byS=groupBy(sales,s=>s.sid);
     body=`<div class="g2"><div class="card"><h3>${t('Продавцы')}</h3><div class="tw"><table class="stack"><thead><tr><th>${t('Сотрудник')}</th><th class="n">${t('Чеков')}</th><th class="n">${t('Выручка')}</th><th class="n">${t('Рассрочек')}</th><th class="n">${t('Собрал платежей')}</th></tr></thead><tbody>${Object.entries(byU).sort((a,b)=>sum(b[1],s=>s.total)-sum(a[1],s=>s.total)).map(([u,a])=>`<tr><td>${esc(userName(u))}</td><td class="n">${a.length}</td><td class="n b">${fmt(sum(a,s=>s.total))}</td><td class="n">${a.filter(s=>s.pay==='nasiya').length}</td><td class="n">${fmt(sum(pays.filter(p=>p.u===u),p=>p.amt))}</td></tr>`).join('')}</tbody></table></div></div>
-    <div class="card"><h3>${t('Магазины')}</h3><div class="tw"><table class="stack"><thead><tr><th>${t('Магазин')}</th><th class="n">${t('Выручка')}</th><th class="n">${t('Прибыль')}</th><th class="n">${t('Расходы')}</th><th class="n">${t('Расхождения кассы')}</th></tr></thead><tbody>${DB.stores.filter(s=>s.type==='store'&&inScope(s.id)).map(st=>{const a=byS[st.id]||[];const it=a.flatMap(s=>s.items.filter(i=>!i.ret));const pr=sum(it,i=>(i.price-i.cost)*i.q-(i.disc||0));const ex=sum(exp.filter(e=>e.sid===st.id),e=>e.amt);const df=sum(DB.shifts.filter(h=>h.sid===st.id&&h.closeAt&&inRange(h.closeAt,rg)),h=>h.diff||0);return `<tr><td>${esc(st.name)}</td><td class="n b">${fmt(sum(a,s=>s.total))}</td><td class="n ok">${fmt(pr)}</td><td class="n">${fmt(ex)}</td><td class="n ${df<0?'bad':''}">${fmt(df)}</td></tr>`}).join('')}</tbody></table></div></div></div>`}
+    <div class="card"><h3>${t('Магазины')}</h3><div class="tw"><table class="stack"><thead><tr><th>${t('Магазин')}</th><th class="n">${t('Выручка')}</th><th class="n">${t('Прибыль')}</th><th class="n">${t('Расходы')}</th></tr></thead><tbody>${DB.stores.filter(s=>s.type==='store'&&inScope(s.id)).map(st=>{const a=byS[st.id]||[];const it=a.flatMap(s=>s.items.filter(i=>!i.ret));const pr=sum(it,i=>(i.price-i.cost)*i.q-(i.disc||0));const ex=sum(exp.filter(e=>e.sid===st.id),e=>e.amt);return `<tr><td>${esc(st.name)}</td><td class="n b">${fmt(sum(a,s=>s.total))}</td><td class="n ok">${fmt(pr)}</td><td class="n">${fmt(ex)}</td></tr>`}).join('')}</tbody></table></div></div></div>`}
   else if(tb==='exp'){const byC=groupBy(exp,e=>e.cat);const mx=Math.max(1,...Object.values(byC).map(a=>sum(a,e=>e.amt)));
-    body=`<div class="g2"><div class="card"><h3>${t('Расходы по статьям')} · ${money(expT)}</h3><div class="hbars">${Object.entries(byC).sort((a,b)=>sum(b[1],e=>e.amt)-sum(a[1],e=>e.amt)).map(([c,a])=>`<div class="hr"><span>${esc(t(c))}</span>${bar(sum(a,e=>e.amt)/mx*100)}<b class="sm">${fmtShort(sum(a,e=>e.amt))}</b></div>`).join('')}</div>${can('shift')?`<button class="btn s" data-a="expAddAny" style="margin-top:10px">${ic('plus')}${t('Добавить расход')}</button>`:''}</div>
+    body=`<div class="g2"><div class="card"><h3>${t('Расходы по статьям')} · ${money(expT)}</h3><div class="hbars">${Object.entries(byC).sort((a,b)=>sum(b[1],e=>e.amt)-sum(a[1],e=>e.amt)).map(([c,a])=>`<div class="hr"><span>${esc(t(c))}</span>${bar(sum(a,e=>e.amt)/mx*100)}<b class="sm">${fmtShort(sum(a,e=>e.amt))}</b></div>`).join('')}</div><button class="btn s" data-a="expAddAny" style="margin-top:10px">${ic('plus')}${t('Добавить расход')}</button></div>
     <div class="card"><h3>${t('Последние расходы')}</h3><div class="tw" style="max-height:420px;overflow:auto"><table><tbody>${exp.slice().reverse().slice(0,60).map(e=>`<tr><td class="nw">${fdate(e.d)}</td><td>${esc(t(e.cat))}<div class="sm mute">${esc(storeName(e.sid))}${e.note?' · '+esc(e.note):''}</div></td><td class="n b">${fmt(e.amt)}</td></tr>`).join('')}</tbody></table></div></div></div>`}
   else{const pg=paginate(DB.log,'lg',60);body=`<div class="tw"><table class="stack"><thead><tr><th>${t('Время')}</th><th>${t('Сотрудник')}</th><th>${t('Действие')}</th><th>${t('Детали')}</th></tr></thead><tbody>${pg.rows.map(l=>`<tr><td class="nw">${fdt(l.d)}</td><td>${esc(userName(l.u))}</td><td>${esc(t(l.a))}</td><td>${esc(l.r)}</td></tr>`).join('')}</tbody></table></div>${pg.html}`}
   return head+body;
@@ -1701,11 +1823,13 @@ PAGES.settings=()=>{const tb=curTab('set','co');const st=DB.settings;let body=''
    <div class="card sec"><h3>${t('Права ролей')}</h3><div class="tw"><table><thead><tr><th></th>${Object.keys(ROLE_DEF).map(r=>`<th>${t(ROLE_NAME[r])}</th>`).join('')}</tr></thead><tbody>${PERMS.map(p=>`<tr><td>${t(PERM_NAME[p])}</td>${Object.keys(ROLE_DEF).map(r=>`<td>${ROLE_DEF[r].includes(p)?'<span class="ok b">✓</span>':'<span class="mute">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
   else if(tb==='cat')body=`<div class="g2"><div class="card"><h3>${t('Категории')}</h3>${DB.cats.map(c=>`<div class="row sb note"><span>${esc(t(c.name))}</span><span class="mute sm">${DB.products.filter(p=>p.cat===c.id).length}</span></div>`).join('')}<div class="row" style="margin-top:10px"><input id="newCat" placeholder="${t('Новая категория')}" class="grow" style="width:auto"><button class="btn" data-a="catAdd">${ic('plus')}</button></div></div>
    <div class="card"><h3>${t('Бренды')}</h3><div class="chips">${DB.brands.map(b=>`<span class="tag">${esc(b.name)}</span>`).join('')}</div><div class="row" style="margin-top:10px"><input id="newBrand" placeholder="${t('Новый бренд')}" class="grow" style="width:auto"><button class="btn" data-a="brandAdd">${ic('plus')}</button></div></div></div>`;
+  else if(tb==='cloud')body=cloudBody();
   else body=`<div class="g2"><div class="card"><h3>${t('Резервная копия')}</h3><p class="mute sm">${t('Все данные хранятся на этом устройстве. Регулярно сохраняйте копию.')}</p><div class="row"><button class="btn p" data-a="backup">${ic('dl')}${t('Сохранить копию (JSON)')}</button><label class="btn" style="margin:0;color:var(--ink);font-size:15px">${t('Восстановить из файла')}<input type="file" accept=".json,application/json" data-c="restore" hidden></label></div>
    <p class="sm mute" style="margin-top:10px">${t('Размер базы')}: ${(JSON.stringify(DB).length/1024).toFixed(0)} KB · ${DB.sales.length} ${t('продаж')} · ${DB.insts.length} ${t('договоров')}</p></div>
+   <div class="card"><h3>${t('Тестовые данные')}</h3><p class="mute sm">${t('Магазины, товары, клиенты, партнёры и продажи с пометкой (test), чтобы попробовать программу.')}</p>${hasDemo()?`<button class="btn d" data-a="demoDel">${t('Удалить тестовые данные')}</button>`:`<button class="btn p" data-a="demoAdd">${t('Добавить тестовые данные')}</button>`}</div>
    <div class="card"><h3>${t('Начать заново')}</h3><p class="mute sm">${t('Удалит все данные. Перед этим сделайте резервную копию.')}</p><div class="row"><button class="btn d" data-a="resetEmpty">${t('Очистить всё (чистая база)')}</button></div></div></div>`;
-  return `<div class="ph"><div><h1>${t('Настройки')}</h1></div></div>${tabs('set',[['co',t('Компания')],['nas',t('Рассрочка')],['bank',t('Банки и кредит')],['disc',t('Скидки и бонусы')],['us',t('Сотрудники')],['cat',t('Категории и бренды')],['data',t('Данные')]])}${body}`};
-const PERM_NAME={dash:'Главная',pos:'Касса',shift:'Смена',sales:'Продажи',returns:'Возвраты',clients:'Клиенты',debts:'Долги и рассрочка',stock:'Склад (просмотр)',stock_edit:'Склад (приход, перемещение)',stores:'Магазины',service:'Гарантия и сервис',reports:'Отчёты и себестоимость',settings:'Настройки',discount:'Большие скидки и наценка'};
+  return `<div class="ph"><div><h1>${t('Настройки')}</h1></div></div>${tabs('set',[['co',t('Компания')],['nas',t('Рассрочка')],['bank',t('Банки и кредит')],['disc',t('Скидки и бонусы')],['us',t('Сотрудники')],['cat',t('Категории и бренды')],['cloud',t('Общая база')],['data',t('Данные')]])}${body}`};
+const PERM_NAME={dash:'Главная',pos:'Касса',sales:'Продажи',returns:'Возвраты',clients:'Клиенты',debts:'Долги и рассрочка',stock:'Склад (просмотр)',stock_edit:'Склад (приход, перемещение)',stores:'Магазины',service:'Гарантия и сервис',reports:'Отчёты и себестоимость',settings:'Настройки',discount:'Большие скидки и наценка'};
 A.setSave=keys=>{for(const k of keys.split(',')){const [n,ty]=k.split(':');if(n==='markup'){$$('.mk').forEach(i=>DB.settings.markup[+i.dataset.n]=num(i.value));continue}const v=$('#st_'+n).value;DB.settings[n]=ty==='n'?num(v):v}
   DB.settings.maxMonths=Math.max(1,Math.min(18,DB.settings.maxMonths));logA('Изменены настройки');save();render();toast(t('Сохранено'),'ok')};
 A.userEdit=id=>{const u=id?user(id):{role:'cashier',sid:DB.stores.find(x=>x.type!=='warehouse')?.id||'all',active:true};openM(()=>`${mhead(id?t('Сотрудник'):t('Новый сотрудник'))}<div class="mb"><div class="g2"><div class="f"><label>${t('Имя')}</label><input id="u_name" value="${esc(u.name||'')}" autofocus></div><div class="f"><label>${t('PIN (4 цифры)')}</label><input id="u_pin" inputmode="numeric" maxlength="4" value="${esc(u.pin||'')}"></div><div class="f"><label>${t('Роль')}</label><select id="u_role">${Object.keys(ROLE_NAME).map(r=>opt(r,t(ROLE_NAME[r]),u.role)).join('')}</select></div><div class="f"><label>${t('Магазин')}</label><select id="u_sid">${opt('all',t('Все магазины'),u.sid)}${DB.stores.map(s=>opt(s.id,s.name,u.sid)).join('')}</select></div></div><label class="row" style="color:var(--ink);font-size:15px"><input type="checkbox" id="u_act" ${u.active!==false?'checked':''} style="width:20px;min-height:20px"> ${t('Активен')}</label></div><div class="mf"><button class="btn p" data-a="userSave" data-id="${id||''}">${t('Сохранить')}</button></div>`)};
@@ -1715,8 +1839,9 @@ A.userSave=id=>{const d={name:$('#u_name').value.trim(),pin:$('#u_pin').value.tr
 A.catAdd=()=>{const v=$('#newCat').value.trim();if(!v)return;DB.cats.push({id:nid('c'),name:v});save();render()};
 A.brandAdd=()=>{const v=$('#newBrand').value.trim();if(!v)return;DB.brands.push({id:nid('b'),name:v});save();render()};
 A.backup=()=>download(`backup-${today()}.json`,JSON.stringify(DB),'application/json');
-I.restore=el=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.sales||!d.settings)throw 0;ask(t('Заменить текущие данные копией от файла {f}?',{f:esc(f.name)}),()=>{DB=d;migrate();save(true);S.user=null;S.cart=[];sessSave();toast(t('Данные восстановлены'),'ok');render()},{danger:true})}catch(e){toast(t('Файл не подходит'),'bad')}};r.readAsText(f)};
-A.resetEmpty=()=>ask(t('Удалить ВСЕ данные и начать с чистой базы? Останется один администратор с PIN 7777.'),()=>{DB=emptyDB();save(true);S.user=null;sessSave();render()},{danger:true,ok:t('Удалить всё')});
+const cloudLock=()=>CL?(toast(t('Сначала отключите устройство: Настройки → Общая база'),'bad'),true):false;
+I.restore=el=>{if(cloudLock())return;const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.sales||!d.settings)throw 0;ask(t('Заменить текущие данные копией от файла {f}?',{f:esc(f.name)}),()=>{DB=d;delete DB.dev;migrate();save(true);S.user=null;S.cart=[];sessSave();toast(t('Данные восстановлены'),'ok');render()},{danger:true})}catch(e){toast(t('Файл не подходит'),'bad')}};r.readAsText(f)};
+A.resetEmpty=()=>cloudLock()||ask(t('Удалить ВСЕ данные и начать с чистой базы? Останется один администратор с PIN 7777.'),()=>{DB=emptyDB();DB.settings.demoSeen=1;save(true);S.user=null;sessSave();render()},{danger:true,ok:t('Удалить всё')});
 
 
 // ===== bank credit (store gets money from bank, client pays the bank) =====
@@ -1752,23 +1877,241 @@ A.crPaidDo=id=>{const c=byId('credits',id);c.status='paid';c.paidAt=$('#crp_d').
 A.expCredits=()=>download('kredity.csv',csv([['№',t('Дата'),t('Клиент'),t('Банк'),t('Срок'),t('Первый взнос'),t('Сумма кредита'),t('Комиссия'),t('К получению'),t('Статус'),t('№ заявки')],...DB.credits.filter(c=>inScope(c.sid)).map(c=>[c.no,c.date,custName(c.cid),bank(c.bank)?.name,c.months,c.down,c.amount,c.commAmt,c.amount-c.commAmt,t(CRS[c.status][0]),c.appNo])]));
 // applications
 A.appNew=()=>{S._ac=null;openM(()=>{const c=S._ac&&cust(S._ac);return `${mhead(t('Заявка на кредит'))}<div class="mb"><div class="f"><label>${t('Клиент')}</label>${c?`<div class="cust"><b>${esc(c.name)}</b><button class="btn s" data-a="appCust">${t('Сменить')}</button></div>`:`<button class="btn" data-a="appCust">${ic('users')}${t('Выбрать клиента')}</button>`}</div>
-  <div class="g2"><div class="f"><label>${t('Товар')}</label><select id="ap_p">${DB.products.filter(p=>p.price>=1e6).map(p=>opt(p.id,p.name+' · '+fmt(p.price))).join('')}</select></div><div class="f"><label>${t('Банк')}</label><select id="ap_b">${DB.banks.filter(b=>b.active!==false).map(b=>opt(b.id,b.name)).join('')}</select></div>
+  <div class="g2"><div class="f"><label>${t('Товар')}</label><select id="ap_p">${DB.products.filter(p=>p.price>=80).map(p=>opt(p.id,p.name+' · '+fmt(p.price))).join('')}</select></div><div class="f"><label>${t('Банк')}</label><select id="ap_b">${DB.banks.filter(b=>b.active!==false).map(b=>opt(b.id,b.name)).join('')}</select></div>
   <div class="f"><label>${t('Срок, мес')}</label><input id="ap_m" inputmode="numeric" value="12"></div><div class="f"><label>${t('№ заявки в банке')}</label><input id="ap_n"></div></div></div><div class="mf"><button class="btn p" data-a="appSave" ${c?'':'disabled'}>${t('Сохранить')}</button></div>`},'w')};
 A.appCust=()=>{S._pickFor='app';A.pickCust()};
 A.appSave=()=>{const p=prod($('#ap_p').value);DB.capps.push({id:nid('ap'),d:nowStr(),cid:S._ac,sid:S.sid==='all'?defSid():S.sid,bank:$('#ap_b').value,pid:p.id,amount:p.price,months:num($('#ap_m').value)||12,appNo:$('#ap_n').value.trim(),status:'review',u:S.user.id});save();closeM();render();toast(t('Заявка сохранена'),'ok')};
 A.appSt=(id,el)=>{byId('capps',id).status=el.dataset.k;save();render()};
-A.appSell=id=>{const a=byId('capps',id);if(S.sid==='all'){S.sid=a.sid;sessSave()}if(!openShift(S.sid))return toast(t('Смена закрыта'),'bad');
+A.appSell=id=>{const a=byId('capps',id);if(S.sid==='all'){S.sid=a.sid;sessSave()}
   S.cart=[];S.cartCust=a.cid;S._fromApp=a.id;location.hash='pos';if(S.page==='pos')render();setTimeout(()=>{A.addCart(a.pid);if(S.cart.length){S._crPreset={bank:a.bank,months:a.months,appNo:a.appNo};const ov=$('#ov');if(!ov.classList.contains('on'))A.checkout('credit')}},60)};
 
 // settings: banks
 A.bankEdit=id=>{const b=id?bank(id):{comm:5,rate:24,max:12,payout:3,active:true};openM(()=>`${mhead(id?esc(b.name):t('Новый банк'))}<div class="mb"><div class="f"><label>${t('Название')}</label><input id="bk_name" value="${esc(b.name||'')}"></div><div class="g2"><div class="f"><label>${t('Комиссия магазина, %')}</label><input id="bk_comm" inputmode="decimal" value="${b.comm}"></div><div class="f"><label>${t('Ставка для клиента, % годовых')}</label><input id="bk_rate" inputmode="decimal" value="${b.rate}"></div><div class="f"><label>${t('Максимальный срок, мес')}</label><input id="bk_max" inputmode="numeric" value="${b.max}"></div><div class="f"><label>${t('Перечисляет деньги за, дней')}</label><input id="bk_payout" inputmode="numeric" value="${b.payout}"></div></div><label class="row" style="color:var(--ink);font-size:15px"><input type="checkbox" id="bk_act" ${b.active!==false?'checked':''} style="width:20px;min-height:20px"> ${t('Активен')}</label></div><div class="mf"><button class="btn p" data-a="bankSave" data-id="${id||''}">${t('Сохранить')}</button></div>`)};
 A.bankSave=id=>{const g=k=>$('#bk_'+k).value;const d={name:g('name').trim(),comm:num(g('comm')),rate:num(g('rate')),max:Math.max(1,num(g('max'))),payout:num(g('payout')),active:$('#bk_act').checked};if(!d.name)return;if(id)Object.assign(bank(id),d);else DB.banks.push({id:nid('bk'),...d});save();closeM();render()};
 
+// ===== test data: every record is marked demo:1, so it can be added to a working base and removed again =====
+const hasDemo=()=>DB.products.some(p=>p.demo)||DB.customers.some(c=>c.demo)||DB.stores.some(s=>s.demo);
+const isBlank=()=>!DB.stores.length&&!DB.products.length&&!DB.customers.length&&!DB.sales.length&&!DB.partners.length;
+function demoAdd(){
+  if(hasDemo())return;
+  const u=S.user?.id||DB.users[0].id,td=today();
+  const put=(c,pfx,o)=>{const r={id:nid(pfx),...o,demo:1};DB[c].push(r);return r};
+  const move=(type,sid,pid,q,ref,d,imei)=>DB.moves.unshift({id:nid('m'),d,type,sid,pid,q,ref,imei,u,demo:1});
+  const [s1,s2,wh]=[['Chilonzor (test)','store'],['Yunusobod (test)','store'],['Ombor (test)','warehouse']].map(([name,type],i)=>put('stores','s',{name,type,addr:'Toshkent',phone:'+998 71 000 00 0'+(i+1)}));
+  const brand=n=>(DB.brands.find(b=>b.name===n)||put('brands','b',{name:n})).id;
+  // name, category, brand, cost, price, IMEI, warranty, stock in: store 1 / store 2 / warehouse
+  const P=[['iPhone 16 128GB','c1','Apple',850,970,1,12,4,3,5],['iPhone 15 128GB','c1','Apple',680,770,1,12,3,3,4],['Galaxy A56 8/256','c1','Samsung',380,445,1,12,5,4,6],['Galaxy A16 4/128','c1','Samsung',150,180,1,12,6,5,8],
+    ['Redmi Note 14 Pro 8/256','c1','Xiaomi',280,325,1,12,6,5,8],['Redmi 14C 4/128','c1','Xiaomi',105,125,1,12,6,6,10],['Artel 43" Smart TV','c2','Artel',210,255,1,24,3,3,5],['Samsung 55" Crystal UHD','c2','Samsung',475,560,1,24,2,1,3],
+    ['HP 15 Core i5 16/512','c3','HP',540,620,1,12,3,2,3],['Lenovo IdeaPad Slim 3','c3','Lenovo',490,575,1,12,2,3,3],['Artel HD 455','c4','Artel',420,490,1,36,2,2,3],['Artel WF60 6 kg','c5','Artel',200,240,1,24,2,2,4],
+    ['Artel Inverter 12','c6','Artel',330,390,1,36,3,2,4],['Tefal choynak 1.7L','c7','Tefal',27,35,0,12,10,8,20],['Philips dazmol','c7','Philips',33,42,0,12,6,6,12],['AirPods 4','c8','Apple',150,180,1,12,3,3,4],
+    ['Himoya oynasi','c8','Anker',2,4.5,0,0,40,30,80],['Zaryadka 20W USB-C','c8','Anker',9,17,0,6,20,15,40],['Kabel USB-C 1m','c8','Anker',2.7,6,0,3,30,25,60],['Power bank 20000','c8','Xiaomi',17,25,0,6,1,8,15]]
+    .map((p,i)=>({q:p.slice(7),...put('products','p',{name:p[0],cat:p[1],brand:brand(p[2]),cost:p[3],price:p[4],serial:!!p[5],warranty:p[6],sku:'TEST'+pad(i+1),barcode:'',min:p[5]?1:5})}));
+  const t0=addDays(td,-200);
+  [s1,s2,wh].forEach((s,k)=>{const r=put('receipts','r',{date:t0,sid:s.id,supplier:'Test yetkazib beruvchi',u,items:[]});r.no=docNo('r');
+    for(const p of P){const q=p.q[k]+(k<2?4:0),it={pid:p.id,q,cost:p.cost,imeis:[]}; // +4 is sold below or stays on the shelf
+      if(p.serial)for(let n=0;n<q;n++){let im;do im=genImei();while(DB.units.some(x=>x.imei===im));it.imeis.push(im);put('units','n',{pid:p.id,sid:s.id,imei:im,st:'in',cost:p.cost,in:t0,rcp:r.id})}else stockAdd(s.id,p.id,q);
+      move('in',s.id,p.id,q,r.id,t0+'T09:00');r.items.push(it)}
+    r.total=sum(r.items,i=>i.q*i.cost)});
+  const C=['Karimov Aziz','Rahimova Dilnoza','Tursunov Jamshid','Yusupova Malika','Abdullayev Sardor','Sobirova Nigora','Ergashev Otabek','Qodirova Sevara','Nazarov Bekzod','Mirzayeva Lola','Xolmatov Rustam','Islomova Zarina']
+    .map((name,i)=>put('customers','k',{name:name+' (test)',phone:'+998 90 000 00 '+pad(i+1),phone2:'',passport:'TT00000'+pad(i+1),pinfl:'',birth:`19${80+i}-0${i%9+1}-15`,addr:'Toshkent',work:'',income:600+i*50,limit:3000,guar:i%3?null:{name:'Kafil (test)',phone:'+998 90 000 01 '+pad(i+1)},note:'',black:false,bonus:0,created:t0}));
+  const bk=put('banks','bk',{name:'Test bank',comm:5,rate:24,max:24,payout:3,active:true});
+  const take=(sid,p,q,st,ref,d,type)=>{const im=[];if(p.serial)for(const x of DB.units.filter(x=>x.demo&&x.pid===p.id&&x.sid===sid&&x.st==='in').slice(0,q)){x.st=st;x.sale=ref;im.push(x)}else stockAdd(sid,p.id,-q);move(type,sid,p.id,-q,ref,d,im[0]?.imei);return im};
+  // days ago, store, customer, pay, [[product, qty]], then for instalments: months, first payment %, how many months were paid
+  const at=n=>addDays(td,-n);
+  [[185,s1,0,'nasiya',[[4,1]],6,20,6],[160,s2,1,'nasiya',[[2,1]],12,20,4],[130,s1,2,'nasiya',[[7,1]],10,25,4],[125,s2,3,'nasiya',[[10,1]],12,10,2],[100,s1,4,'nasiya',[[0,1],[16,1]],12,30,3],[95,s1,8,'nasiya',[[11,1]],6,0,1],
+   [70,s2,5,'nasiya',[[8,1]],9,20,2],[45,s1,6,'nasiya',[[1,1]],12,20,1],[35,s2,1,'nasiya',[[15,1]],3,0,1],[28,s1,9,'nasiya',[[12,1]],8,15,0],[25,s1,null,'cash',[[13,1],[14,1]]],[21,s2,7,'credit',[[9,1]]],
+   [18,s1,10,'card',[[5,1],[16,2]]],[15,s2,null,'cash',[[18,2],[17,1]]],[12,s1,11,'nasiya',[[3,1]],6,20,0],[9,s2,4,'transfer',[[6,1]]],[6,s1,7,'credit',[[2,1]]],[5,s1,null,'cash',[[19,1],[18,1]]],[3,s2,10,'nasiya',[[4,1]],6,10,0],
+   [2,s1,null,'card',[[13,2]]],[1,s2,null,'cash',[[16,3],[17,1]]],[1,s1,2,'cash',[[5,1]]],[0,s1,null,'cash',[[18,1],[16,1]]],[0,s2,8,'card',[[14,1]]]]
+  .forEach(([ago,s,c,pay,L,months,downP,paidN],k)=>{const d0=at(ago),d=d0+(ago?`T1${k%8}:20`:'T00:05'),cu=c==null?null:C[c],total=sum(L,([i,q])=>P[i].price*q);
+    const sale=put('sales','sl',{date:d,sid:s.id,u,cid:cu?.id||null,items:[],sub:total,disc:0,trade:null,total,pay,paid:{}});sale.no=docNo('sl');
+    for(const [i,q] of L){const p=P[i],x=take(s.id,p,q,'sold',sale.id,d,'sale')[0];sale.items.push({pid:p.id,name:p.name,q,price:p.price,cost:p.cost,disc:0,imei:x?.imei||null,uid:x?.id||null,wu:p.warranty?addMonths(d0,p.warranty):null})}
+    if(pay==='nasiya'){const down=Math.round(total*downP/100),mk=markupFor(months),fin=Math.round((total-down)*(1+mk/100)),day=Math.min(28,pd(d0).getDate());sale.paid={nasiya:total,cash:down};
+      const ct=put('insts','ct',{sale:sale.id,cid:cu.id,sid:s.id,date:d0,u,base:total,down,months,mk,fin,day,sch:buildSchedule(fin,months,addMonths(d0,1,day),day),status:'active',guar:cu.guar,notes:[]});ct.no='N-'+docNo('ct',1000);sale.inst=ct.id;
+      const py=(dd,amt,m,kind)=>put('pays','py',{d:dd,ct:ct.id,cid:cu.id,amt,m,u,sid:s.id,kind});
+      if(down)py(d,down,'cash','down');
+      for(const x of ct.sch.slice(0,paidN)){if(x.due>td)break;const a=x.amt;applyPay(ct,a,x.due);py(x.due+(x.due===td?'T00:10':'T12:00'),a,x.n%2?'cash':'card','pay')}}
+    else if(pay==='credit'){const cr=put('credits','cr',{sale:sale.id,cid:cu.id,sid:s.id,date:d0,u,bank:bk.id,amount:total,down:0,months:12,rate:bk.rate,comm:bk.comm,commAmt:Math.round(total*bk.comm/100),monthly:Math.round(total*1.24/12),appNo:'TEST-'+k,status:ago>10?'paid':'wait',paidAt:null,paidAmt:0});cr.no='K-'+docNo('cr',1000);
+      if(cr.status==='paid'){cr.paidAt=at(ago-3);cr.paidAmt=cr.amount-cr.commAmt}sale.credit=cr.id;sale.paid={credit:total}}
+    else sale.paid={[pay]:total}});
+  const pt=['Mega Savdo (test)','Texno Bozor (test)'].map((name,i)=>put('partners','pt',{name,owner:'Test',phone:'+998 90 000 02 0'+(i+1),addr:'Toshkent',note:''}));
+  [[50,0,[[3,3,167],[18,20,5]],20,400],[14,1,[[4,2,300],[17,10,15]],30,250],[4,0,[[13,8,32]],30,0]].forEach(([ago,i,L,days,paid])=>{const d=at(ago)+'T11:00';
+    const o=put('pdebts','pd',{pt:pt[i].id,d,sid:wh.id,lines:[],amt:0,due:addDays(at(ago),days),pays:[],u});
+    for(const [n,q,price] of L)o.lines.push({pid:P[n].id,name:P[n].name,q,price,cost:P[n].cost,imeis:take(wh.id,P[n],q,'partner',o.id,d,'partner').map(x=>x.imei)});
+    o.amt=sum(o.lines,l=>l.q*l.price);if(paid)o.pays.push({d:at(ago-3)+'T12:00',amt:paid,m:'transfer',u,sid:wh.id})});
+  const by=k=>(a,b)=>a[k]<b[k]?-1:a[k]>b[k]?1:0;
+  DB.sales.sort(by('date'));DB.pays.sort(by('d'));DB.pdebts.sort(by('d'));DB.receipts.sort(by('date'));DB.moves.sort((a,b)=>by('d')(b,a));
+  DB.settings.demoSeen=1;logA('Добавлены тестовые данные');save(true);
+}
+// removes test records; a test product, client or store that real records already use stays and becomes a normal one
+function demoDel(){
+  const drop=(c,f)=>{DB[c]=DB[c].filter(x=>{if(!f(x))return true;if(CL)(DB._del=DB._del||[]).push(c+'/'+x.id);return false})},ids=(c,f)=>new Set(DB[c].filter(f).map(x=>x.id)),demo=x=>x.demo;
+  const gone=ids('sales',demo),gct=ids('insts',demo);
+  drop('returns',r=>gone.has(r.sale));drop('pays',p=>p.demo||gct.has(p.ct));for(const c of ['sales','insts','credits','pdebts','receipts','moves'])drop(c,demo);
+  const inSale=new Set(DB.sales.flatMap(s=>s.items.map(i=>i.uid))),inPd=new Set(DB.pdebts.flatMap(d=>d.lines.flatMap(l=>l.imeis||[])));
+  drop('units',x=>x.demo&&!inSale.has(x.id)&&!inPd.has(x.imei));
+  const usedP=new Set([...DB.sales.flatMap(s=>s.items),...DB.units,...DB.pdebts.flatMap(d=>d.lines),...DB.receipts.flatMap(r=>r.items),...DB.service,...DB.capps].map(x=>x.pid));
+  const gp=ids('products',p=>p.demo&&!usedP.has(p.id));drop('products',p=>gp.has(p.id));for(const k of Object.keys(DB.stock))if(gp.has(k.split('|')[1]))delete DB.stock[k];
+  for(const x of DB.transfers)x.items=x.items.filter(i=>!gp.has(i.pid));drop('transfers',x=>!x.items.length);drop('moves',m=>gp.has(m.pid));
+  const L=[...DB.sales,...DB.insts,...DB.credits,...DB.capps,...DB.service,...DB.pays],used=(k,...a)=>new Set(a.flat().map(x=>x[k]));
+  const sub=(c,u)=>drop(c,x=>x.demo&&!u.has(x.id));
+  sub('customers',used('cid',L));sub('partners',used('pt',DB.pdebts));sub('banks',used('bank',DB.credits,DB.capps));sub('brands',used('brand',DB.products));
+  sub('stores',new Set([...used('sid',L,DB.users,DB.units,DB.receipts,DB.pdebts,DB.expenses,DB.audits),...DB.transfers.flatMap(x=>[x.from,x.to]),...Object.keys(DB.stock).map(k=>k.split('|')[0])]));
+  for(const c of ['products','customers','stores','partners','banks','brands','units'])for(const x of DB[c])delete x.demo;
+  if(S.sid!=='all'&&!store(S.sid))S.sid=S.user?.sid||'all';S.cart=[];S.cartCust=null;S.tradeIn=null;
+  DB.settings.demoSeen=1;logA('Удалены тестовые данные');save(true);
+}
+A.demoAdd=()=>{demoAdd();sessSave();render();toast(t('Тестовые данные добавлены'),'ok')};
+A.demoNo=()=>{DB.settings.demoSeen=1;save();render()};
+A.demoDel=()=>ask(t('Удалить тестовые магазины, товары, клиентов, партнёров и их продажи? Ваши записи останутся.'),()=>{demoDel();sessSave();render();toast(t('Тестовые данные удалены'),'ok')},{danger:true,ok:t('Удалить')});
+const demoCard=()=>!can('settings')||DB.settings.demoSeen||hasDemo()?'':`<div class="info row sb"><span>${t('Добавить тестовые товары, клиентов и продажи, чтобы попробовать программу? Ваши записи не изменятся, а тестовые можно удалить в настройках.')}</span><span class="row"><button class="btn s" data-a="demoNo">${t('Не нужно')}</button><button class="btn s p" data-a="demoAdd">${t('Добавить')}</button></span></div>`;
+
+// address and public key of the shared base; the key is public by design, access is limited by sign-in and RLS
+const CLOUD={url:'https://kkvhmkohnqvytzpanbht.supabase.co',key:'sb_publishable_fc2E-TYNKgi4acy1pXQKFQ_SK-k5OSZ'};
+
+// ===== shared base (Supabase): the app always works on the local copy, this part exchanges changes when there is internet =====
+const KINDS=['stores','users','cats','brands','banks','products','customers','partners','units','sales','insts','credits','pays','pdebts','returns','receipts','transfers','audits','expenses','service','capps','moves','log'];
+const INC={stock:['q'],customers:['bonus']};          // counters: devices send "+/- n", so simultaneous changes add up
+const APPEND={pdebts:['pays'],insts:['notes']};       // lists that only grow
+const ORDER={sales:'date',insts:'date',credits:'date',receipts:'date',transfers:'date',pays:'d',pdebts:'d',returns:'d',expenses:'d',service:'d',capps:'d',audits:'d',moves:'-d',log:'-d'};
+let CL=null,BASE={},DIRTY=true;                       // connection, last state known to the server, "there may be something to send"
+const CS={st:'off',err:'',wait:0,busy:false};
+const canon=v=>Array.isArray(v)?'['+v.map(x=>canon(x===undefined?null:x)).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}':JSON.stringify(v);
+async function cloudLoad(){if(!IDBH)return;CL=await idbGet('cl')||null;BASE=JSON.parse(await idbGet('base')||'{}');DIRTY=true;CS.st=CL?(CL.rt?CS.st==='off'?'ok':CS.st:'auth'):'off'}
+const clState=()=>({cl:CL||undefined,base:JSON.stringify(BASE)});
+
+// every record of the local base as [kind, id, data]
+function* localRecs(){for(const k of KINDS)for(const x of DB[k])if(x.id)yield [k,x.id,x];
+  yield ['settings','main',DB.settings];const st=new Set(Object.keys(DB.stock));for(const k in BASE)if(k.startsWith('stock/'))st.add(k.slice(6));for(const k of st)yield ['stock',k,{q:DB.stock[k]||0}]}
+// what changed between the server state and the local record; null = nothing
+function diffRec(k,L,B){const inc=INC[k]||[],app=APPEND[k]||[],o={};let any=false;
+  if(!B){const p={...L},n={};for(const f of inc)if(f in p){n[f]=+p[f]||0;delete p[f]}return {put:p,...(Object.keys(n).length?{inc:n}:{})}}
+  const add=(t,f,v)=>{(o[t]=o[t]||{})[f]=v;any=true};
+  for(const f of Object.keys(L)){if(L[f]===undefined)continue;const a=L[f],b=B[f];if(canon(a)===(b===undefined?'':canon(b)))continue;
+    if(inc.includes(f)){const n=(+a||0)-(+b||0);if(n)add('inc',f,n)}
+    else if(app.includes(f)&&Array.isArray(b)&&a.length>b.length&&canon(a.slice(0,b.length))===canon(b))add('app',f,a.slice(b.length));
+    else add('set',f,a)}
+  const un=Object.keys(B).filter(f=>L[f]===undefined);if(un.length){o.unset=un;any=true}
+  return any?o:null}
+function applyOp(d,o){if(!o)return d;d={...d,...o.put,...o.set};for(const f of o.unset||[])delete d[f];for(const f in o.inc||{})d[f]=(+d[f]||0)+o.inc[f];for(const f in o.app||{})d[f]=[...(d[f]||[]),...o.app[f]];return d}
+function collect(max=400){const ops=[],snap={};let n=0;
+  for(const key of DB._del||[])if(BASE[key]!==undefined){n++;if(ops.length<max){const i=key.indexOf('/');ops.push({k:key.slice(0,i),id:key.slice(i+1),del:true});snap[key]=null}}
+  for(const [k,id,x] of localRecs()){const key=k+'/'+id,b=BASE[key];if(b!==undefined&&canon(x)===b)continue;const o=diffRec(k,x,b===undefined?null:JSON.parse(b));if(!o)continue;n++;if(ops.length<max){ops.push({k,id,...o});snap[key]=canon(x)}}
+  return {ops,snap,n}}
+
+// take server rows into the local base, keeping local changes that are not sent yet
+function mergeRows(rows){const touched=new Set(),cts=new Set();const idx={};
+  const find=(k,id)=>{idx[k]=idx[k]||new Map(DB[k].map(x=>[x.id,x]));return idx[k].get(id)};
+  for(const {k,id,d} of rows){const key=k+'/'+id,b=BASE[key];if(k!=='stock'&&k!=='settings'&&!KINDS.includes(k))continue;
+    if(d===null){delete BASE[key];if(k==='stock')delete DB.stock[id];else if(k!=='settings'&&find(k,id)){DB[k]=DB[k].filter(x=>x.id!==id);idx[k].delete(id);touched.add(k)}continue}
+    const nb=canon(d);if(b===nb)continue;
+    const L=k==='stock'?(id in DB.stock||b!==undefined?{q:DB.stock[id]||0}:null):k==='settings'?DB.settings:find(k,id);
+    const v=JSON.parse(L?canon(applyOp(d,b===undefined?(k==='stock'?{inc:{q:L.q}}:null):diffRec(k,L,JSON.parse(b)))):nb);BASE[key]=nb;
+    if(k==='stock'){if(v.q)DB.stock[id]=v.q;else delete DB.stock[id]}
+    else if((DB._del||[]).includes(key))continue;
+    else if(L){for(const f of Object.keys(L))if(!(f in v))delete L[f];Object.assign(L,v)}
+    else{DB[k].push(v);idx[k].set(id,v)}
+    touched.add(k);if(k==='pays'&&v.kind==='pay')cts.add(v.ct);if(k==='insts')cts.add(id)}
+  for(const k of touched)if(ORDER[k]){const f=ORDER[k],desc=f[0]==='-',g=desc?f.slice(1):f;DB[k].sort((a,b)=>{const c=(a[g]||'')<(b[g]||'')?-1:(a[g]||'')>(b[g]||'')?1:0;return desc?-c:c})}
+  if(DB.log.length>1500)DB.log.length=1500;
+  for(const id of cts)replayPays(byId('insts',id));
+  _si=null;return touched.size>0}
+// two cashiers may take money on one contract at the same time: the schedule is rebuilt from the payments themselves
+function replayPays(c){if(!c)return;const ps=DB.pays.filter(p=>p.ct===c.id&&p.kind==='pay').sort((a,b)=>a.d+a.id<b.d+b.id?-1:1),tot=sum(c.sch,x=>x.amt),want=Math.min(tot,sum(ps,p=>p.amt));
+  if(Math.abs(sum(c.sch,x=>x.paid)-want)<.005)return;
+  for(const x of c.sch){x.paid=0;x.pd=null}if(c.status==='closed')c.status='active';for(const p of ps)applyPay(c,p.amt,p.d.slice(0,10))}
+// things only a person can settle after devices worked apart
+function syncIssues(){const seen={},dbl=[];for(const s of DB.sales)for(const i of s.items)if(i.uid&&!i.ret){if(seen[i.uid])dbl.push(i.name);seen[i.uid]=1}
+  const neg=Object.keys(DB.stock).filter(k=>DB.stock[k]<0).map(k=>prod(k.split('|')[1])?.name||'');
+  const paid={};for(const p of DB.pays)if(p.kind==='pay')paid[p.ct]=(paid[p.ct]||0)+p.amt;
+  const over=DB.insts.filter(c=>c.status!=='cancelled'&&(paid[c.id]||0)>sum(c.sch,x=>x.amt)+.005).map(c=>c.no);
+  return [[dbl.length,t('Один товар продан на двух устройствах'),dbl.slice(0,3).join(', '),'sales','bad'],[neg.length,t('Продано больше, чем было на складе'),neg.slice(0,3).join(', '),'stock','bad'],[over.length,t('Клиент заплатил больше долга'),over.slice(0,3).join(', '),'debts','bad']]}
+
+// ===== network =====
+class CloudErr extends Error{constructor(kind,msg){super(msg||kind);this.kind=kind}}
+async function cfetch(path,body,token){let r;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+  try{r=await fetch(CL.url+path,{method:'POST',headers:{apikey:CL.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:ac.signal})}catch(e){throw new CloudErr('offline')}finally{clearTimeout(tm)}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(r.ok)return j;const msg=j?.msg||j?.message||j?.error_description||String(r.status);
+  throw new CloudErr(r.status>=500||r.status===429?'offline':/seed_taken/.test(msg)?'seed':r.status===401||r.status===403||j?.code==='28000'?'auth':'error',msg)}
+function takeSession(j){CL.at=j.access_token;CL.rt=j.refresh_token;CL.exp=Date.now()+(j.expires_in||3600)*1000;CL.email=j.user?.email||CL.email}
+async function refresh(){if(!CL.rt)throw new CloudErr('auth');try{takeSession(await cfetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:CL.rt}))}catch(e){if(e.kind!=='offline'){CL.rt=null;await idbPut({cl:CL});throw new CloudErr('auth')}throw e}await idbPut({cl:CL})}
+async function rpc(fn,args){if(!CL.at||Date.now()>CL.exp-60000)await refresh();
+  try{return await cfetch('/rest/v1/rpc/'+fn,args,CL.at)}catch(e){if(e.kind!=='auth')throw e;await refresh();return cfetch('/rest/v1/rpc/'+fn,args,CL.at)}}
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+
+async function syncOnce(){let changed=false;
+  for(let guard=0;guard<2000;guard++){
+    if(!CL.pend&&DIRTY){const c=collect();CS.wait=c.n;if(c.ops.length){CL.pend={batch:uuid(),ops:c.ops,snap:c.snap};await persist(clState())}else DIRTY=false}
+    const p=CL.pend,res=await rpc('pos_sync',{p_since:CL.since,p_batch:p?.batch||null,p_ops:p?.ops||[],p_seed:CL.seed||null});
+    if(p){for(const k in p.snap){if(p.snap[k]===null){delete BASE[k];DB._del=(DB._del||[]).filter(x=>x!==k)}else BASE[k]=p.snap[k]}CL.pend=null;DIRTY=true}
+    if(res.rows.length){if(mergeRows(res.rows)){changed=true;DIRTY=true}CL.since=res.rows[res.rows.length-1].r}
+    if(p||res.rows.length)await persist(clState());
+    if(!DIRTY&&!res.more)break}
+  CL.last=nowStr();if(CL.seed)CL.seed=null;CS.wait=0;await idbPut({cl:CL});return changed}
+let _syT;
+const syncSoon=(ms=1500)=>{if(!CL||!CL.rt)return;clearTimeout(_syT);_syT=setTimeout(syncNow,ms)};
+async function syncNow(){if(!CL||!CL.rt||CS.busy||CS.joining)return;CS.busy=true;let ch=false,again=false;chip();
+  const run=async()=>{try{ch=await syncOnce();CS.st='ok';CS.err=''}catch(e){CS.st=e.kind==='offline'?'offline':e.kind==='auth'?'auth':'error';CS.err=e.message;if(!e.kind)console.error(e);if(DIRTY)CS.wait=collect(1).n;if(CL?.pend)CS.wait=Math.max(CS.wait,CL.pend.ops.length)}};
+  try{if(navigator.locks)await navigator.locks.request(KEY+'.sync',{ifAvailable:true},async l=>{if(l)await run();else again=true});else await run()}finally{CS.busy=false}
+  if(again)syncSoon(4000);if(ch)softRender();chip()}
+addEventListener('online',()=>syncSoon(300));addEventListener('offline',()=>{if(CL){CS.st='offline';chip()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncSoon(300)});
+setInterval(()=>{if(!document.hidden)syncNow()},15000);
+
+// redraw after changes from other devices, but never under the hands of someone who is typing
+let _soft=false;
+function softRender(){if(S.user&&!DB.users.some(u=>u===S.user&&u.active!==false)){const u=user(S.user.id);S.user=u&&u.active!==false?u:null;if(!S.user){closeAllM();render();return}}
+  const a=document.activeElement,typing=a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&(a.value||a.tagName!=='INPUT');
+  if(MS.length||typing){_soft=true;return}_soft=false;const id=a?.id,y=scrollY;render();scrollTo(0,y);if(id&&a.tagName==='INPUT')document.getElementById(id)?.focus()}
+setInterval(()=>{if(_soft)softRender()},2000);
+const chipTxt=()=>CS.busy&&CS.st!=='offline'?[t('Синхронизация…'),'on']:CS.st==='ok'?[t('Синхронизировано'),'on']:CS.st==='offline'?[t('Нет связи')+(CS.wait?` · ${t('ждут отправки')}: ${CS.wait}`:''),'off']:CS.st==='auth'?[t('Войдите в общую базу'),'off']:[t('Ошибка синхронизации'),'off'];
+const chipHTML=()=>{const [x,c]=chipTxt();return `<span class="dot ${c}"></span>${x}`};
+function chip(){const e=$('#clchip');if(e)e.innerHTML=chipHTML();const s=$('#clst');if(s)s.innerHTML=chipHTML()}
+
+// ===== connecting a device =====
+const realData=()=>['products','customers','sales','stores','partners'].some(k=>DB[k].some(x=>!x.demo));
+A.cloudOpen=()=>openM(()=>`${mhead(t('Общая база'),t('Одна база для всех касс и магазинов'))}<div class="mb">${cloudForm()}</div>`);
+const cloudForm=()=>{const pre=CLOUD.url&&CLOUD.key;return `<p class="mute sm">${t('Введите почту и пароль магазина. Они одни и те же на всех устройствах, а сотрудники дальше входят по своим PIN.')}</p>
+  ${pre?'':`<div class="f"><label>${t('Адрес проекта Supabase')}</label><input id="cl_url" placeholder="https://xxxx.supabase.co" value="${esc(CL?.url||'')}"></div><div class="f"><label>${t('Публичный ключ (publishable / anon)')}</label><input id="cl_key" value="${esc(CL?.key||'')}"></div>`}
+  <div class="f"><label>${t('Почта магазина')}</label><input id="cl_mail" type="email" autocomplete="username" value="${esc(CL?.email||'')}"></div><div class="f"><label>${t('Пароль')}</label><input id="cl_pass" type="password" autocomplete="current-password"></div>
+  <div id="cl_msg"></div><button class="btn p big" data-a="cloudGo" style="width:100%">${t('Подключить')}</button>`};
+A.cloudGo=async(_,el)=>{const say=(m,c='alert')=>{const x=$('#cl_msg');if(x)x.innerHTML=m?`<div class="${c}">${esc(m)}</div>`:''};if(CS.joining)return;
+  const url=(CLOUD.url||$('#cl_url').value.trim()).replace(/\/+$/,''),key=CLOUD.key||$('#cl_key').value.trim(),email=$('#cl_mail').value.trim(),password=$('#cl_pass').value;
+  if(!/^https?:\/\//.test(url)||!key||!email||!password)return say(t('Заполните все поля'));
+  if(!IDBH)return say(t('Этот браузер не даёт хранить базу. Откройте программу в Chrome.'));
+  const same=CL&&CL.dev&&CL.url===url&&CL.email===email,prev=CL;CS.joining=true;el.disabled=true;say(t('Подключаюсь…'),'info');
+  try{CL=same?{...CL}:{url,key,email,since:0};takeSession(await cfetch('/auth/v1/token?grant_type=password',{email,password}));
+    if(same){await idbPut({cl:CL});CS.joining=false;closeAllM();render();syncNow();return}
+    const j=await rpc('pos_join',{p_name:navigator.userAgent.replace(/^.*?\(([^)]*)\).*$/,'$1')});CL.dev=j.device;
+    if(j.count>0&&realData()){const cl=CL;CL=prev;CS.joining=false;el.disabled=false;say('');
+      return ask(t('В общей базе уже есть данные. На этом устройстве они заменят местные записи. Копия местных записей сохранится, её можно будет скачать в настройках.'),()=>joinDevice(cl,true),{ok:t('Заменить и подключить'),danger:true})}
+    await joinDevice(CL,j.count>0)}
+  catch(e){CL=prev;CS.joining=false;el.disabled=false;say(e.kind==='offline'?t('Нет связи с базой. Проверьте интернет. Внутри окна Claude общая база не работает, откройте сайт программы.'):/invalid login/i.test(e.message)?t('Неверная почта или пароль'):/not confirmed/i.test(e.message)?t('Сначала подтвердите почту по ссылке из письма'):e.message)}};
+// download=true: the base comes from the server; false: this device uploads its base as the first one
+async function joinDevice(cl,download){const oldDB=DB,oldCL=CL,oldBase=BASE,wasUser=S.user;CS.joining=true;CS.busy=true;CL=cl;BASE={};DIRTY=!download;
+  try{DB._del=[];
+    if(download){const backup=JSON.stringify(oldDB);DB={...baseDB(),settings:{...baseDB().settings},dev:cl.dev};
+      for(let more=true;more;){const r=await rpc('pos_sync',{p_since:CL.since,p_batch:null,p_ops:[]});mergeRows(r.rows);if(r.rows.length)CL.since=r.rows[r.rows.length-1].r;more=r.more}
+      if(!DB.users.length)throw new CloudErr('error',t('Общая база ещё загружается с первого устройства. Попробуйте через минуту.'));
+      migrate();CL.last=nowStr();await persist({...clState(),backup});S.user=null;S.cart=[];S.cartCust=null;sessSave()}
+    else{DB.dev=cl.dev;CL.seed=cl.dev;await persist(clState())}
+    CS.st='ok'}
+  catch(e){DB=oldDB;CL=oldCL;BASE=oldBase;S.user=wasUser;_si=null;toast(e.kind==='offline'?t('Связь прервалась, ничего не изменилось. Попробуйте ещё раз.'):e.message,'bad');CS.joining=CS.busy=false;return}
+  CS.joining=CS.busy=false;closeAllM();if(S.user)render();else{LUSER=null;render()}toast(t('Общая база подключена'),'ok');syncNow()}
+A.cloudSync=()=>syncNow();
+A.cloudOff=()=>ask((CS.wait||CL?.pend?`<div class="alert">${t('Не всё отправлено в общую базу. Сначала дождитесь синхронизации, иначе эти записи останутся только здесь.')}</div>`:'')+t('Отключить это устройство от общей базы? Данные останутся на устройстве, но больше не будут обновляться.'),async()=>{CL=null;BASE={};DB._del=[];CS.st='off';await persist(clState());render()},{danger:true,ok:t('Отключить')});
+A.cloudBackup=async()=>{const b=await idbGet('backup');if(b)download(`backup-${today()}.json`,b,'application/json')};
+const cloudBody=()=>`<div class="card" style="max-width:560px"><h3>${t('Общая база')}</h3>${!CL?cloudForm():CS.st==='auth'?`<div class="wbox">${t('Нужно снова ввести пароль магазина. Программа работает, но записи пока не отправляются.')}</div>${cloudForm()}`:
+  `<div class="chipbtn" id="clst" style="display:inline-flex">${chipHTML()}</div>${CS.st==='error'?`<div class="alert">${esc(CS.err)}</div>`:''}<dl class="kv" style="margin-top:12px"><dt>${t('Почта магазина')}</dt><dd>${esc(CL.email)}</dd><dt>${t('Это устройство')}</dt><dd>№${CL.dev}</dd><dt>${t('Последняя синхронизация')}</dt><dd>${fdt(CL.last||'')||'—'}</dd></dl>
+  <p class="mute sm">${t('Без интернета программа работает как обычно. Когда связь появится, всё отправится само.')}</p><div class="row"><button class="btn p" data-a="cloudSync">${t('Синхронизировать сейчас')}</button><button class="btn" data-a="cloudBackup">${t('Скачать прежние местные данные')}</button><button class="btn d" data-a="cloudOff">${t('Отключить')}</button></div>`}</div>`;
+
 // ===== boot =====
 try{const th=localStorage.getItem('elpos.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 document.documentElement.lang=LANG;
-load();sessLoad();
-if(S.user)route();else render();
+(async()=>{await load();await cloudLoad();if(!CL&&!DB.settings.demoSeen&&isBlank())demoAdd();sessLoad();
+if(S.user)route();else render();syncSoon(200)})();
+// the site itself opens without internet
+if('serviceWorker' in navigator&&/^http/.test(location.protocol)&&window.top===window.self){const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m);navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 </script>
 </body>
