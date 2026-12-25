@@ -11,12 +11,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
+--bg:#eef1f7;--panel:#ffffff;--panel2:#f5f7fb;
+--ink:#0b1630;--mute:#5b6683;--line:#dde3ee;
+--navy:#0b1f4b;--navy2:#14306e;--mag:#e0115f;--mag2:#fde7ef;
+--ok:#0d7a4f;--okbg:#e3f6ec;--warn:#a35d00;--warnbg:#fff2dc;
+--bad:#c4142c;--badbg:#fde6e9;--info:#1f56c9;--infobg:#e6eeff;
+--r:12px;--sh:0 1px 2px rgba(11,31,75,.06),0 4px 16px rgba(11,31,75,.06)}@supports(color:light-dark(#fff,#000)){:root{color-scheme:light dark;
 --bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#ffffff,#0f1d40);--panel2:light-dark(#f5f7fb,#13234b);
 --ink:light-dark(#0b1630,#e8ecf6);--mute:light-dark(#5b6683,#97a3c2);--line:light-dark(#dde3ee,#22345f);
 --navy:#0b1f4b;--navy2:#14306e;--mag:#e0115f;--mag2:light-dark(#fde7ef,#3a1030);
 --ok:light-dark(#0d7a4f,#4fd39a);--okbg:light-dark(#e3f6ec,#0f3326);--warn:light-dark(#a35d00,#ffb547);--warnbg:light-dark(#fff2dc,#3a2a0c);
 --bad:light-dark(#c4142c,#ff6b7d);--badbg:light-dark(#fde6e9,#3d1219);--info:light-dark(#1f56c9,#8fb4ff);--infobg:light-dark(#e6eeff,#16295a);
---r:12px;--sh:0 1px 2px rgba(11,31,75,.06),0 4px 16px rgba(11,31,75,.06)}
+--r:12px;--sh:0 1px 2px rgba(11,31,75,.06),0 4px 16px rgba(11,31,75,.06)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -156,7 +162,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mb{padding:18px 20px}
 .mf{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .x{border:0;background:var(--panel2);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
-#toasts{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;flex-direction:column;gap:8px}
+#toasts{pointer-events:none;position:fixed;right:16px;bottom:16px;z-index:200;display:flex;flex-direction:column;gap:8px}
 .toast{background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--sh);max-width:360px;font-weight:500}
 .toast.bad{background:var(--bad)}.toast.ok{background:#0d7a4f}
 .paytabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
@@ -283,6 +289,8 @@ body.simple .tile b{font-size:17px}
 @media print{#upd{display:none}}
 /* phone: the PIN pad fits on the first screen */
 @media(max-width:760px){.login .art{padding:18px 20px;min-height:0}.login .art h1,.login .art p,.login .art .dev,.login .art>.sm{display:none}.login .frm{justify-content:flex-start;padding-top:22px}}
+/* phone: messages above the bottom menu */
+@media(max-width:900px){#toasts{bottom:calc(84px + env(safe-area-inset-bottom));right:12px}}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -725,7 +733,9 @@ const UZ={
 "Приложение":"Ilova",
 "Иконка на телефоне или компьютере, отдельное окно и запуск без интернета.":"Telefon yoki kompyuterda belgi, alohida oyna va internetsiz ishga tushish.",
 "Вышла новая версия программы":"Dasturning yangi versiyasi chiqdi",
-"Обновить":"Yangilash"
+"Обновить":"Yangilash",
+"Файл сохранён":"Fayl saqlandi",
+"Файл не сохранён":"Fayl saqlanmadi"
 };
 
 // ===== utils =====
@@ -923,14 +933,15 @@ const mhead=(title,sub)=>`<div class="mh"><div><h2>${title}</h2>${sub?`<div clas
 function toast(msg,type=''){const box=$('#toasts');while(box.children.length>=3)box.firstChild.remove();const d=document.createElement('div');d.className='toast '+type;d.textContent=msg;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3200)}
 let _ask=null;
 function ask(msg,yes,{ok=t('Да'),danger=false}={}){_ask=yes;openM(()=>`${mhead(t('Подтверждение'))}<div class="mb">${msg}</div><div class="mf"><button class="btn" data-a="closeM">${t('Отмена')}</button><button class="btn ${danger?'m':'p'}" data-a="askYes">${ok}</button></div>`)}
-function printDoc(html){$('#print').innerHTML=html;let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}try{window.print()}catch(e){}if(framed)toast(t('Внутри окна Claude печать не работает — откройте файл index.html в браузере'),'bad')}
+function printDoc(html){$('#print').innerHTML=html;let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}try{NATIVE?.print?NATIVE.print():window.print()}catch(e){}if(framed)toast(t('Внутри окна Claude печать не работает — откройте файл index.html в браузере'),'bad')}
 function download(name,text,mime='text/csv'){
+  if(NATIVE?.save){NATIVE.save(name,mime,(mime==='text/csv'?'\ufeff':'')+text);return}
   try{const b=new Blob(['﻿'+text],{type:mime+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
   S._dl={name,text};
   openM(()=>`${mhead(t('Экспорт'),esc(name))}<div class="mb"><p class="mute sm">${t('Если файл не скачался (например, внутри просмотра Claude), скопируйте данные и вставьте в Excel.')}</p><textarea readonly style="min-height:220px;font:12px ui-monospace,monospace">${esc(text.slice(0,200000))}</textarea></div><div class="mf"><button class="btn" data-a="copyDl">${ic('copy')}${t('Копировать')}</button><button class="btn p" data-a="closeM">${t('Готово')}</button></div>`,'w');
 }
 function csv(rows){return rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\n')}
-async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t('Скопировано'),'ok')}catch(e){toast(t('Не удалось скопировать'),'bad')}}
+async function copyText(s){try{NATIVE?.copy?NATIVE.copy(s):await navigator.clipboard.writeText(s);toast(t('Скопировано'),'ok')}catch(e){toast(t('Не удалось скопировать'),'bad')}}
 const opt=(v,l,sel)=>`<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(l)}</option>`;
 const tabs=(key,list)=>{const cur=S.tab[key]||list[0][0];return `<div class="tabs" role="tablist">${list.map(([k,l,c])=>`<button role="tab" class="${k===cur?'on':''}" data-a="tab" data-k="${key}" data-id="${k}">${l}${c?` <span class="tag mg">${c}</span>`:''}</button>`).join('')}</div>`};
 const curTab=(key,def)=>S.tab[key]||def;
@@ -2129,10 +2140,18 @@ const cloudBody=()=>`<div class="card" style="max-width:560px"><h3>${t('Обща
   `<div class="chipbtn" id="clst" style="display:inline-flex">${chipHTML()}</div>${CS.st==='error'?`<div class="alert">${esc(CS.err)}</div>`:''}<dl class="kv" style="margin-top:12px"><dt>${t('Почта магазина')}</dt><dd>${esc(CL.email)}</dd><dt>${t('Это устройство')}</dt><dd>№${CL.dev}</dd><dt>${t('Последняя синхронизация')}</dt><dd>${fdt(CL.last||'')||'—'}</dd></dl>
   <p class="mute sm">${t('Без интернета программа работает как обычно. Когда связь появится, всё отправится само.')}</p><div class="row"><button class="btn p" data-a="cloudSync">${t('Синхронизировать сейчас')}</button><button class="btn" data-a="cloudBackup">${t('Скачать прежние местные данные')}</button><button class="btn d" data-a="cloudOff">${t('Отключить')}</button></div>`}</div>`;
 
+// ===== the program installed as an Android or Windows app (android/, windows/): what the shell does instead of a browser =====
+const NATIVE=window.AktivApp||null; // print(), save(name,mime,text), copy(text), ready(), kind()
+// Android "back": close a window, then go to the main page, then leave the app
+window.appBack=()=>{if(!DB)return false;if(MS.length){closeM();return true}if(S.user&&S.page!=='dashboard'){location.hash='dashboard';return true}return false};
+window.appPause=()=>{if(_saveT)persist()};
+window.appSaved=ok=>toast(ok?t('Файл сохранён'):t('Файл не сохранён'),ok?'ok':'bad');
+window.appUpdated=()=>newVersion();
+
 // ===== the site as an app: install button, steps for browsers without one, "new version" bar =====
 let INST=null; // install prompt kept from Chrome / Edge / Android
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const canInstall=()=>/^http/.test(location.protocol)&&window.top===window.self&&!isApp();
+const canInstall=()=>!NATIVE&&/^http/.test(location.protocol)&&window.top===window.self&&!isApp();
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e});
 addEventListener('appinstalled',()=>{INST=null;toast(t('Приложение установлено'),'ok');if(!MS.length)softRender()});
@@ -2147,7 +2166,7 @@ const installCard=()=>canInstall()?`<div class="card" style="margin-bottom:14px"
 function newVersion(){if(!S.user&&!MS.length&&!PIN){location.reload();return}if($('#upd'))return;
   const d=document.createElement('div');d.id='upd';d.innerHTML=`<span>${t('Вышла новая версия программы')}</span><button class="btn m s" data-a="reloadApp">${t('Обновить')}</button>`;document.body.append(d)}
 A.reloadApp=async()=>{if(_saveT)await persist();location.reload()};
-if('serviceWorker' in navigator&&/^http/.test(location.protocol)&&window.top===window.self){
+if(!NATIVE&&'serviceWorker' in navigator&&/^http/.test(location.protocol)&&window.top===window.self){
   const head=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};head('manifest','manifest.webmanifest');head('apple-touch-icon','icon-180.png');head('icon','icon-192.png');
   const had=!!navigator.serviceWorker.controller;let told=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!told){told=true;newVersion()}});
@@ -2157,7 +2176,7 @@ if('serviceWorker' in navigator&&/^http/.test(location.protocol)&&window.top===w
 try{const th=localStorage.getItem('elpos.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 document.documentElement.lang=LANG;
 (async()=>{await load();await cloudLoad();if(!CL&&!DB.settings.demoSeen&&isBlank())demoAdd();sessLoad();
-if(S.user)route();else render();syncSoon(200)})();
+if(S.user)route();else render();syncSoon(200);NATIVE?.ready?.()})();
 
 </script>
 </body>
