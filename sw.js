@@ -1,12 +1,18 @@
 // Aktiv Savdo: keeps the last version of the page so it opens without internet. The database requests are never cached.
-const C='aktivsavdo-v1';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+// build.py puts the version here, so every release is noticed by installed apps.
+const V='5d92e22365c3',C='aktivsavdo-'+V,FONTS='aktivsavdo-fonts';
+const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const CSS='https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap';
+async function fonts(){const c=await caches.open(FONTS);if(await c.match(CSS))return;const r=await fetch(CSS);if(!r.ok)return;const txt=await r.clone().text();
+  await c.addAll([...new Set(txt.match(/https:\/\/fonts\.gstatic\.com\/[^)]+/g)||[])]);await c.put(CSS,r)}
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('aktivsavdo-')&&k!==C&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));fonts().catch(()=>{})});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
-  const own=u.origin===location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(!own&&!font)return;
-  const key=r.mode==='navigate'?'./':r;
-  const net=()=>fetch(r).then(x=>{if(x.ok||x.type==='opaque'){const y=x.clone();e.waitUntil(caches.open(C).then(c=>c.put(key,y)))}return x});
-  if(font){e.respondWith(caches.match(key).then(x=>x||net()));return}
+  if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.match(u.href).then(x=>x||fetch(r)));return}
+  if(u.origin!==location.origin)return;
+  const nav=r.mode==='navigate';if(nav&&u.pathname!==new URL('./',location).pathname&&!u.pathname.endsWith('/index.html'))return;
+  const key=nav?'./':r,cached=()=>caches.open(C).then(c=>c.match(key,{ignoreSearch:nav}));
+  if(!nav){e.respondWith(cached().then(x=>x||fetch(r)));return}
   // slow connection: do not make the cashier wait longer than 4 seconds
-  e.respondWith(new Promise((ok,no)=>{let done=false;const old=()=>caches.match(key).then(x=>{if(x&&!done){done=true;ok(x)}return x});const tm=setTimeout(old,4000);
-    net().then(x=>{clearTimeout(tm);if(!done){done=true;ok(x)}},er=>{clearTimeout(tm);old().then(x=>{if(!x&&!done)no(er)})})}))});
+  e.respondWith(new Promise((ok,no)=>{const tm=setTimeout(()=>cached().then(x=>x&&ok(x)),4000);
+    fetch(u.href,{cache:'no-cache'}).then(x=>{clearTimeout(tm);if(x.ok){const y=x.clone();e.waitUntil(caches.open(C).then(c=>c.put('./',y)));ok(x)}else cached().then(o=>ok(o||x))},er=>{clearTimeout(tm);cached().then(x=>x?ok(x):no(er))})}))});

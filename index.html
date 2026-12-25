@@ -6,6 +6,7 @@
 <title>Aktiv Savdo Beta</title>
 <meta name="claude:search" content="Кассовая система (POS) для сети магазинов электроники с продажами в рассрочку до 18 месяцев. Вход по PIN, касса с IMEI и гарантией, база клиентов, долги и график платежей, склад с приходом и перемещениями, отчёты. Тёмно-синий интерфейс с малиновыми акцентами, русский и узбекский язык.">
 <meta name="theme-color" content="#14306e">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aktiv Savdo">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -276,6 +277,12 @@ body.simple .tile b{font-size:17px}
 .plan.on{background:var(--navy);border-color:var(--navy);color:#fff}.plan.on span{color:#b8c4e6}
 .other{margin-top:8px;font-size:13.5px}.other input{width:76px;min-height:38px}.bigin{font-size:22px;font-weight:700}
 .ln0{border:0;border-top:1px solid var(--line);margin:8px 0}.co2 .tot.big{font-size:20px}
+
+.steps{margin:0;padding-left:22px;display:grid;gap:10px}
+#upd{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);padding:10px 10px 10px 16px;border-radius:12px;background:#0b1f4b;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+@media print{#upd{display:none}}
+/* phone: the PIN pad fits on the first screen */
+@media(max-width:760px){.login .art{padding:18px 20px;min-height:0}.login .art h1,.login .art p,.login .art .dev,.login .art>.sm{display:none}.login .frm{justify-content:flex-start;padding-top:22px}}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -702,7 +709,23 @@ const UZ={
 "Сначала отключите устройство: Настройки → Общая база":"Avval qurilmani uzing: Sozlamalar → Umumiy baza",
 "Подключить к общей базе":"Umumiy bazaga ulash",
 "Работает и без интернета · общая база":"Internetsiz ham ishlaydi · umumiy baza",
-"Уже продан или перемещён с другого устройства: {n}":"Boshqa qurilmadan sotilgan yoki ko‘chirilgan: {n}"
+"Уже продан или перемещён с другого устройства: {n}":"Boshqa qurilmadan sotilgan yoki ko‘chirilgan: {n}",
+"Приложение установлено":"Ilova o‘rnatildi",
+"Откройте эту страницу в Safari.":"Bu sahifani Safari’da oching.",
+"Нажмите «Поделиться» (квадрат со стрелкой вверх).":"«Ulashish» tugmasini bosing (yuqoriga strelkali kvadrat).",
+"Выберите «На экран „Домой“» и нажмите «Добавить».":"«Bosh ekranga» bandini tanlang va «Qo‘shish»ni bosing.",
+"Откройте приложение с новой иконки и подключите его к общей базе: у приложения на iPhone своя память.":"Ilovani yangi belgidan oching va umumiy bazaga ulang: iPhone’da ilovaning xotirasi alohida.",
+"Откройте эту страницу в Chrome.":"Bu sahifani Chrome’da oching.",
+"Нажмите меню ⋮ справа вверху.":"Yuqori o‘ngdagi ⋮ menyusini bosing.",
+"Выберите «Установить приложение» или «Добавить на главный экран».":"«Ilovani o‘rnatish» yoki «Bosh ekranga qo‘shish»ni tanlang.",
+"Откройте эту страницу в Chrome или Edge.":"Bu sahifani Chrome yoki Edge’da oching.",
+"Нажмите значок установки справа в адресной строке или меню ⋮.":"Manzil qatorining o‘ng tomonidagi o‘rnatish belgisini yoki ⋮ menyusini bosing.",
+"Выберите «Установить».":"«O‘rnatish»ni tanlang.",
+"Установить приложение":"Ilovani o‘rnatish",
+"Приложение":"Ilova",
+"Иконка на телефоне или компьютере, отдельное окно и запуск без интернета.":"Telefon yoki kompyuterda belgi, alohida oyna va internetsiz ishga tushish.",
+"Вышла новая версия программы":"Dasturning yangi versiyasi chiqdi",
+"Обновить":"Yangilash"
 };
 
 // ===== utils =====
@@ -1082,6 +1105,7 @@ function loginHTML(){const us=DB.users.filter(u=>u.active!==false);if(!LUSER)LUS
   <div class="pins">${[0,1,2,3].map(i=>`<i class="${i<PIN.length?'f':''}"></i>`).join('')}</div>
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="pin" data-id="${n}">${n}</button>`).join('')}<button data-a="lang" style="font-size:15px">${LANG==='ru'?'UZ':'RU'}</button><button data-a="pin" data-id="0">0</button><button data-a="pinDel" aria-label="⌫">⌫</button></div>
   ${CL&&CS.st!=='auth'?'':`<button class="btn" data-a="cloudOpen" style="margin-top:16px;width:100%">${t('Подключить к общей базе')}</button>`}
+  ${installBtn('margin-top:8px;width:100%')}
 </div></div>`}
 function loginArt(){return `<svg class="dev" viewBox="0 0 400 300" fill="none" aria-hidden="true">
  <rect x="150" y="20" width="110" height="210" rx="18" fill="#14306e" stroke="#4d6bb8" stroke-width="3"/><rect x="160" y="40" width="90" height="160" rx="6" fill="#0b1f4b"/>
@@ -1824,7 +1848,7 @@ PAGES.settings=()=>{const tb=curTab('set','co');const st=DB.settings;let body=''
   else if(tb==='cat')body=`<div class="g2"><div class="card"><h3>${t('Категории')}</h3>${DB.cats.map(c=>`<div class="row sb note"><span>${esc(t(c.name))}</span><span class="mute sm">${DB.products.filter(p=>p.cat===c.id).length}</span></div>`).join('')}<div class="row" style="margin-top:10px"><input id="newCat" placeholder="${t('Новая категория')}" class="grow" style="width:auto"><button class="btn" data-a="catAdd">${ic('plus')}</button></div></div>
    <div class="card"><h3>${t('Бренды')}</h3><div class="chips">${DB.brands.map(b=>`<span class="tag">${esc(b.name)}</span>`).join('')}</div><div class="row" style="margin-top:10px"><input id="newBrand" placeholder="${t('Новый бренд')}" class="grow" style="width:auto"><button class="btn" data-a="brandAdd">${ic('plus')}</button></div></div></div>`;
   else if(tb==='cloud')body=cloudBody();
-  else body=`<div class="g2"><div class="card"><h3>${t('Резервная копия')}</h3><p class="mute sm">${t('Все данные хранятся на этом устройстве. Регулярно сохраняйте копию.')}</p><div class="row"><button class="btn p" data-a="backup">${ic('dl')}${t('Сохранить копию (JSON)')}</button><label class="btn" style="margin:0;color:var(--ink);font-size:15px">${t('Восстановить из файла')}<input type="file" accept=".json,application/json" data-c="restore" hidden></label></div>
+  else body=`${installCard()}<div class="g2"><div class="card"><h3>${t('Резервная копия')}</h3><p class="mute sm">${t('Все данные хранятся на этом устройстве. Регулярно сохраняйте копию.')}</p><div class="row"><button class="btn p" data-a="backup">${ic('dl')}${t('Сохранить копию (JSON)')}</button><label class="btn" style="margin:0;color:var(--ink);font-size:15px">${t('Восстановить из файла')}<input type="file" accept=".json,application/json" data-c="restore" hidden></label></div>
    <p class="sm mute" style="margin-top:10px">${t('Размер базы')}: ${(JSON.stringify(DB).length/1024).toFixed(0)} KB · ${DB.sales.length} ${t('продаж')} · ${DB.insts.length} ${t('договоров')}</p></div>
    <div class="card"><h3>${t('Тестовые данные')}</h3><p class="mute sm">${t('Магазины, товары, клиенты, партнёры и продажи с пометкой (test), чтобы попробовать программу.')}</p>${hasDemo()?`<button class="btn d" data-a="demoDel">${t('Удалить тестовые данные')}</button>`:`<button class="btn p" data-a="demoAdd">${t('Добавить тестовые данные')}</button>`}</div>
    <div class="card"><h3>${t('Начать заново')}</h3><p class="mute sm">${t('Удалит все данные. Перед этим сделайте резервную копию.')}</p><div class="row"><button class="btn d" data-a="resetEmpty">${t('Очистить всё (чистая база)')}</button></div></div></div>`;
@@ -2105,13 +2129,35 @@ const cloudBody=()=>`<div class="card" style="max-width:560px"><h3>${t('Обща
   `<div class="chipbtn" id="clst" style="display:inline-flex">${chipHTML()}</div>${CS.st==='error'?`<div class="alert">${esc(CS.err)}</div>`:''}<dl class="kv" style="margin-top:12px"><dt>${t('Почта магазина')}</dt><dd>${esc(CL.email)}</dd><dt>${t('Это устройство')}</dt><dd>№${CL.dev}</dd><dt>${t('Последняя синхронизация')}</dt><dd>${fdt(CL.last||'')||'—'}</dd></dl>
   <p class="mute sm">${t('Без интернета программа работает как обычно. Когда связь появится, всё отправится само.')}</p><div class="row"><button class="btn p" data-a="cloudSync">${t('Синхронизировать сейчас')}</button><button class="btn" data-a="cloudBackup">${t('Скачать прежние местные данные')}</button><button class="btn d" data-a="cloudOff">${t('Отключить')}</button></div>`}</div>`;
 
+// ===== the site as an app: install button, steps for browsers without one, "new version" bar =====
+let INST=null; // install prompt kept from Chrome / Edge / Android
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const canInstall=()=>/^http/.test(location.protocol)&&window.top===window.self&&!isApp();
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e});
+addEventListener('appinstalled',()=>{INST=null;toast(t('Приложение установлено'),'ok');if(!MS.length)softRender()});
+const installSteps=()=>isIOS()?[t('Откройте эту страницу в Safari.'),t('Нажмите «Поделиться» (квадрат со стрелкой вверх).'),t('Выберите «На экран „Домой“» и нажмите «Добавить».'),t('Откройте приложение с новой иконки и подключите его к общей базе: у приложения на iPhone своя память.')]
+  :/Android/.test(navigator.userAgent)?[t('Откройте эту страницу в Chrome.'),t('Нажмите меню ⋮ справа вверху.'),t('Выберите «Установить приложение» или «Добавить на главный экран».')]
+  :[t('Откройте эту страницу в Chrome или Edge.'),t('Нажмите значок установки справа в адресной строке или меню ⋮.'),t('Выберите «Установить».')];
+A.install=async()=>{if(INST){const p=INST;INST=null;await p.prompt();return}
+  openM(()=>`${mhead(t('Установить приложение'))}<div class="mb"><ol class="steps">${installSteps().map(x=>`<li>${x}</li>`).join('')}</ol></div>`)};
+const installBtn=(style='')=>canInstall()?`<button class="btn" data-a="install" style="${style}">${t('Установить приложение')}</button>`:'';
+const installCard=()=>canInstall()?`<div class="card" style="margin-bottom:14px"><h3>${t('Приложение')}</h3><p class="mute sm">${t('Иконка на телефоне или компьютере, отдельное окно и запуск без интернета.')}</p>${installBtn()}</div>`:'';
+// a new version is already downloaded; reload only when nobody is in the middle of a sale
+function newVersion(){if(!S.user&&!MS.length&&!PIN){location.reload();return}if($('#upd'))return;
+  const d=document.createElement('div');d.id='upd';d.innerHTML=`<span>${t('Вышла новая версия программы')}</span><button class="btn m s" data-a="reloadApp">${t('Обновить')}</button>`;document.body.append(d)}
+A.reloadApp=async()=>{if(_saveT)await persist();location.reload()};
+if('serviceWorker' in navigator&&/^http/.test(location.protocol)&&window.top===window.self){
+  const head=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};head('manifest','manifest.webmanifest');head('apple-touch-icon','icon-180.png');head('icon','icon-192.png');
+  const had=!!navigator.serviceWorker.controller;let told=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!told){told=true;newVersion()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const up=()=>r.update().catch(()=>{});setInterval(up,3600e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()})}).catch(()=>{})}
+
 // ===== boot =====
 try{const th=localStorage.getItem('elpos.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 document.documentElement.lang=LANG;
 (async()=>{await load();await cloudLoad();if(!CL&&!DB.settings.demoSeen&&isBlank())demoAdd();sessLoad();
 if(S.user)route();else render();syncSoon(200)})();
-// the site itself opens without internet
-if('serviceWorker' in navigator&&/^http/.test(location.protocol)&&window.top===window.self){const m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.append(m);navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 </script>
 </body>

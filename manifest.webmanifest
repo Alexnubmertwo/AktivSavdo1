@@ -1,1 +1,26 @@
-{"name":"Aktiv Savdo","short_name":"Aktiv Savdo","start_url":"./","display":"standalone","background_color":"#eef1f7","theme_color":"#14306e","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23e0115f'/%3E%3Ctext x='96' y='134' font-family='Arial' font-size='112' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}
+{
+  "id": "./",
+  "name": "Aktiv Savdo",
+  "short_name": "Aktiv Savdo",
+  "description": "Касса, рассрочка, кредит и склад для магазинов",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14306e",
+  "theme_color": "#14306e",
+  "categories": ["business", "finance"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Касса", "url": "./#pos", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Клиенты", "url": "./#clients", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ],
+  "screenshots": [
+    {"src": "screen-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Главная"},
+    {"src": "screen-phone.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Главная на телефоне"}
+  ]
+}
