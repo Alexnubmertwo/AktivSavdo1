@@ -292,6 +292,12 @@ body.simple .tile b{font-size:17px}
 /* phone: messages above the bottom menu */
 @media(max-width:900px){#toasts{bottom:calc(84px + env(safe-area-inset-bottom));right:12px}}
 
+.showbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 22px;background:#ffb547;color:#2b1a00;font-weight:600;font-size:14px}
+.login:has(.showbar) .art{padding-top:92px}
+.showbar .btn{flex:none;background:#fff;color:#2b1a00;border-color:transparent}
+.login .showbar{position:fixed;left:0;right:0;top:0;z-index:5}
+@media(max-width:900px){.showbar{padding:8px 12px}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -735,7 +741,15 @@ const UZ={
 "Вышла новая версия программы":"Dasturning yangi versiyasi chiqdi",
 "Обновить":"Yangilash",
 "Файл сохранён":"Fayl saqlandi",
-"Файл не сохранён":"Fayl saqlanmadi"
+"Файл не сохранён":"Fayl saqlanmadi",
+"Показать клиенту на примере":"Mijozga namuna ko‘rsatish",
+"Показ на примере. Ваши записи не меняются.":"Namuna ko‘rsatilmoqda. Yozuvlaringiz o‘zgarmaydi.",
+"PIN у всех: 1111":"PIN hammada: 1111",
+"Завершить показ":"Ko‘rsatishni tugatish",
+"Этот браузер не даёт открыть показ":"Bu brauzer namunani ochishga ruxsat bermaydi",
+"Во время показа общая база не используется.":"Namuna vaqtida umumiy baza ishlatilmaydi.",
+"Показ клиенту":"Mijozga ko‘rsatish",
+"Откроется отдельный магазин с разными товарами, продажами и рассрочкой. Ваши записи и общая база не меняются.":"Turli tovarlar, savdolar va nasiya bilan alohida do‘kon ochiladi. Yozuvlaringiz va umumiy baza o‘zgarmaydi."
 };
 
 // ===== utils =====
@@ -805,7 +819,8 @@ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12
 const ic=(n,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="${c}">${IC[n]||''}</svg>`;
 
 // ===== storage =====
-const KEY='aktivsavdo.beta', DBVER=7;
+const SHOWKEY='aktivsavdo.show';let SHOW='';try{SHOW=sessionStorage.getItem(SHOWKEY)||''}catch(e){} // showing to a client: a separate base
+const KEY='aktivsavdo.beta'+(SHOW?'.show':''), SESS='elpos.sess'+(SHOW?'.show':''), DBVER=7;
 let DB=null, MEMONLY=false;
 const defSid=()=>(DB.stores.find(x=>x.type==='warehouse')||DB.stores[0])?.id||'';
 function migrate(){ // version-based, never drops data
@@ -912,8 +927,8 @@ const allStores=()=>S.user&&(S.user.role==='owner'||S.user.role==='manager');
 
 // ===== session =====
 const S={user:null,sid:null,page:'dashboard',cart:[],cartCust:null,cartDisc:0,tradeIn:null,posCat:'all',posQ:'',tab:{},flt:{}};
-function sessSave(){try{localStorage.setItem('elpos.sess',JSON.stringify({u:S.user?.id,sid:S.sid}))}catch(e){}}
-function sessLoad(){try{const s=JSON.parse(localStorage.getItem('elpos.sess')||'null');if(s&&s.u){const u=user(s.u);if(u&&u.active!==false){S.user=u;S.sid=s.sid||u.sid}}}catch(e){}}
+function sessSave(){try{localStorage.setItem(SESS,JSON.stringify({u:S.user?.id,sid:S.sid}))}catch(e){}}
+function sessLoad(){try{const s=JSON.parse(localStorage.getItem(SESS)||'null');if(s&&s.u){const u=user(s.u);if(u&&u.active!==false){S.user=u;S.sid=s.sid||u.sid}}}catch(e){}}
 const curStore=()=>S.sid; // 'all' or id
 const inScope=sid=>S.sid==='all'||sid===S.sid;
 // net cash that came into a store on a given day: sales + instalment and partner payments - expenses - refunds
@@ -1071,7 +1086,7 @@ function render(){
      const main=MAIN_SIMPLE[S.user.role]||[];const a=nav.filter(n=>main.includes(n[0])),b=nav.filter(n=>!main.includes(n[0]));
      return `<nav class="nav">${a.map(link).join('')}${b.length?`<details class="more" ${b.some(n=>n[0]===S.page)?'open':''}><summary>${t('Ещё')} (${b.length})</summary>${b.map(link).join('')}</details>`:''}</nav>`})()}
    <div class="foot">${MEMONLY?t('Данные не сохраняются в этом браузере'):CL?t('Работает и без интернета · общая база'):t('Работает без интернета · данные на этом устройстве')}</div></aside>
-  <main><header class="top"><div class="ttl">${title}</div>
+  <main>${showBar()}<header class="top"><div class="ttl">${title}</div>
    <div class="srch">${ic('search')}<input id="gs" placeholder="${t('Поиск: клиент, телефон, IMEI, договор…')}" data-i="gsearch" autocomplete="off"><div class="dd" id="gsd" hidden></div></div>
    <select data-c="setStore" aria-label="${t('Магазин')}">${stores.map(([v,l])=>opt(v,l,S.sid)).join('')}</select>
    ${CL?`<button class="chipbtn" id="clchip" data-a="cloudSync" title="${t('Синхронизировать сейчас')}">${chipHTML()}</button>`:''}
@@ -1115,8 +1130,10 @@ function loginHTML(){const us=DB.users.filter(u=>u.active!==false);if(!LUSER)LUS
   <div class="users">${us.map(u=>`<button class="utile ${u.id===LUSER?'on':''}" data-a="luser" data-id="${u.id}"><b>${esc(u.name)}</b><span>${t(ROLE_NAME[u.role])} · ${u.sid==='all'?t('Все магазины'):esc(storeName(u.sid))}</span></button>`).join('')}</div>
   <div class="pins">${[0,1,2,3].map(i=>`<i class="${i<PIN.length?'f':''}"></i>`).join('')}</div>
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="pin" data-id="${n}">${n}</button>`).join('')}<button data-a="lang" style="font-size:15px">${LANG==='ru'?'UZ':'RU'}</button><button data-a="pin" data-id="0">0</button><button data-a="pinDel" aria-label="⌫">⌫</button></div>
-  ${CL&&CS.st!=='auth'?'':`<button class="btn" data-a="cloudOpen" style="margin-top:16px;width:100%">${t('Подключить к общей базе')}</button>`}
+  ${SHOW||(CL&&CS.st!=='auth')?'':`<button class="btn" data-a="cloudOpen" style="margin-top:16px;width:100%">${t('Подключить к общей базе')}</button>`}
+  ${showBtn('margin-top:8px;width:100%')}
   ${installBtn('margin-top:8px;width:100%')}
+  ${showBar()}
 </div></div>`}
 function loginArt(){return `<svg class="dev" viewBox="0 0 400 300" fill="none" aria-hidden="true">
  <rect x="150" y="20" width="110" height="210" rx="18" fill="#14306e" stroke="#4d6bb8" stroke-width="3"/><rect x="160" y="40" width="90" height="160" rx="6" fill="#0b1f4b"/>
@@ -1861,6 +1878,7 @@ PAGES.settings=()=>{const tb=curTab('set','co');const st=DB.settings;let body=''
   else if(tb==='cloud')body=cloudBody();
   else body=`${installCard()}<div class="g2"><div class="card"><h3>${t('Резервная копия')}</h3><p class="mute sm">${t('Все данные хранятся на этом устройстве. Регулярно сохраняйте копию.')}</p><div class="row"><button class="btn p" data-a="backup">${ic('dl')}${t('Сохранить копию (JSON)')}</button><label class="btn" style="margin:0;color:var(--ink);font-size:15px">${t('Восстановить из файла')}<input type="file" accept=".json,application/json" data-c="restore" hidden></label></div>
    <p class="sm mute" style="margin-top:10px">${t('Размер базы')}: ${(JSON.stringify(DB).length/1024).toFixed(0)} KB · ${DB.sales.length} ${t('продаж')} · ${DB.insts.length} ${t('договоров')}</p></div>
+   ${SHOW?'':`<div class="card"><h3>${t('Показ клиенту')}</h3><p class="mute sm">${t('Откроется отдельный магазин с разными товарами, продажами и рассрочкой. Ваши записи и общая база не меняются.')}</p>${showBtn()}</div>`}
    <div class="card"><h3>${t('Тестовые данные')}</h3><p class="mute sm">${t('Магазины, товары, клиенты, партнёры и продажи с пометкой (test), чтобы попробовать программу.')}</p>${hasDemo()?`<button class="btn d" data-a="demoDel">${t('Удалить тестовые данные')}</button>`:`<button class="btn p" data-a="demoAdd">${t('Добавить тестовые данные')}</button>`}</div>
    <div class="card"><h3>${t('Начать заново')}</h3><p class="mute sm">${t('Удалит все данные. Перед этим сделайте резервную копию.')}</p><div class="row"><button class="btn d" data-a="resetEmpty">${t('Очистить всё (чистая база)')}</button></div></div></div>`;
   return `<div class="ph"><div><h1>${t('Настройки')}</h1></div></div>${tabs('set',[['co',t('Компания')],['nas',t('Рассрочка')],['bank',t('Банки и кредит')],['disc',t('Скидки и бонусы')],['us',t('Сотрудники')],['cat',t('Категории и бренды')],['cloud',t('Общая база')],['data',t('Данные')]])}${body}`};
@@ -1925,38 +1943,62 @@ A.bankEdit=id=>{const b=id?bank(id):{comm:5,rate:24,max:12,payout:3,active:true}
 A.bankSave=id=>{const g=k=>$('#bk_'+k).value;const d={name:g('name').trim(),comm:num(g('comm')),rate:num(g('rate')),max:Math.max(1,num(g('max'))),payout:num(g('payout')),active:$('#bk_act').checked};if(!d.name)return;if(id)Object.assign(bank(id),d);else DB.banks.push({id:nid('bk'),...d});save();closeM();render()};
 
 // ===== test data: every record is marked demo:1, so it can be added to a working base and removed again =====
+// SHOW: the same goods without "(test)" in a separate base for showing the program to a client; the working base is not opened at all
 const hasDemo=()=>DB.products.some(p=>p.demo)||DB.customers.some(c=>c.demo)||DB.stores.some(s=>s.demo);
 const isBlank=()=>!DB.stores.length&&!DB.products.length&&!DB.customers.length&&!DB.sales.length&&!DB.partners.length;
 function demoAdd(){
   if(hasDemo())return;
-  const u=S.user?.id||DB.users[0].id,td=today();
+  const u=S.user?.id||DB.users[0].id,td=today(),T=SHOW?'':' (test)';
   const put=(c,pfx,o)=>{const r={id:nid(pfx),...o,demo:1};DB[c].push(r);return r};
   const move=(type,sid,pid,q,ref,d,imei)=>DB.moves.unshift({id:nid('m'),d,type,sid,pid,q,ref,imei,u,demo:1});
-  const [s1,s2,wh]=[['Chilonzor (test)','store'],['Yunusobod (test)','store'],['Ombor (test)','warehouse']].map(([name,type],i)=>put('stores','s',{name,type,addr:'Toshkent',phone:'+998 71 000 00 0'+(i+1)}));
+  const [s1,s2,wh]=[['Chilonzor'+T,'store'],['Yunusobod'+T,'store'],['Ombor'+T,'warehouse']].map(([name,type],i)=>put('stores','s',{name,type,addr:'Toshkent',phone:'+998 71 000 00 0'+(i+1)}));
   const brand=n=>(DB.brands.find(b=>b.name===n)||put('brands','b',{name:n})).id;
   // name, category, brand, cost, price, IMEI, warranty, stock in: store 1 / store 2 / warehouse
   const P=[['iPhone 16 128GB','c1','Apple',850,970,1,12,4,3,5],['iPhone 15 128GB','c1','Apple',680,770,1,12,3,3,4],['Galaxy A56 8/256','c1','Samsung',380,445,1,12,5,4,6],['Galaxy A16 4/128','c1','Samsung',150,180,1,12,6,5,8],
     ['Redmi Note 14 Pro 8/256','c1','Xiaomi',280,325,1,12,6,5,8],['Redmi 14C 4/128','c1','Xiaomi',105,125,1,12,6,6,10],['Artel 43" Smart TV','c2','Artel',210,255,1,24,3,3,5],['Samsung 55" Crystal UHD','c2','Samsung',475,560,1,24,2,1,3],
     ['HP 15 Core i5 16/512','c3','HP',540,620,1,12,3,2,3],['Lenovo IdeaPad Slim 3','c3','Lenovo',490,575,1,12,2,3,3],['Artel HD 455','c4','Artel',420,490,1,36,2,2,3],['Artel WF60 6 kg','c5','Artel',200,240,1,24,2,2,4],
     ['Artel Inverter 12','c6','Artel',330,390,1,36,3,2,4],['Tefal choynak 1.7L','c7','Tefal',27,35,0,12,10,8,20],['Philips dazmol','c7','Philips',33,42,0,12,6,6,12],['AirPods 4','c8','Apple',150,180,1,12,3,3,4],
-    ['Himoya oynasi','c8','Anker',2,4.5,0,0,40,30,80],['Zaryadka 20W USB-C','c8','Anker',9,17,0,6,20,15,40],['Kabel USB-C 1m','c8','Anker',2.7,6,0,3,30,25,60],['Power bank 20000','c8','Xiaomi',17,25,0,6,1,8,15]]
-    .map((p,i)=>({q:p.slice(7),...put('products','p',{name:p[0],cat:p[1],brand:brand(p[2]),cost:p[3],price:p[4],serial:!!p[5],warranty:p[6],sku:'TEST'+pad(i+1),barcode:'',min:p[5]?1:5})}));
+    ['Himoya oynasi','c8','Anker',2,4.5,0,0,40,30,80],['Zaryadka 20W USB-C','c8','Anker',9,17,0,6,20,15,40],['Kabel USB-C 1m','c8','Anker',2.7,6,0,3,30,25,60],['Power bank 20000','c8','Xiaomi',17,25,0,6,1,8,15],
+    ["iPhone 17 Pro 256GB","c1","Apple",1180,1330,1,12,2,2,3],["iPhone 17 256GB","c1","Apple",920,1040,1,12,3,2,4],["iPhone 13 128GB","c1","Apple",470,545,1,12,3,3,4],
+    ["Galaxy S25 Ultra 12/256","c1","Samsung",980,1110,1,12,2,2,3],["Galaxy S25 12/256","c1","Samsung",700,795,1,12,2,2,3],["Galaxy A36 8/256","c1","Samsung",290,340,1,12,4,4,6],
+    ["Xiaomi 15 12/512","c1","Xiaomi",690,780,1,12,2,1,3],["Poco X7 Pro 12/256","c1","Xiaomi",300,350,1,12,4,3,5],["Honor X9c 12/256","c1","Honor",290,340,1,12,3,3,4],
+    ["Honor 400 Lite 8/256","c1","Honor",230,272,1,12,3,3,4],["Tecno Spark 30C 4/128","c1","Tecno",92,112,1,12,5,5,8],["Infinix Hot 50 8/256","c1","Infinix",125,150,1,12,4,4,6],
+    ["Nokia 105 tugmali","c1","Nokia",14,20,0,12,10,10,20],["Artel 32\" HD","c2","Artel",120,150,1,24,4,3,5],["Artel 50\" 4K Google TV","c2","Artel",290,345,1,24,3,2,4],
+    ["Samsung 65\" QLED","c2","Samsung",790,920,1,24,1,1,2],["LG 55\" NanoCell","c2","LG",560,655,1,24,2,1,2],["Xiaomi TV A 43\"","c2","Xiaomi",230,275,1,12,3,2,4],
+    ["MacBook Air 13 M4 16/256","c3","Apple",960,1090,1,12,2,1,3],["Asus Vivobook 15 i5","c3","Asus",500,585,1,12,2,2,3],["Acer Aspire 5 i7","c3","Acer",640,740,1,12,2,1,2],
+    ["Lenovo LOQ 15 RTX","c3","Lenovo",890,1010,1,12,1,1,2],["iPad 11 128GB","c3","Apple",350,410,1,12,2,2,3],["Galaxy Tab A9+ 8/128","c3","Samsung",210,250,1,12,3,2,4],
+    ["Samsung RB34 No Frost","c4","Samsung",640,745,1,36,1,1,2],["LG Side-by-Side 635 L","c4","LG",1150,1320,1,36,1,1,1],["Artel HD 276","c4","Artel",270,325,1,36,2,2,3],
+    ["Artel muzlatgich kamera 200 L","c4","Artel",230,280,1,36,2,1,2],["Samsung WW70 7 kg","c5","Samsung",410,480,1,24,2,1,2],["LG AI DD 9 kg","c5","LG",530,620,1,24,1,1,2],
+    ["Bosch idish yuvish mashinasi","c5","Bosch",450,530,1,24,1,1,2],["Artel Shahrisabz 9","c6","Artel",250,300,1,36,3,2,4],["Gree Bora 12 Inverter","c6","Gree",430,505,1,36,2,1,2],
+    ["Samsung WindFree 12","c6","Samsung",590,690,1,36,1,1,2],["Dyson V12 changyutgich","c7","Dyson",480,565,0,24,2,1,2],["Samsung changyutgich 1800 W","c7","Samsung",75,95,0,24,4,4,6],
+    ["Xiaomi robot-changyutgich S20","c7","Xiaomi",165,205,0,12,3,2,4],["Artel mikroto‘lqinli pech 20 L","c7","Artel",58,75,0,12,4,4,6],["Philips aerogril 6.2 L","c7","Philips",98,125,0,24,3,3,5],
+    ["Tefal go‘sht qiymalagich","c7","Tefal",82,105,0,24,3,2,4],["Bosch blender 800 W","c7","Bosch",45,60,0,24,4,3,6],["Moulinex multivarka 5 L","c7","Moulinex",68,88,0,12,3,3,5],
+    ["De’Longhi kofe mashinasi","c7","De’Longhi",310,375,0,24,1,1,2],["Dyson fen Supersonic","c7","Dyson",350,415,0,24,1,1,2],["AirPods Pro 3","c8","Apple",215,255,1,12,3,2,4],
+    ["Apple Watch SE 44 mm","c8","Apple",225,268,1,12,2,2,3],["Galaxy Watch 7 44 mm","c8","Samsung",190,230,1,12,2,2,3],["Xiaomi Smart Band 9","c8","Xiaomi",32,43,0,12,8,6,12],
+    ["Galaxy Buds FE","c8","Samsung",62,80,0,12,5,4,8],["JBL Flip 6 kolonka","c8","JBL",88,112,0,12,4,3,6],["Zaryadka 65W GaN","c8","Baseus",18,29,0,6,10,8,20],
+    ["Anker simsiz zaryadka","c8","Anker",15,24,0,6,8,6,15],["iPhone uchun g‘ilof","c8","Anker",3.5,9,0,0,30,25,60],["Xotira kartasi 128 GB","c8","SanDisk",9,15,0,12,15,12,30],
+    ["Flesh-xotira 64 GB","c8","SanDisk",5.5,10,0,12,15,12,30],["Avtomobil ushlagichi","c8","Baseus",6,12,0,3,10,8,20]]
+    .map((p,i)=>({q:p.slice(7),...put('products','p',{name:p[0],cat:p[1],brand:brand(p[2]),cost:p[3],price:p[4],serial:!!p[5],warranty:p[6],sku:(SHOW?'A-1':'TEST')+pad(i+1),barcode:'47800'+String(10000000+i*137),min:p[5]?1:5})}));
   const t0=addDays(td,-200);
-  [s1,s2,wh].forEach((s,k)=>{const r=put('receipts','r',{date:t0,sid:s.id,supplier:'Test yetkazib beruvchi',u,items:[]});r.no=docNo('r');
+  [s1,s2,wh].forEach((s,k)=>{const r=put('receipts','r',{date:t0,sid:s.id,supplier:SHOW?'Texno Import':'Test yetkazib beruvchi',u,items:[]});r.no=docNo('r');
     for(const p of P){const q=p.q[k]+(k<2?4:0),it={pid:p.id,q,cost:p.cost,imeis:[]}; // +4 is sold below or stays on the shelf
       if(p.serial)for(let n=0;n<q;n++){let im;do im=genImei();while(DB.units.some(x=>x.imei===im));it.imeis.push(im);put('units','n',{pid:p.id,sid:s.id,imei:im,st:'in',cost:p.cost,in:t0,rcp:r.id})}else stockAdd(s.id,p.id,q);
       move('in',s.id,p.id,q,r.id,t0+'T09:00');r.items.push(it)}
     r.total=sum(r.items,i=>i.q*i.cost)});
-  const C=['Karimov Aziz','Rahimova Dilnoza','Tursunov Jamshid','Yusupova Malika','Abdullayev Sardor','Sobirova Nigora','Ergashev Otabek','Qodirova Sevara','Nazarov Bekzod','Mirzayeva Lola','Xolmatov Rustam','Islomova Zarina']
-    .map((name,i)=>put('customers','k',{name:name+' (test)',phone:'+998 90 000 00 '+pad(i+1),phone2:'',passport:'TT00000'+pad(i+1),pinfl:'',birth:`19${80+i}-0${i%9+1}-15`,addr:'Toshkent',work:'',income:600+i*50,limit:3000,guar:i%3?null:{name:'Kafil (test)',phone:'+998 90 000 01 '+pad(i+1)},note:'',black:false,bonus:0,created:t0}));
-  const bk=put('banks','bk',{name:'Test bank',comm:5,rate:24,max:24,payout:3,active:true});
+  const C=['Karimov Aziz','Rahimova Dilnoza','Tursunov Jamshid','Yusupova Malika','Abdullayev Sardor','Sobirova Nigora','Ergashev Otabek','Qodirova Sevara','Nazarov Bekzod','Mirzayeva Lola','Xolmatov Rustam','Islomova Zarina','Saidov Ulug‘bek','Hamidova Feruza','Normatov Sherzod','Aliyeva Shahnoza','Usmonov Doston','Raximov Ilhom','Jo‘rayeva Madina','Toshmatov Akmal','Olimova Gulnora','Sharipov Farrux']
+    .map((name,i)=>put('customers','k',{name:name+T,phone:'+998 90 000 00 '+pad(i+1),phone2:'',passport:'TT00000'+pad(i+1),pinfl:'',birth:`${1975+i}-0${i%9+1}-15`,addr:'Toshkent',work:'',income:600+i*50,limit:3000,guar:i%3?null:{name:SHOW?'Aka-uka':'Kafil (test)',phone:'+998 90 000 01 '+pad(i+1)},note:'',black:false,bonus:0,created:t0}));
+  const bk=put('banks','bk',{name:SHOW?'Hamkor bank (namuna)':'Test bank',comm:5,rate:24,max:24,payout:3,active:true});
   const take=(sid,p,q,st,ref,d,type)=>{const im=[];if(p.serial)for(const x of DB.units.filter(x=>x.demo&&x.pid===p.id&&x.sid===sid&&x.st==='in').slice(0,q)){x.st=st;x.sale=ref;im.push(x)}else stockAdd(sid,p.id,-q);move(type,sid,p.id,-q,ref,d,im[0]?.imei);return im};
   // days ago, store, customer, pay, [[product, qty]], then for instalments: months, first payment %, how many months were paid
   const at=n=>addDays(td,-n);
+  // everyday sales of the last two months, always the same ones; each shop keeps enough of every product
+  const day2=[],left=[{},{}];let rnd=7;const rn=n=>Math.floor((rnd=rnd*16807%2147483647)/1000)%n;
+  for(let ago=58;ago>=0;ago--)for(let k=0,n=ago?1+rn(3):1;k<n;k++){const w=rn(2),i=20+rn(P.length-20),max=3-(left[w][i]||0);if(max<1)continue;const q=P[i].serial?1:Math.min(max,1+rn(2));left[w][i]=(left[w][i]||0)+q;
+    const c=12+rn(C.length-12),pay=P[i].price>200&&rn(4)===0?'nasiya':['cash','cash','card','transfer'][rn(4)];day2.push([ago,w?s2:s1,pay==='nasiya'||rn(3)===0?c:null,pay,[[i,q]],...(pay==='nasiya'?[[6,9,12][rn(3)],[10,20,30][rn(3)],ago>31?1:0]:[])])}
   [[185,s1,0,'nasiya',[[4,1]],6,20,6],[160,s2,1,'nasiya',[[2,1]],12,20,4],[130,s1,2,'nasiya',[[7,1]],10,25,4],[125,s2,3,'nasiya',[[10,1]],12,10,2],[100,s1,4,'nasiya',[[0,1],[16,1]],12,30,3],[95,s1,8,'nasiya',[[11,1]],6,0,1],
    [70,s2,5,'nasiya',[[8,1]],9,20,2],[45,s1,6,'nasiya',[[1,1]],12,20,1],[35,s2,1,'nasiya',[[15,1]],3,0,1],[28,s1,9,'nasiya',[[12,1]],8,15,0],[25,s1,null,'cash',[[13,1],[14,1]]],[21,s2,7,'credit',[[9,1]]],
    [18,s1,10,'card',[[5,1],[16,2]]],[15,s2,null,'cash',[[18,2],[17,1]]],[12,s1,11,'nasiya',[[3,1]],6,20,0],[9,s2,4,'transfer',[[6,1]]],[6,s1,7,'credit',[[2,1]]],[5,s1,null,'cash',[[19,1],[18,1]]],[3,s2,10,'nasiya',[[4,1]],6,10,0],
-   [2,s1,null,'card',[[13,2]]],[1,s2,null,'cash',[[16,3],[17,1]]],[1,s1,2,'cash',[[5,1]]],[0,s1,null,'cash',[[18,1],[16,1]]],[0,s2,8,'card',[[14,1]]]]
+   [2,s1,null,'card',[[13,2]]],[1,s2,null,'cash',[[16,3],[17,1]]],[1,s1,2,'cash',[[5,1]]],[0,s1,null,'cash',[[18,1],[16,1]]],[0,s2,8,'card',[[14,1]]],...day2].sort((a,b)=>b[0]-a[0])
   .forEach(([ago,s,c,pay,L,months,downP,paidN],k)=>{const d0=at(ago),d=d0+(ago?`T1${k%8}:20`:'T00:05'),cu=c==null?null:C[c],total=sum(L,([i,q])=>P[i].price*q);
     const sale=put('sales','sl',{date:d,sid:s.id,u,cid:cu?.id||null,items:[],sub:total,disc:0,trade:null,total,pay,paid:{}});sale.no=docNo('sl');
     for(const [i,q] of L){const p=P[i],x=take(s.id,p,q,'sold',sale.id,d,'sale')[0];sale.items.push({pid:p.id,name:p.name,q,price:p.price,cost:p.cost,disc:0,imei:x?.imei||null,uid:x?.id||null,wu:p.warranty?addMonths(d0,p.warranty):null})}
@@ -1965,10 +2007,14 @@ function demoAdd(){
       const py=(dd,amt,m,kind)=>put('pays','py',{d:dd,ct:ct.id,cid:cu.id,amt,m,u,sid:s.id,kind});
       if(down)py(d,down,'cash','down');
       for(const x of ct.sch.slice(0,paidN)){if(x.due>td)break;const a=x.amt;applyPay(ct,a,x.due);py(x.due+(x.due===td?'T00:10':'T12:00'),a,x.n%2?'cash':'card','pay')}}
-    else if(pay==='credit'){const cr=put('credits','cr',{sale:sale.id,cid:cu.id,sid:s.id,date:d0,u,bank:bk.id,amount:total,down:0,months:12,rate:bk.rate,comm:bk.comm,commAmt:Math.round(total*bk.comm/100),monthly:Math.round(total*1.24/12),appNo:'TEST-'+k,status:ago>10?'paid':'wait',paidAt:null,paidAmt:0});cr.no='K-'+docNo('cr',1000);
+    else if(pay==='credit'){const cr=put('credits','cr',{sale:sale.id,cid:cu.id,sid:s.id,date:d0,u,bank:bk.id,amount:total,down:0,months:12,rate:bk.rate,comm:bk.comm,commAmt:Math.round(total*bk.comm/100),monthly:Math.round(total*1.24/12),appNo:(SHOW?'A-':'TEST-')+k,status:ago>10?'paid':'wait',paidAt:null,paidAmt:0});cr.no='K-'+docNo('cr',1000);
       if(cr.status==='paid'){cr.paidAt=at(ago-3);cr.paidAmt=cr.amount-cr.commAmt}sale.credit=cr.id;sale.paid={credit:total}}
     else sale.paid={[pay]:total}});
-  const pt=['Mega Savdo (test)','Texno Bozor (test)'].map((name,i)=>put('partners','pt',{name,owner:'Test',phone:'+998 90 000 02 0'+(i+1),addr:'Toshkent',note:''}));
+  for(const [ago,k,sid,cat,amt,note] of [[45,0,s1,'Аренда',300],[45,1,s2,'Аренда',260],[40,2,s1,'Электричество',45],[31,3,s2,'Реклама',60],[15,4,s1,'Аренда',300],[15,5,s2,'Аренда',260],[10,6,s1,'Доставка',18],[6,7,s2,'Электричество',38],[2,8,s1,'Хозяйственные',12]])put('expenses','e',{d:at(ago)+'T10:0'+k,sid:sid.id,cat,amt,note:'',u});
+  const sold=DB.sales.filter(s=>s.demo&&s.cid&&s.items[0].uid&&prod(s.items[0].pid).cat==='c1').slice(-9);
+  [['Ekran chizilgan','new'],['Batareya tez tugaydi','sent'],['Ovoz chiqmaydi','ready'],['Quvvat olmayapti','done']].forEach(([problem,status],i)=>{const s=sold[i*2];if(!s)return;const it=s.items[0];
+    const sv=put('service','sv',{d:at(3-i>0?3-i:0)+'T00:0'+(6+i),sid:s.sid,cid:s.cid,pid:it.pid,pname:it.name,imei:it.imei,sale:s.id,problem,kit:'Quti, zaryadka',status,warranty:true,cost:0,notes:''});sv.no=docNo('sv')});
+  const pt=['Mega Savdo'+T,'Texno Bozor'+T].map((name,i)=>put('partners','pt',{name,owner:'Test',phone:'+998 90 000 02 0'+(i+1),addr:'Toshkent',note:''}));
   [[50,0,[[3,3,167],[18,20,5]],20,400],[14,1,[[4,2,300],[17,10,15]],30,250],[4,0,[[13,8,32]],30,0]].forEach(([ago,i,L,days,paid])=>{const d=at(ago)+'T11:00';
     const o=put('pdebts','pd',{pt:pt[i].id,d,sid:wh.id,lines:[],amt:0,due:addDays(at(ago),days),pays:[],u});
     for(const [n,q,price] of L)o.lines.push({pid:P[n].id,name:P[n].name,q,price,cost:P[n].cost,imeis:take(wh.id,P[n],q,'partner',o.id,d,'partner').map(x=>x.imei)});
@@ -1981,7 +2027,7 @@ function demoAdd(){
 function demoDel(){
   const drop=(c,f)=>{DB[c]=DB[c].filter(x=>{if(!f(x))return true;if(CL)(DB._del=DB._del||[]).push(c+'/'+x.id);return false})},ids=(c,f)=>new Set(DB[c].filter(f).map(x=>x.id)),demo=x=>x.demo;
   const gone=ids('sales',demo),gct=ids('insts',demo);
-  drop('returns',r=>gone.has(r.sale));drop('pays',p=>p.demo||gct.has(p.ct));for(const c of ['sales','insts','credits','pdebts','receipts','moves'])drop(c,demo);
+  drop('returns',r=>gone.has(r.sale));drop('pays',p=>p.demo||gct.has(p.ct));for(const c of ['sales','insts','credits','pdebts','receipts','moves','service','expenses'])drop(c,demo);
   const inSale=new Set(DB.sales.flatMap(s=>s.items.map(i=>i.uid))),inPd=new Set(DB.pdebts.flatMap(d=>d.lines.flatMap(l=>l.imeis||[])));
   drop('units',x=>x.demo&&!inSale.has(x.id)&&!inPd.has(x.imei));
   const usedP=new Set([...DB.sales.flatMap(s=>s.items),...DB.units,...DB.pdebts.flatMap(d=>d.lines),...DB.receipts.flatMap(r=>r.items),...DB.service,...DB.capps].map(x=>x.pid));
@@ -1999,6 +2045,15 @@ A.demoAdd=()=>{demoAdd();sessSave();render();toast(t('Тестовые данн�
 A.demoNo=()=>{DB.settings.demoSeen=1;save();render()};
 A.demoDel=()=>ask(t('Удалить тестовые магазины, товары, клиентов, партнёров и их продажи? Ваши записи останутся.'),()=>{demoDel();sessSave();render();toast(t('Тестовые данные удалены'),'ok')},{danger:true,ok:t('Удалить')});
 const demoCard=()=>!can('settings')||DB.settings.demoSeen||hasDemo()?'':`<div class="info row sb"><span>${t('Добавить тестовые товары, клиентов и продажи, чтобы попробовать программу? Ваши записи не изменятся, а тестовые можно удалить в настройках.')}</span><span class="row"><button class="btn s" data-a="demoNo">${t('Не нужно')}</button><button class="btn s p" data-a="demoAdd">${t('Добавить')}</button></span></div>`;
+// ===== showing the program to a client =====
+function showStart(){DB=emptyDB();DB.settings.phone='+998 71 000 00 00';DB.settings.address='Toshkent';
+  DB.users=[['Rahbar','owner'],['Kassir Dilshod','cashier'],['Omborchi Anvar','storekeeper']].map(([name,role],i)=>({id:'u'+(i+1),name,pin:'1111',role,sid:'all',active:true}));DB.seq.u=3;S.user=DB.users[0];S.sid='all';
+  demoAdd();DB.users[1].sid=DB.stores[0].id;DB.users[2].sid=DB.stores[2].id;
+  DB.sales.filter(s=>s.sid===DB.stores[0].id).forEach((s,i)=>{if(i%3)s.u='u2'});DB.log=DB.log.slice(0,1);save(true);sessSave();location.hash='dashboard'}
+const showBtn=(style='')=>SHOW?'':`<button class="btn" data-a="showOn" style="${style}">${t('Показать клиенту на примере')}</button>`;
+const showBar=()=>SHOW?`<div class="showbar"><span>${t('Показ на примере. Ваши записи не меняются.')}${S.user?'':' '+t('PIN у всех: 1111')}</span><button class="btn s" data-a="showOff">${t('Завершить показ')}</button></div>`:'';
+A.showOn=async()=>{if(_saveT)await persist();try{sessionStorage.setItem(SHOWKEY,'new')}catch(e){return toast(t('Этот браузер не даёт открыть показ'),'bad')}location.hash='';location.reload()};
+A.showOff=()=>{try{sessionStorage.removeItem(SHOWKEY)}catch(e){}location.hash='';location.reload()};
 
 // address and public key of the shared base; the key is public by design, access is limited by sign-in and RLS
 const CLOUD={url:'https://kkvhmkohnqvytzpanbht.supabase.co',key:'sb_publishable_fc2E-TYNKgi4acy1pXQKFQ_SK-k5OSZ'};
@@ -2136,7 +2191,7 @@ async function joinDevice(cl,download){const oldDB=DB,oldCL=CL,oldBase=BASE,wasU
 A.cloudSync=()=>syncNow();
 A.cloudOff=()=>ask((CS.wait||CL?.pend?`<div class="alert">${t('Не всё отправлено в общую базу. Сначала дождитесь синхронизации, иначе эти записи останутся только здесь.')}</div>`:'')+t('Отключить это устройство от общей базы? Данные останутся на устройстве, но больше не будут обновляться.'),async()=>{CL=null;BASE={};DB._del=[];CS.st='off';await persist(clState());render()},{danger:true,ok:t('Отключить')});
 A.cloudBackup=async()=>{const b=await idbGet('backup');if(b)download(`backup-${today()}.json`,b,'application/json')};
-const cloudBody=()=>`<div class="card" style="max-width:560px"><h3>${t('Общая база')}</h3>${!CL?cloudForm():CS.st==='auth'?`<div class="wbox">${t('Нужно снова ввести пароль магазина. Программа работает, но записи пока не отправляются.')}</div>${cloudForm()}`:
+const cloudBody=()=>SHOW?`<div class="card" style="max-width:560px"><p>${t('Во время показа общая база не используется.')}</p></div>`:`<div class="card" style="max-width:560px"><h3>${t('Общая база')}</h3>${!CL?cloudForm():CS.st==='auth'?`<div class="wbox">${t('Нужно снова ввести пароль магазина. Программа работает, но записи пока не отправляются.')}</div>${cloudForm()}`:
   `<div class="chipbtn" id="clst" style="display:inline-flex">${chipHTML()}</div>${CS.st==='error'?`<div class="alert">${esc(CS.err)}</div>`:''}<dl class="kv" style="margin-top:12px"><dt>${t('Почта магазина')}</dt><dd>${esc(CL.email)}</dd><dt>${t('Это устройство')}</dt><dd>№${CL.dev}</dd><dt>${t('Последняя синхронизация')}</dt><dd>${fdt(CL.last||'')||'—'}</dd></dl>
   <p class="mute sm">${t('Без интернета программа работает как обычно. Когда связь появится, всё отправится само.')}</p><div class="row"><button class="btn p" data-a="cloudSync">${t('Синхронизировать сейчас')}</button><button class="btn" data-a="cloudBackup">${t('Скачать прежние местные данные')}</button><button class="btn d" data-a="cloudOff">${t('Отключить')}</button></div>`}</div>`;
 
@@ -2175,7 +2230,7 @@ if(!NATIVE&&'serviceWorker' in navigator&&/^http/.test(location.protocol)&&windo
 // ===== boot =====
 try{const th=localStorage.getItem('elpos.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 document.documentElement.lang=LANG;
-(async()=>{await load();await cloudLoad();if(!CL&&!DB.settings.demoSeen&&isBlank())demoAdd();sessLoad();
+(async()=>{await load();await cloudLoad();if(SHOW==='new'||(SHOW&&!hasDemo())){showStart();SHOW='on';try{sessionStorage.setItem(SHOWKEY,'on')}catch(e){}}else if(!CL&&!DB.settings.demoSeen&&isBlank())demoAdd();sessLoad();
 if(S.user)route();else render();syncSoon(200);NATIVE?.ready?.()})();
 
 </script>
