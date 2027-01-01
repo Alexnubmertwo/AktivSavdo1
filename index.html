@@ -876,7 +876,11 @@ function save(now){
 // ids and document numbers carry the device number, so devices without internet never create the same one
 const devP=sep=>DB.dev>1?DB.dev+sep:'';
 function nid(p){DB.seq[p]=(DB.seq[p]||0)+1;return p+devP('_')+DB.seq[p]}
-const docNo=(p,add=0)=>DB.dev>1?devP('-')+(add+DB.seq[p]):add+DB.seq[p];
+const docNo=(p,add=0)=>{const n=add+DB.seq[p]-(DB.off?.[p]||0);return DB.dev>1?devP('-')+n:n};
+// after the base was emptied receipts and contracts are numbered from the start again; record ids are never used twice
+function freshNumbers(){for(const [c,p] of [['sales','sl'],['insts','ct'],['credits','cr'],['receipts','r'],['transfers','tr'],['service','sv']])if(!DB[c].length&&DB.seq[p])(DB.off=DB.off||{})[p]=DB.seq[p]}
+// the chosen store may have been removed on another device
+function fixStore(){if(S.sid&&S.sid!=='all'&&!store(S.sid)){S.sid=S.user&&S.user.sid!=='all'&&store(S.user.sid)?S.user.sid:'all';S.cart=[];S.cartCust=null}}
 function logA(action,ref){DB.log.unshift({id:nid('lg'),d:nowStr(),u:S.user?.id,a:action,r:ref||''});if(DB.log.length>1500)DB.log.length=1500}
 
 // ===== lookups =====
@@ -1161,7 +1165,6 @@ function loginHTML(){const us=DB.users.filter(u=>u.active!==false);if(!LUSER)LUS
   <div class="pins">${[0,1,2,3].map(i=>`<i class="${i<PIN.length?'f':''}"></i>`).join('')}</div>
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="pin" data-id="${n}">${n}</button>`).join('')}<button data-a="lang" style="font-size:15px">${LANG==='ru'?'UZ':'RU'}</button><button data-a="pin" data-id="0">0</button><button data-a="pinDel" aria-label="⌫">⌫</button></div>
   ${SHOW||(CL&&CS.st!=='auth')?'':`<button class="btn" data-a="cloudOpen" style="margin-top:16px;width:100%">${t('Подключить к общей базе')}</button>`}
-  ${showBtn('margin-top:8px;width:100%')}
   ${installBtn('margin-top:8px;width:100%')}
   ${showBar()}
 </div></div>`}
@@ -1939,7 +1942,7 @@ PAGES.settings=()=>{const tb=curTab('set','co');const st=DB.settings;let body=''
   else body=`${installCard()}<div class="g2"><div class="card"><h3>${t('Резервная копия')}</h3><p class="mute sm">${t('Все данные хранятся на этом устройстве. Регулярно сохраняйте копию.')}</p><div class="row"><button class="btn p" data-a="backup">${ic('dl')}${t('Сохранить копию (JSON)')}</button><label class="btn" style="margin:0;color:var(--ink);font-size:15px">${t('Восстановить из файла')}<input type="file" accept=".json,application/json" data-c="restore" hidden></label></div>
    <p class="sm mute" style="margin-top:10px">${t('Размер базы')}: ${(JSON.stringify(DB).length/1024).toFixed(0)} KB · ${DB.sales.length} ${t('продаж')} · ${DB.insts.length} ${t('договоров')}</p></div>
    ${SHOW?'':`<div class="card"><h3>${t('Показ клиенту')}</h3><p class="mute sm">${t('Откроется отдельный магазин с разными товарами, продажами и рассрочкой. Ваши записи и общая база не меняются.')}</p>${showBtn()}</div>`}
-   <div class="card"><h3>${t('Тестовые данные')}</h3><p class="mute sm">${t('Магазины, товары, клиенты, партнёры и продажи с пометкой (test), чтобы попробовать программу.')}</p>${hasDemo()?`<button class="btn d" data-a="demoDel">${t('Удалить тестовые данные')}</button>`:`<button class="btn p" data-a="demoAdd">${t('Добавить тестовые данные')}</button>`}</div>
+   ${CL&&!hasDemo()?'':`<div class="card"><h3>${t('Тестовые данные')}</h3><p class="mute sm">${t('Магазины, товары, клиенты, партнёры и продажи с пометкой (test), чтобы попробовать программу.')}</p>${hasDemo()?`<button class="btn d" data-a="demoDel">${t('Удалить тестовые данные')}</button>`:`<button class="btn p" data-a="demoAdd">${t('Добавить тестовые данные')}</button>`}</div>`}
    <div class="card"><h3>${t('Начать заново')}</h3><p class="mute sm">${t('Удалит все данные. Перед этим сделайте резервную копию.')}</p><div class="row"><button class="btn d" data-a="resetEmpty">${t('Очистить всё (чистая база)')}</button></div></div></div>`;
   return `<div class="ph"><div><h1>${t('Настройки')}</h1></div></div>${tabs('set',[['co',t('Компания')],['nas',t('Рассрочка')],['bank',t('Банки и кредит')],['disc',t('Скидки и бонусы')],['us',t('Сотрудники')],['cat',t('Категории и бренды')],['cloud',t('Общая база')],['data',t('Данные')]])}${body}`};
 const PERM_NAME={dash:'Главная',pos:'Касса',sales:'Продажи',returns:'Возвраты',clients:'Клиенты',debts:'Долги и рассрочка',stock:'Склад (просмотр)',stock_edit:'Склад (приход, перемещение)',stores:'Магазины',service:'Гарантия и сервис',reports:'Отчёты и себестоимость',settings:'Настройки',discount:'Большие скидки и наценка'};
@@ -2105,10 +2108,10 @@ function demoDel(){
   if(S.sid!=='all'&&!store(S.sid))S.sid=S.user?.sid||'all';S.cart=[];S.cartCust=null;S.tradeIn=null;
   DB.settings.demoSeen=1;logA('Удалены тестовые данные');save(true);
 }
-A.demoAdd=()=>{demoAdd();sessSave();render();toast(t('Тестовые данные добавлены'),'ok')};
+A.demoAdd=()=>{if(CL)return;demoAdd();sessSave();render();toast(t('Тестовые данные добавлены'),'ok')};
 A.demoNo=()=>{DB.settings.demoSeen=1;save();render()};
 A.demoDel=()=>ask(t('Удалить тестовые магазины, товары, клиентов, партнёров и их продажи? Ваши записи останутся.'),()=>{demoDel();sessSave();render();toast(t('Тестовые данные удалены'),'ok')},{danger:true,ok:t('Удалить')});
-const demoCard=()=>!can('settings')||DB.settings.demoSeen||hasDemo()?'':`<div class="info row sb"><span>${t('Добавить тестовые товары, клиентов и продажи, чтобы попробовать программу? Ваши записи не изменятся, а тестовые можно удалить в настройках.')}</span><span class="row"><button class="btn s" data-a="demoNo">${t('Не нужно')}</button><button class="btn s p" data-a="demoAdd">${t('Добавить')}</button></span></div>`;
+const demoCard=()=>CL||!can('settings')||DB.settings.demoSeen||hasDemo()?'':`<div class="info row sb"><span>${t('Добавить тестовые товары, клиентов и продажи, чтобы попробовать программу? Ваши записи не изменятся, а тестовые можно удалить в настройках.')}</span><span class="row"><button class="btn s" data-a="demoNo">${t('Не нужно')}</button><button class="btn s p" data-a="demoAdd">${t('Добавить')}</button></span></div>`;
 // ===== showing the program to a client =====
 function showStart(){DB=emptyDB();DB.settings.phone='+998 71 000 00 00';DB.settings.address='Toshkent';
   DB.users=[['Rahbar','owner'],['Kassir Dilshod','cashier'],['Omborchi Anvar','storekeeper']].map(([name,role],i)=>({id:'u'+(i+1),name,pin:'1111',role,sid:'all',active:true}));DB.seq.u=3;S.user=DB.users[0];S.sid='all';
@@ -2168,6 +2171,7 @@ function mergeRows(rows){const touched=new Set(),cts=new Set();const idx={};
   for(const k of touched)if(ORDER[k]){const f=ORDER[k],desc=f[0]==='-',g=desc?f.slice(1):f;DB[k].sort((a,b)=>{const c=(a[g]||'')<(b[g]||'')?-1:(a[g]||'')>(b[g]||'')?1:0;return desc?-c:c})}
   if(DB.log.length>1500)DB.log.length=1500;
   for(const id of cts)replayPays(byId('insts',id));
+  freshNumbers();fixStore();
   _si=null;return touched.size>0}
 // two cashiers may take money on one contract at the same time: the schedule is rebuilt from the payments themselves
 function replayPays(c){if(!c)return;const ps=DB.pays.filter(p=>p.ct===c.id&&p.kind==='pay').sort((a,b)=>a.d+a.id<b.d+b.id?-1:1),tot=sum(c.sch,x=>x.amt),want=Math.min(tot,sum(ps,p=>p.amt));
@@ -2294,7 +2298,7 @@ if(!NATIVE&&'serviceWorker' in navigator&&/^http/.test(location.protocol)&&windo
 // ===== boot =====
 try{const th=localStorage.getItem('elpos.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
 document.documentElement.lang=LANG;
-(async()=>{await load();await cloudLoad();if(SHOW==='new'||(SHOW&&!hasDemo())){showStart();SHOW='on';try{sessionStorage.setItem(SHOWKEY,'on')}catch(e){}}else if(!CL&&!DB.settings.demoSeen&&isBlank())demoAdd();sessLoad();
+(async()=>{await load();await cloudLoad();if(SHOW==='new'||(SHOW&&!hasDemo())){showStart();SHOW='on';try{sessionStorage.setItem(SHOWKEY,'on')}catch(e){}}sessLoad();freshNumbers();fixStore();
 if(S.user)route();else render();syncSoon(200);NATIVE?.ready?.()})();
 
 </script>

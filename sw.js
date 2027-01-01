@@ -1,6 +1,6 @@
 // Aktiv Savdo: keeps the last version of the page so it opens without internet. The database requests are never cached.
 // build.py puts the version here, so every release is noticed by installed apps.
-const V='4b12dfaa91f8',C='aktivsavdo-'+V,FONTS='aktivsavdo-fonts';
+const V='a275d88b388c',C='aktivsavdo-'+V,FONTS='aktivsavdo-fonts';
 const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const CSS='https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap';
 async function fonts(){const c=await caches.open(FONTS);if(await c.match(CSS))return;const r=await fetch(CSS);if(!r.ok)return;const txt=await r.clone().text();
