@@ -16,7 +16,7 @@
 --fill:#2453d6;--on:#ffffff;--onmute:#dce6ff;--sel:#e6edff;--link:#2453d6;
 --navy:#0d1f4f;--navy2:#1a3580;--mag:#d81159;--magtx:#c70f52;--magbg:#fde8f0;
 --teal:#0b7a88;--tealtx:#0b6d7a;--tealbg:#def4f7;
---ok:#0b7048;--okbg:#e1f6ea;--warn:#8f5000;--warnbg:#fff1d9;
+--price:#08854a;--ok:#0b7048;--okbg:#e1f6ea;--warn:#8f5000;--warnbg:#fff1d9;
 --bad:#c4142c;--badbg:#fde7ea;
 --c1:#2f5fe3;--c2:#e0115f;--c3:#0fa3b1}@supports(color:light-dark(#fff,#000)){:root{color-scheme:light dark;
 --bg:light-dark(#f3f5fb,#080e20);--panel:light-dark(#ffffff,#101935);--panel2:light-dark(#eef2fa,#1a2650);
@@ -24,7 +24,7 @@
 --fill:light-dark(#2453d6,#3b66e6);--on:#ffffff;--onmute:#dce6ff;--sel:light-dark(#e6edff,#1c2c66);--link:light-dark(#2453d6,#8fb0ff);
 --navy:#0d1f4f;--navy2:#1a3580;--mag:light-dark(#d81159,#d4205f);--magtx:light-dark(#c70f52,#ff86ad);--magbg:light-dark(#fde8f0,#40142f);
 --teal:light-dark(#0b7a88,#0f7f8e);--tealtx:light-dark(#0b6d7a,#5fd0de);--tealbg:light-dark(#def4f7,#0d3540);
---ok:light-dark(#0b7048,#4fd39a);--okbg:light-dark(#e1f6ea,#0f3a2a);--warn:light-dark(#8f5000,#ffb94f);--warnbg:light-dark(#fff1d9,#3d2d0d);
+--price:light-dark(#08854a,#4fd39a);--ok:light-dark(#0b7048,#4fd39a);--okbg:light-dark(#e1f6ea,#0f3a2a);--warn:light-dark(#8f5000,#ffb94f);--warnbg:light-dark(#fff1d9,#3d2d0d);
 --bad:light-dark(#c4142c,#ff8291);--badbg:light-dark(#fde7ea,#44151f);
 --c1:light-dark(#2f5fe3,#4f7df5);--c2:light-dark(#e0115f,#e8447f);--c3:light-dark(#0fa3b1,#1497a6)}}
 /* blue = main action and sale on the spot, rose = instalments, teal = bank credit; green, amber, red = state only, always with words */
@@ -324,7 +324,7 @@ h1,.kpi .v{font-weight:600;letter-spacing:-.02em}.legend i{border-radius:3px}.le
 a.kpi:hover,.pc:hover,.plan:hover{border-color:var(--fill)}.kpi.mg .v{color:var(--magtx)}
 .band{background:linear-gradient(120deg,var(--navy),var(--navy2));border-color:transparent;color:#fff}.band .mute{color:#b9c7f0}
 .band .tile{border-color:transparent}.tile .ti{background:var(--sel);color:var(--link)}.tile.m{background:var(--mag);color:#fff}.tile.m:hover{background:var(--mag);filter:brightness(1.07)}.tile.m span:last-child{color:#fff}
-.pc .ic{background:var(--sel);color:var(--link)}.pc .pr{color:var(--link)}.pc.in{border-color:var(--fill);box-shadow:0 0 0 1px var(--fill)}.pc .inq{background:var(--fill);color:#fff;border-radius:20px;padding:1px 8px;font-size:12px;font-weight:700}
+.pc .ic{background:var(--sel);color:var(--link)}.pc .pr,.prc,.kpi.pk .v{color:var(--price)}.pc.in{border-color:var(--fill);box-shadow:0 0 0 1px var(--fill)}.pc .inq{background:var(--fill);color:#fff;border-radius:20px;padding:1px 8px;font-size:12px;font-weight:700}
 th{color:var(--mute)}.login .art{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border-right:0}.login .art p{color:#c3cff3}.login .art svg.dev{color:#9db7ff}
 .paytabs button[data-id=nasiya].on{background:var(--mag);border-color:var(--mag)}
 
@@ -1193,7 +1193,7 @@ I.gsearch=el=>{const q=el.value.trim().toLowerCase();const d=$('#gsd');if(q.leng
   if(ct.length)h+=`<div class="gh">${t('Договоры')}</div>`+ct.map(c=>`<div class="it" data-a="openContract" data-id="${c.id}"><span>${esc(c.no)} · ${esc(custName(c.cid))}</span>${stTag(instStat(c).st)}</div>`).join('');
   if(crs.length)h+=`<div class="gh">${t('Кредиты')}</div>`+crs.map(c=>`<div class="it" data-a="openCredit" data-id="${c.id}"><span>${esc(c.no)} · ${esc(custName(c.cid))}</span><span class="sm">${esc(bank(c.bank)?.name)}</span></div>`).join('');
   if(un.length)h+=`<div class="gh">IMEI</div>`+un.map(u=>`<div class="it" data-a="openUnit" data-id="${u.id}"><span>${esc(u.imei)} <span class="mute sm">${esc(prod(u.pid)?.name)}</span></span><span class="sm">${unitSt(u.st)}</span></div>`).join('');
-  if(ps.length)h+=`<div class="gh">${t('Товары')}</div>`+ps.map(p=>`<div class="it" data-a="openProduct" data-id="${p.id}"><span>${esc(p.name)}</span><span class="sm">${fmt(p.price)} · ${qtyAll(p.id)} ${t('шт')}</span></div>`).join('');
+  if(ps.length)h+=`<div class="gh">${t('Товары')}</div>`+ps.map(p=>`<div class="it" data-a="openProduct" data-id="${p.id}"><span>${esc(p.name)}</span><span class="sm prc b">${fmt(p.price)} · ${qtyAll(p.id)} ${t('шт')}</span></div>`).join('');
   d.innerHTML=h||`<div class="it mute">${t('Ничего не найдено')}</div>`;d.hidden=false};
 const unitSt=s=>({in:tag(t('На складе'),'ok'),sold:tag(t('Продан'),'info'),transit:tag(t('В пути'),'warn'),returned:tag(t('Возврат'),'warn'),written:tag(t('Списан'),'bad'),partner:tag(t('У партнёра'),'mg')})[s]||s;
 
@@ -1352,8 +1352,8 @@ PAGES.pos=()=>{
   <div class="card cart"><div class="row sb" style="margin-bottom:10px"><h2>${t('Чек')}</h2>${S.cart.length?`<button class="btn s d" data-a="cartClear">${t('Очистить')}</button>`:''}</div>
    <div class="cust">${c?`<div><b>${esc(c.name)}</b> <span class="grade ${cs.grade}" title="${gradeHint(cs.grade)}" style="width:22px;height:22px;font-size:12px">${cs.grade==='N'?'–':cs.grade}</span><div class="sm mute">${esc(c.phone)}${cs.rem?` · ${t('долг')} <b class="${cs.od?'bad':''}">${fmt(cs.rem)}</b>`:''}${c.bonus?` · ${t('бонусы')} ${fmt(c.bonus)}`:''}</div>${c.black?`<div class="sm bad b">${t('В чёрном списке')}</div>`:''}</div><button class="btn s" data-a="cartCustDel">×</button>`
      :`<span class="mute">${t('Клиент не выбран')}</span><button class="btn s" data-a="pickCust">${ic('users')}${t('Выбрать')}</button>`}</div>
-   ${S.cart.length?S.cart.map((l,i)=>`<div class="ln"><div><b>${esc(l.name)}</b>${l.imei?`<div class="sm mute">IMEI ${esc(l.imei)}</div>`:''}<div class="sm mute">${fmt(l.price)} × ${l.q}${l.disc?` − <span class="mag">${fmt(l.disc)}</span>`:''}</div></div>
-     <div class="r"><b>${fmt(l.price*l.q-(l.disc||0))}</b><div class="q" style="justify-content:flex-end;margin-top:4px">${l.imei?'':`<button class="qb" data-a="cq" data-id="${i}" data-d="-1">−</button><button class="qb" data-a="cq" data-id="${i}" data-d="1">+</button>`}<button class="qb" data-a="lineDisc" data-id="${i}" title="${t('Скидка')}">%</button><button class="qb" data-a="cdel" data-id="${i}">×</button></div></div></div>`).join('')
+   ${S.cart.length?S.cart.map((l,i)=>`<div class="ln"><div><b>${esc(l.name)}</b>${l.imei?`<div class="sm mute">IMEI ${esc(l.imei)}</div>`:''}<div class="sm mute"><span class="prc">${fmt(l.price)}</span> × ${l.q}${l.disc?` − <span class="mag">${fmt(l.disc)}</span>`:''}</div></div>
+     <div class="r"><b class="prc">${fmt(l.price*l.q-(l.disc||0))}</b><div class="q" style="justify-content:flex-end;margin-top:4px">${l.imei?'':`<button class="qb" data-a="cq" data-id="${i}" data-d="-1">−</button><button class="qb" data-a="cq" data-id="${i}" data-d="1">+</button>`}<button class="qb" data-a="lineDisc" data-id="${i}" title="${t('Скидка')}">%</button><button class="qb" data-a="cdel" data-id="${i}">×</button></div></div></div>`).join('')
      :`<div class="empty">${t('Добавьте товары: нажмите на карточку или отсканируйте штрихкод/IMEI')}</div>`}
    <div style="margin-top:10px">
     <div class="tot"><span>${t('Сумма')}</span><span>${fmt(tt.sub)}</span></div>
@@ -1380,7 +1380,7 @@ A.addCart=id=>{const p=prod(id);const n=qty(S.sid,id);
   if(p.serial){const us=DB.units.filter(u=>u.pid===id&&u.sid===S.sid&&u.st==='in'&&!S.cart.some(l=>l.uid===u.id));
     if(!us.length)return toast(whereElse(id),'bad');
     if(us.length===1){addUnit(us[0]);render();return}
-    openM(()=>`${mhead(esc(p.name),t('Выберите серийный номер / IMEI'))}<div class="mb"><div class="tw"><table><tbody>${us.map(u=>`<tr class="cl" data-a="pickUnit" data-id="${u.id}"><td class="b">${esc(u.imei)}</td><td class="sm mute">${t('приход')} ${fdate(u.in)}</td><td class="n">${fmt(p.price)}</td></tr>`).join('')}</tbody></table></div></div>`);return}
+    openM(()=>`${mhead(esc(p.name),t('Выберите серийный номер / IMEI'))}<div class="mb"><div class="tw"><table><tbody>${us.map(u=>`<tr class="cl" data-a="pickUnit" data-id="${u.id}"><td class="b">${esc(u.imei)}</td><td class="sm mute">${t('приход')} ${fdate(u.in)}</td><td class="n prc b">${fmt(p.price)}</td></tr>`).join('')}</tbody></table></div></div>`);return}
   const inCart=sum(S.cart.filter(l=>l.pid===id),l=>l.q);if(inCart>=n)return toast(n?t('Больше нет: в этом магазине {n} шт.',{n}):whereElse(id),'bad');
   const l=S.cart.find(l=>l.pid===id);if(l)l.q++;else S.cart.push({pid:id,name:p.name,q:1,price:p.price,cost:p.cost,disc:0});render()};
 function whereElse(pid){const o=DB.stores.filter(s=>s.id!==S.sid&&qty(s.id,pid)>0).map(s=>`${s.name} — ${qty(s.id,pid)}`);return o.length?t('В этом магазине нет. Есть: {w}. Переместите товар через «Склад → Перемещение».',{w:o.join(', ')}):t('Нет в наличии. Добавьте товар через «Склад → Приход».')}
@@ -1718,7 +1718,7 @@ PAGES.stock=()=>{
     <div class="row" style="margin-bottom:12px"><input placeholder="${t('Название, артикул, штрихкод')}" value="${esc(S.flt['st.q']||'')}" data-i="flt" data-k="st.q" style="max-width:300px"><select data-c="flt" data-k="st.c" style="width:auto">${opt('',t('Все категории'),cat)}${DB.cats.map(c=>opt(c.id,t(c.name),cat)).join('')}</select>
      <button class="chip ${low?'on':''}" data-a="flt" data-k="st.l" data-id="${low?'':'1'}">${t('Только заканчивающиеся')}</button><span class="grow"></span>${ed?`<button class="btn p" data-a="prodEdit">${ic('plus')}${t('Товар')}</button>`:''}<button class="btn s" data-a="expStock">${ic('dl')}CSV</button></div>
     <div class="tw"><table class="stack"><thead><tr><th>${t('Товар')}</th><th>${t('Категория')}</th>${can('reports')?`<th class="n">${t('Себест.')}</th>`:''}<th class="n">${t('Цена')}</th>${sts.map(s=>`<th class="n">${esc(s.name)}</th>`).join('')}<th class="n">${t('Всего')}</th>${seeV?`<th class="n">${t('Сумма')}</th>`:''}</tr></thead><tbody>
-    ${pg.rows.map(([p,qs])=>{const tot=sum(qs);return `<tr class="cl" data-a="openProduct" data-id="${p.id}"><td><b>${esc(p.name)}</b><div class="sm mute">${esc(p.sku)}${p.serial?' · IMEI':''}</div></td><td>${esc(t(catOf(p.cat)?.name||''))}</td>${can('reports')?`<td class="n">${fmt(p.cost)}</td>`:''}<td class="n">${fmt(p.price)}</td>${qs.map(n=>`<td class="n ${n===0?'mute':''}">${n}</td>`).join('')}<td class="n b ${lowIds.has(p.id)?'bad':''}">${tot}</td>${seeV?`<td class="n b">${fmt(tot*p.price)}</td>`:''}</tr>`}).join('')}</tbody>
+    ${pg.rows.map(([p,qs])=>{const tot=sum(qs);return `<tr class="cl" data-a="openProduct" data-id="${p.id}"><td><b>${esc(p.name)}</b><div class="sm mute">${esc(p.sku)}${p.serial?' · IMEI':''}</div></td><td>${esc(t(catOf(p.cat)?.name||''))}</td>${can('reports')?`<td class="n">${fmt(p.cost)}</td>`:''}<td class="n prc b">${fmt(p.price)}</td>${qs.map(n=>`<td class="n ${n===0?'mute':''}">${n}</td>`).join('')}<td class="n b ${lowIds.has(p.id)?'bad':''}">${tot}</td>${seeV?`<td class="n b">${fmt(tot*p.price)}</td>`:''}</tr>`}).join('')}</tbody>
     ${rows.length?`<tfoot><tr class="b"><td colspan="${seeV?4:3}">${t('Итого по списку')}</td>${sts.map((s,i)=>`<td class="n">${fmt(sum(rows,r=>r[1][i]))} ${t('шт')}${seeV?`<div class="sm mute">${money(sum(rows,r=>r[1][i]*r[0].price))}</div>`:''}</td>`).join('')}<td class="n">${fmt(sum(rows,r=>sum(r[1])))} ${t('шт')}</td>${seeV?`<td class="n">${money(sum(rows,r=>sum(r[1])*r[0].price))}</td>`:''}</tr></tfoot>`:''}</table></div>${pg.html}`}
   else if(tb==='imei'){const q=(S.flt['im.q']||'').toLowerCase(),stf=S.flt['im.s']||'in';
     const rows=DB.units.filter(u=>(stf==='all'||u.st===stf)&&(!q||u.imei.includes(q)||(prod(u.pid)?.name||'').toLowerCase().includes(q))&&(S.sid==='all'||u.sid===S.sid)).slice().reverse();const pg=paginate(rows,'im',50);
@@ -1751,7 +1751,7 @@ A.expStock=()=>{const v=can('reports'),st=DB.stores,ps=DB.products;download('ost
   [t('Итого'),'','',...(v?['']:[]),'',...st.map(s=>sum(ps,p=>qty(s.id,p.id))),sum(ps,p=>qtyAll(p.id)),...(v?[cents(sum(ps,p=>qtyAll(p.id)*p.cost)),cents(sum(ps,p=>qtyAll(p.id)*p.price))]:[])]]))};
 A.openProduct=id=>{hideDD();const p=prod(id);openM(()=>{const sold=DB.sales.flatMap(s=>s.items.filter(i=>i.pid===id&&!i.ret).map(i=>[s,i]));const last30=sold.filter(([s])=>s.date>=addDays(today(),-30));
   return `${mhead(esc(p.name),`${esc(brandOf(p.brand)?.name||'')} · ${esc(t(catOf(p.cat)?.name||''))} · ${esc(p.sku)}`)}<div class="mb">
-  <div class="g4">${kpi(t('Цена'),fmt(p.price),DB.settings.usd?'≈ '+fmt(Math.round(p.price*DB.settings.usd))+' '+t('сум'):'')}${can('reports')?kpi(t('Себестоимость'),fmt(p.cost),`${t('маржа')} ${Math.round((p.price-p.cost)/p.price*100)}%`):''}${kpi(t('Остаток'),qtyAll(id)+' '+t('шт'),`${t('мин.')} ${p.min}`)}${kpi(t('Продано за 30 дн.'),sum(last30,([,i])=>i.q)+' '+t('шт'),fmtShort(sum(last30,([,i])=>i.price*i.q)))}</div>
+  <div class="g4">${kpi(t('Цена'),fmt(p.price),DB.settings.usd?'≈ '+fmt(Math.round(p.price*DB.settings.usd))+' '+t('сум'):'','pk')}${can('reports')?kpi(t('Себестоимость'),fmt(p.cost),`${t('маржа')} ${Math.round((p.price-p.cost)/p.price*100)}%`):''}${kpi(t('Остаток'),qtyAll(id)+' '+t('шт'),`${t('мин.')} ${p.min}`)}${kpi(t('Продано за 30 дн.'),sum(last30,([,i])=>i.q)+' '+t('шт'),fmtShort(sum(last30,([,i])=>i.price*i.q)))}</div>
   <div class="g2 sec"><div><h3>${t('По магазинам')}</h3>${DB.stores.map(s=>`<div class="row sb note"><span>${esc(s.name)}</span><b>${qty(s.id,id)}</b></div>`).join('')}</div>
   <div><dl class="kv"><dt>${t('Штрихкод')}</dt><dd>${esc(p.barcode||'—')}</dd><dt>${t('Гарантия')}</dt><dd>${p.warranty?p.warranty+' '+t('мес'):'—'}</dd><dt>${t('Учёт по IMEI')}</dt><dd>${p.serial?t('Да'):t('Нет')}</dd></dl>
   ${p.serial?`<h3 style="margin-top:12px">${t('В наличии IMEI')}</h3><div class="sm" style="max-height:180px;overflow:auto">${DB.units.filter(u=>u.pid===id&&u.st==='in').map(u=>`<div class="row sb"><a href="#" data-a="openUnit" data-id="${u.id}">${esc(u.imei)}</a><span class="mute">${esc(storeName(u.sid))}</span></div>`).join('')||'—'}</div>`:''}</div></div></div>
@@ -1775,7 +1775,7 @@ A.openUnit=id=>{hideDD();const u=byId('units',id);const p=prod(u.pid);const s=u.
 // item line builder shared by receipt / transfer / partner shipment
 function linesHTML(kind){const L=S.lines;const src=S.lsrc;
   return `<div class="tw"><table><thead><tr><th>${t('Товар')}</th><th class="n" style="width:90px">${t('Кол-во')}</th>${kind==='rcp'?`<th class="n" style="width:140px">${t('Себест.')}</th>`:kind==='pt'?`<th class="n" style="width:140px">${t('Цена')}</th>`:''}<th></th></tr></thead><tbody>
-  ${L.map((l,i)=>{const p=prod(l.pid);return `<tr><td><b>${esc(p.name)}</b>${src?`<div class="sm mute">${t('доступно')}: ${qty(src,l.pid)}${kind==='pt'?` · ${t('цена в магазине')} ${money(p.price)}`:''}</div>`:''}${kind==='rcp'&&p.serial?`<textarea class="limei" data-n="${i}" data-i="lImei" placeholder="${t('IMEI, по одному в строке (пусто — сгенерировать)')}" style="min-height:60px;margin-top:6px;font-size:13px">${esc(l.imeis||'')}</textarea>`:''}</td>
+  ${L.map((l,i)=>{const p=prod(l.pid);return `<tr><td><b>${esc(p.name)}</b>${src?`<div class="sm mute">${t('доступно')}: ${qty(src,l.pid)}${kind==='pt'?` · ${t('цена в магазине')} <span class="prc b">${money(p.price)}</span>`:''}</div>`:''}${kind==='rcp'&&p.serial?`<textarea class="limei" data-n="${i}" data-i="lImei" placeholder="${t('IMEI, по одному в строке (пусто — сгенерировать)')}" style="min-height:60px;margin-top:6px;font-size:13px">${esc(l.imeis||'')}</textarea>`:''}</td>
    <td><input inputmode="numeric" value="${l.q}" data-i="lQ" data-n="${i}" style="min-height:36px"></td>${kind!=='tr'?`<td><input inputmode="numeric" value="${l.price}" data-i="lP" data-n="${i}" style="min-height:36px"></td>`:''}<td><button class="qb" data-a="lDel" data-id="${i}">×</button></td></tr>`}).join('')}</tbody></table>${L.length?'':`<div class="empty">${t('Добавьте товары')}</div>`}</div>
   <div class="row" style="margin-top:8px"><select id="lAdd" style="max-width:420px">${opt('','+ '+t('Добавить товар'))}${DB.products.filter(p=>p.cat!=='c9'&&(!src||qty(src,p.id)>0)).map(p=>opt(p.id,p.name+(src?` (${qty(src,p.id)})`:''))).join('')}</select></div>${kind==='pt'?`<div class="tot big" id="lTot">${linesTotal()}</div>`:''}`}
 function linesTotal(){const L=S.lines;return `<span>${t('Итого')} · ${fmt(sum(L,l=>l.q))} ${t('шт')}</span><span>${money(sum(L,l=>l.q*l.price))}</span>`}
