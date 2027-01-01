@@ -292,6 +292,8 @@ body.simple .tile b{font-size:17px}
 @media(max-width:900px){.showbar{padding:8px 12px}}
 .row.sb>h3{margin-bottom:0}.row.sb:has(>h3){margin-bottom:10px}
 .g2:has(>.card),.g3:has(>.card){gap:16px}
+/* phone: header rows reach both edges */
+@media(max-width:600px){.top>.chipbtn,.top>select,.top>.btn{flex:1 1 auto;justify-content:center}}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
